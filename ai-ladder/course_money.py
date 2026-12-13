@@ -20,10 +20,10 @@ LEVEL_NAMES = ["Saver", "Earner", "Planner", "Builder", "Founder", "Owner"]
 SKILLS = [
     {"id": "earn", "name": "Earning & Income", "icon": "💵",
      "blurb": "Jobs, pay, side hustles, and what actually lands in your pocket."},
-    {"id": "save", "name": "Saving & Budgeting", "icon": "🏦",
-     "blurb": "Budgets, banks, emergency funds, and managing cash."},
-    {"id": "credit", "name": "Credit & Leverage", "icon": "💳",
-     "blurb": "Credit scores, interest, borrowing wisely, and using leverage without getting crushed."},
+    {"id": "save", "name": "How Money Works", "icon": "🏦",
+     "blurb": "What money is, how banks and the Fed work, inflation, budgets, and saving."},
+    {"id": "credit", "name": "Credit, Debt & Leverage", "icon": "💳",
+     "blurb": "How the debt system works: interest, credit scores, collections, getting out of debt, and leverage."},
     {"id": "invest", "name": "Investing & Growth", "icon": "📈",
      "blurb": "Compound growth, stocks, funds, retirement accounts, and raising money."},
     {"id": "business", "name": "Starting a Business", "icon": "🏢",
@@ -419,3 +419,220 @@ mc("mp5c", 5, "protect", 3, "In a business contract, an indemnification clause�
    ["Makes one party cover the other's losses from certain claims", "Sets the price",
     "Lets either party end the contract early"], 0,
    "Indemnity clauses can shift big risks onto you. Have a lawyer review contracts with significant exposure.")
+
+
+# ═════════════════ How money works & how the debt system works ═════════════════
+# One strand per level so every grade band learns where money comes from and
+# what happens, step by step, when people borrow.
+
+# Level 0 · K-2
+mc("ms0w", 0, "save", 1,
+   "Long ago there was no money. A baker 🍞 wanted shoes, but the shoemaker 👞 didn't want bread. What problem does money fix?",
+   ["Money lets anyone trade with anyone 🔄", "Money makes bread taste better", "Money makes shoes bigger"], 0,
+   "Trading things for things (called barter) only works if both people want what the other has. "
+   "Money is something everyone accepts, so the baker can sell bread to anyone and use the money to buy shoes.")
+mc("mc0w", 0, "credit", 1, "You borrow $5 from your big sister. What is the $5 now?",
+   ["A debt — money you owe and must pay back 🤝", "A present you can keep 🎁", "Free money 🤑"], 0,
+   "Money you borrow and still have to pay back is called debt. Paying it back keeps people's trust.")
+
+# Level 1 · 3-5
+mc("ms1w", 1, "save", 2, "A $1 bill is just paper. Why can it still buy things?",
+   ["Everyone agrees it's worth $1 and trusts they can spend it", "The paper is made of gold",
+    "Stores have to give everything away"], 0,
+   "Money works because people trust it. In the U.S. the government stands behind the dollar and accepts it for taxes, "
+   "so everyone agrees to take it.")
+mc("ms1x", 1, "save", 2,
+   "A candy bar cost 50¢ when your grandma was little. Now it costs much more. Prices rising over time is called…",
+   ["Inflation 🎈", "Saving", "A sale"], 0,
+   "Inflation means prices slowly go up over time, so each dollar buys a bit less. That's one reason grown-ups invest "
+   "money instead of only keeping it in a piggy bank.")
+number("mc1w", 1, "credit", 1,
+       "You borrow $50. The lender says you must pay back $5 extra as interest. How much do you pay back in total?",
+       55, "You pay back the amount you borrowed ($50, called the principal) plus the interest ($5) = $55.", prefix="$")
+mc("mc1x", 1, "credit", 3, "Why do lenders charge interest?",
+   ["They can't use that money while you have it, and you might not pay it back",
+    "Because they're mean", "The law says every loan must cost double"], 0,
+   "Interest pays the lender for waiting and for the risk that a borrower won't pay. Riskier borrowers usually pay more interest.")
+
+# Level 2 · 6-8
+mc("ms2w", 2, "save", 2, "A bank pays savers 1% interest and charges borrowers 8%. How does the bank make money?",
+   ["From the difference between the two rates", "From the government for free", "By keeping savers' money forever"], 0,
+   "Banks take in deposits and make loans. The gap between what they charge borrowers and pay savers (the “spread”) "
+   "pays for the bank and its profit. That's why savings rates are usually lower than loan rates.")
+number("ms2x", 2, "save", 1,
+       "Prices rise 3% this year. A cart of groceries costs $100 today. About how much will the same cart cost next year?",
+       103, "3% of $100 is $3, so the same groceries cost about $103. Your money buys a little less each year.", prefix="$")
+number("mc2w", 2, "credit", 1,
+       "You borrow $200 at 10% simple interest for one year. How much interest do you owe?",
+       20, "10% of $200 = $20 of interest, so you'd pay back $220 total.", prefix="$")
+mc("mc2x", 2, "credit", 2, "If you pay your credit card bill IN FULL by the due date every month, how much interest do you usually pay on purchases?",
+   ["$0 — interest only hits the balance you carry over", "About 24% of everything you buy", "$5 every time you swipe"], 0,
+   "Most cards give a grace period: pay the full statement balance on time and purchases cost no interest. "
+   "Carry a balance and interest starts piling up.")
+order("mc2y", 2, "credit", 3, "Someone stops paying a credit card. Put what usually happens in order.",
+      ["A late fee is charged", "After 30+ days, the late payment is reported to the credit bureaus",
+       "The card company closes the account and writes it off", "The debt is sent or sold to a collection agency"],
+      "Missing payments snowballs: fees, then a credit-report mark, then default and collections. "
+      "Late payments and collections can stay on a credit report for up to 7 years, and you still owe the debt.")
+
+# Level 3 · 9-12
+mc("ms3w", 3, "save", 2, "When the Federal Reserve raises interest rates to fight inflation, what usually happens?",
+   ["Borrowing gets more expensive, so people and businesses borrow and spend less",
+    "Everyone gets a raise", "Prices drop to zero"], 0,
+   "The Fed (the U.S. central bank) moves short-term interest rates. Higher rates make loans, mortgages, and credit cards "
+   "cost more, which cools spending and slows price increases. Lower rates do the opposite.")
+number("mc3w", 3, "credit", 1,
+       "You carry a $1,000 credit card balance at 24% APR. About how much interest is added in one month? (Hint: 24% ÷ 12 months)",
+       20, "24% a year ÷ 12 = 2% a month. 2% of $1,000 = $20 — and next month you pay interest on the interest too.",
+       prefix="$")
+mc("mc3x", 3, "credit", 2, "A payday loan charges $15 for every $100 borrowed for two weeks. Roughly what APR is that?",
+   ["About 390%", "About 15%", "About 39%"], 0,
+   "$15 per $100 is 15% for two weeks. There are 26 two-week periods in a year: 15% × 26 = 390% APR. "
+   "That's why payday loans trap people — a credit card is around 20-30%.")
+mc("mc3y", 3, "credit", 2, "In the first years of a 30-year mortgage, most of each monthly payment goes to…",
+   ["Interest", "Paying down the loan amount (principal)", "Property taxes only"], 0,
+   "Loans like mortgages are “amortized”: early payments are mostly interest because the balance is large. "
+   "Over time more of each payment goes to principal. Extra principal payments early save the most interest.")
+number("mc3z", 3, "credit", 3,
+       "Your debt payments are $1,500 a month and your income before taxes is $5,000 a month. What is your debt-to-income ratio?",
+       30, "$1,500 ÷ $5,000 = 0.30 = 30%. Lenders check this number; many mortgage lenders want it under about 36-43%.",
+       unit="%")
+
+# Level 4 · College 1-2
+mc("ms4w", 4, "save", 3, "A bank approves your $10,000 loan. Where does the money that appears in your account come from?",
+   ["The bank creates a new deposit for you — most money in the economy is created this way when banks lend",
+    "It's moved out of another customer's savings account", "The government prints $10,000 of new bills"], 0,
+   "When a bank lends, it adds a new deposit to the borrower's account: new money. Repaying loans removes it. "
+   "Banks are limited by capital rules, regulators, interest rates, and how many good borrowers there are, not by a vault of cash.")
+number("ms4x", 4, "save", 1,
+       "Your savings account pays 4% a year and inflation is 3%. About what is your REAL return (what you gain in buying power)?",
+       1, "Real return ≈ interest rate − inflation = 4% − 3% = 1%. If inflation beats your rate, you lose buying power.",
+       unit="%")
+mc("mc4w", 4, "credit", 2,
+   "You have several debts. Which payoff plan saves the MOST interest?",
+   ["Avalanche: extra money to the highest interest rate first", "Snowball: smallest balance first",
+    "Pay every debt only its minimum forever"], 0,
+   "Avalanche saves the most money. Snowball can feel better because debts disappear faster, which helps some people stick with it. "
+   "Either beats minimums only.")
+mc("mc4x", 4, "credit", 3, "Can most federal student loans be wiped out by filing for bankruptcy?",
+   ["Rarely — you must prove “undue hardship” in a separate court case", "Yes, always, after one year",
+    "Yes, if you change your name"], 0,
+   "Unlike most credit card debt, student loans are very hard to discharge in bankruptcy. Borrow carefully and look at "
+   "income-driven repayment options instead.")
+
+# Level 5 · College 3-4
+mc("ms5w", 5, "save", 2, "How does the U.S. federal government borrow money when it spends more than it collects in taxes?",
+   ["By selling Treasury bills, notes, and bonds to investors", "By taking money from people's bank accounts",
+    "It can't borrow — the budget is always balanced"], 0,
+   "Deficits are financed by selling Treasury securities. Investors, banks, foreign governments, and the Fed hold them, "
+   "and the interest paid on them is part of the federal budget.")
+mc("ms5x", 5, "save", 3, "Interest rates rise. What happens to the price of an existing bond that pays a lower fixed rate?",
+   ["It falls, so its yield matches new bonds", "It rises", "It doesn't change"], 0,
+   "New bonds now pay more, so nobody pays full price for an old low-rate bond. Its price drops until its yield is competitive. "
+   "Rising rates hurt bondholders — and banks holding lots of long bonds.")
+sort("mc5w", 5, "credit", 2, "Chapter 7 or Chapter 13 bankruptcy?",
+     ["Chapter 7", "Chapter 13"],
+     [("Non-exempt assets can be sold to pay creditors", 0), ("A court-approved repayment plan over 3 to 5 years", 1),
+      ("Can stay on a credit report for up to 10 years", 0), ("Often used to keep a house while catching up on missed payments", 1)],
+     "Chapter 7 is liquidation: fast, but assets not protected by exemptions can be sold. Chapter 13 is a repayment plan. "
+     "Both damage credit for years, and some debts (most taxes, child support, most student loans) usually survive.")
+mc("mc5x", 5, "credit", 3, "You have a fixed-rate 3% mortgage and inflation runs at 5% for several years. In real terms your debt…",
+   ["Shrinks — you repay it with dollars that buy less", "Grows by 5% a year", "Stays exactly the same"], 0,
+   "Inflation helps borrowers with fixed-rate debt and hurts lenders. That's one reason businesses and governments borrow long-term at fixed rates.")
+number("mc5y", 5, "credit", 3,
+       "A bank holds $100 of assets funded with only $3 of its own money (the rest is borrowed). By what percent can its assets fall before its own money is wiped out?",
+       3, "Its cushion is $3 out of $100 = 3%. High leverage (about 33×) is why small losses in 2008 sank big banks. "
+       "Capital rules now force banks to keep bigger cushions.", unit="%")
+
+# ═════════════════════════════════ Lessons ═════════════════════════════════
+# Short picture-book style explainers students read before (or after) the
+# challenges on the same skill. Each slide is one idea in plain words.
+LESSONS = [
+    {"id": "what-is-money", "level": 0, "skill": "save", "icon": "🪙", "title": "What is money?", "slides": [
+        "🍞👞 Long ago, people traded things. A baker gave bread to get shoes.",
+        "😕 But what if the shoemaker didn't want bread? No trade!",
+        "🪙 So people started using money: something EVERYONE agrees to take.",
+        "💵 Now the baker sells bread for money, and uses the money to buy shoes.",
+        "🐷 With money you can do three things: spend it, save it, or share it.",
+    ]},
+    {"id": "borrowing-promise", "level": 0, "skill": "credit", "icon": "🤝", "title": "Borrowing is a promise", "slides": [
+        "✏️ When you borrow a pencil, you promise to give it back.",
+        "💵 Grown-ups borrow money too. Money you owe is called DEBT.",
+        "👍 If you always pay back on time, people trust you and will lend again.",
+        "📒 For grown-ups, that trust is written down in a CREDIT SCORE.",
+    ]},
+    {"id": "debt-and-interest", "level": 1, "skill": "credit", "icon": "💳", "title": "Debt and interest", "slides": [
+        "💵 The money you borrow is called the PRINCIPAL.",
+        "➕ Lenders charge extra for letting you use their money. That extra is INTEREST.",
+        "🧮 Borrow $100 at 10% interest for a year → pay back $110.",
+        "⏳ The longer you take to pay, the more interest you usually pay.",
+        "🧠 Smart rule: borrow only for things that are worth more than the interest.",
+    ]},
+    {"id": "inflation", "level": 1, "skill": "save", "icon": "🎈", "title": "Why prices go up", "slides": [
+        "🍫 A candy bar costs more today than when your grandparents were kids.",
+        "🎈 Prices slowly rising over time is called INFLATION.",
+        "📉 With inflation, the same dollar buys a little less each year.",
+        "🌱 That's why people invest: so their money grows faster than prices.",
+    ]},
+    {"id": "how-banks-work", "level": 2, "skill": "save", "icon": "🏦", "title": "How banks work", "slides": [
+        "🏦 Savers put money in the bank. The bank pays them a little interest.",
+        "🏠 The bank lends money to borrowers and charges them MORE interest.",
+        "💰 The difference (the “spread”) is how the bank earns money.",
+        "🛡️ In the U.S., the FDIC insures bank deposits up to $250,000 per depositor, per bank, per account type.",
+        "⚠️ Some apps that look like banks aren't banks. Check that your money is FDIC-insured.",
+    ]},
+    {"id": "credit-cards", "level": 2, "skill": "credit", "icon": "💳", "title": "Credit cards: tool or trap?", "slides": [
+        "💳 A credit card is a loan every time you swipe.",
+        "✅ Pay the FULL balance by the due date → usually $0 interest, and your credit score grows.",
+        "⚠️ Pay only the MINIMUM → interest piles up, often 20-30% a year.",
+        "📉 Miss payments → late fees → a mark on your credit report → collections.",
+        "📅 Late payments can stay on your credit report for up to 7 years.",
+    ]},
+    {"id": "the-fed", "level": 3, "skill": "save", "icon": "🏛️", "title": "The Fed and interest rates", "slides": [
+        "🏛️ The Federal Reserve (“the Fed”) is the central bank of the United States.",
+        "🎚️ It moves short-term interest rates up or down.",
+        "⬆️ Higher rates → loans cost more → people borrow and spend less → inflation cools.",
+        "⬇️ Lower rates → borrowing is cheaper → more spending and hiring.",
+        "🏠 That's why mortgage and car-loan rates change when the Fed acts.",
+    ]},
+    {"id": "credit-system", "level": 3, "skill": "credit", "icon": "📒", "title": "How the credit system works", "slides": [
+        "📒 Three credit bureaus (Equifax, Experian, TransUnion) keep reports on how you pay your debts.",
+        "🔢 A credit score (like FICO) turns that report into a number, usually 300-850.",
+        "🥇 Biggest factors: paying on time, then how much of your credit limits you use.",
+        "🏠 Your score changes the interest rate you pay on cars, homes, and business loans.",
+        "🆓 You can check your reports free at AnnualCreditReport.com.",
+    ]},
+    {"id": "leverage", "level": 3, "skill": "credit", "icon": "🔍", "title": "Leverage: a magnifying glass", "slides": [
+        "🔍 Leverage means using borrowed money to control something bigger.",
+        "📈 $10k of yours + $40k borrowed buys a $50k asset. If it rises 20%, you gain $10k — 100% on YOUR money.",
+        "📉 If it falls 20%, you lose $10k — ALL of your money. And you still owe the $40k.",
+        "🧠 Leverage magnifies gains AND losses. Use it only when the income can cover the payments.",
+    ]},
+    {"id": "start-an-llc", "level": 3, "skill": "business", "icon": "🏢", "title": "Start an LLC, step by step", "slides": [
+        "1️⃣ Pick a name and check that it's available in your state.",
+        "2️⃣ File Articles of Organization with your Secretary of State and pay the state fee.",
+        "3️⃣ Get an EIN (your business's tax ID) free at IRS.gov. Never pay a site for it.",
+        "4️⃣ Open a business bank account with your formation papers and EIN.",
+        "📝 Also: write an operating agreement, check local licenses, and keep business and personal money separate.",
+    ]},
+    {"id": "where-money-comes-from", "level": 4, "skill": "save", "icon": "🌀", "title": "Where money really comes from", "slides": [
+        "🌀 Most money isn't paper bills. It's numbers in bank accounts.",
+        "🏦 When a bank makes a loan, it creates a brand-new deposit in the borrower's account.",
+        "↩️ When the loan is repaid, that money disappears again.",
+        "🏛️ The Fed influences how much lending happens by setting interest rates; regulators set capital rules.",
+        "🧠 So the debt system and the money system are the same system.",
+    ]},
+    {"id": "getting-out-of-debt", "level": 4, "skill": "credit", "icon": "🧗", "title": "Getting out of debt", "slides": [
+        "📋 List every debt: balance, interest rate, minimum payment.",
+        "🏔️ Avalanche: extra money to the highest rate first. Saves the most.",
+        "⛄ Snowball: smallest balance first. Quick wins keep you going.",
+        "🚫 Avoid payday loans and “debt relief” companies that charge big fees up front.",
+        "🎓 Student loans are very hard to erase in bankruptcy. Look at income-driven repayment.",
+    ]},
+    {"id": "when-debt-goes-wrong", "level": 5, "skill": "credit", "icon": "⚖️", "title": "When debt goes wrong", "slides": [
+        "⚖️ Bankruptcy is a legal process for people or businesses that can't pay.",
+        "🔨 Chapter 7 sells non-exempt assets; Chapter 13 sets a 3-to-5-year repayment plan.",
+        "📉 Both hurt credit for years, and some debts usually survive (most taxes, child support, most student loans).",
+        "🏦 In 2008, banks with ~30× leverage were wiped out by small losses. Leverage cuts both ways.",
+    ]},
+]

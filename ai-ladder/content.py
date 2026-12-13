@@ -25,7 +25,8 @@ for _mod in (course_ai, course_money):
     assert len(_mod.LEVEL_NAMES) == len(LEVELS)
     COURSES[_mod.ID] = {"id": _mod.ID, "name": _mod.NAME, "icon": _mod.ICON, "blurb": _mod.BLURB,
                         "level_names": _mod.LEVEL_NAMES, "skills": _mod.SKILLS,
-                        "skill_ids": [s["id"] for s in _mod.SKILLS]}
+                        "skill_ids": [s["id"] for s in _mod.SKILLS],
+                        "lessons": getattr(_mod, "LESSONS", [])}
 DEFAULT_COURSE = course_ai.ID
 
 ITEMS = challenges.ITEMS

@@ -151,3 +151,57 @@ td.cell { text-align: center; font-weight: 700; color: #fff; border-radius: 6px;
 .numrow { flex-wrap: nowrap; }
 .numrow .numin { max-width: 260px; font-size: 1.3em; font-weight: 700; }
 .numaffix { font-size: 1.3em; }
+
+/* ── fun layer ── */
+.buddy { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0; }
+.buddy-face { font-size: 2.4em; line-height: 1; animation: bob 2.4s ease-in-out infinite; }
+.bubble {
+  position: relative; margin: 4px 0 0; padding: 10px 14px; border-radius: 16px;
+  background: var(--accent-soft); color: var(--ink); flex: 1;
+}
+.bubble::before {
+  content: ""; position: absolute; left: -8px; top: 14px;
+  border: 8px solid transparent; border-right-color: var(--accent-soft); border-left: 0;
+}
+.chip {
+  display: inline-block; font-weight: 800; padding: 4px 12px; border-radius: 99px; margin: 4px 0;
+  background: var(--accent-soft); color: var(--ink);
+}
+.chip.hot { background: #ffedd5; color: #9a3412; }
+.stars span { opacity: .2; display: inline-block; }
+.stars span.won { opacity: 1; animation: pop .4s ease-out backwards; }
+.stars span.won:nth-child(2) { animation-delay: .12s; }
+.stars span.won:nth-child(3) { animation-delay: .24s; }
+.dots { display: flex; gap: 6px; justify-content: center; margin: 0 0 10px; }
+.dots span { width: 12px; height: 12px; border-radius: 99px; background: var(--line); }
+.dots span.on { background: var(--good); }
+.dots span.now { background: var(--accent); transform: scale(1.3); }
+.stickers { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.sticker {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+  background: var(--card); border: 2px dashed var(--accent); border-radius: 14px; padding: 10px 6px;
+}
+.sticker.locked { border-color: var(--line); opacity: .5; }
+.sicon { font-size: 1.8em; line-height: 1.2; }
+.lessoncard { display: flex; align-items: center; gap: 12px; margin: 0; }
+.lessoncard .ltext { flex: 1; }
+button.soundbtn { text-decoration: none; font-size: 1.2em; }
+.lesson { text-align: center; }
+.slide-art { font-size: 3.4em; line-height: 1.2; margin: 6px 0; }
+.slide { font-size: 1.3em; font-weight: 600; min-height: 3.2em; }
+.lessonnav { justify-content: center; }
+.lessonnav button { min-width: 130px; text-align: center; }
+button.choice.selected { animation: pop .2s ease-out; }
+button.primary.big { box-shadow: 0 4px 0 rgba(0, 0, 0, .18); }
+button.primary.big:active { box-shadow: none; transform: translateY(3px); }
+body.young button.choice { font-size: 1.1em; padding: 14px 18px; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.confetti span { position: absolute; top: -8%; font-size: 1.5em; animation: fall linear forwards; }
+.pop { animation: pop .35s ease-out; }
+.shake { animation: shake .4s; }
+@keyframes fall { to { transform: translate(var(--drift), 112vh) rotate(var(--spin)); } }
+@keyframes pop { 0% { transform: scale(.6); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes bob { 50% { transform: translateY(-5px) rotate(-4deg); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip.hot { background: #431407; color: #fed7aa; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

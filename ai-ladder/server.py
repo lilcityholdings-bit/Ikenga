@@ -178,6 +178,24 @@ class Store:
                 for r in self.db.execute("SELECT * FROM ratings WHERE student_id = ?", (st["id"],))
                 if r["skill"] in wanted}
 
+    def rewards(self, sid):
+        """Stars (3 for perfect, 2 for most, 1 for some credit) and correct-in-a-row streaks."""
+        stars = self.db.execute(
+            "SELECT COALESCE(SUM(CASE WHEN score >= 0.999 THEN 3 WHEN score >= 0.66 THEN 2"
+            " WHEN score > 0 THEN 1 ELSE 0 END), 0) FROM attempts WHERE student_id = ?", (sid,)).fetchone()[0]
+        streak = best = run = 0
+        current = True
+        for (score,) in self.db.execute("SELECT score FROM attempts WHERE student_id = ? ORDER BY id DESC", (sid,)):
+            if score >= 0.999:
+                run += 1
+            else:
+                if current:
+                    streak, current = run, False
+                best, run = max(best, run), 0
+        if current:
+            streak = run
+        return {"stars": stars, "streak": streak, "best_streak": max(best, run)}
+
     def profile(self, st):
         rs = self.ratings(st)
         overall = sum(r["rating"] for r in rs.values()) / len(rs)
@@ -195,7 +213,7 @@ class Store:
             "course": st["course"],
             "class": cls, "overall": round(overall), "growth": round(overall - start),
             "level": lvl, "level_progress": round(rating.progress_in_level(overall), 3),
-            "attempts": stats["n"], "avg_score": round(stats["avg"], 3),
+            "attempts": stats["n"], "avg_score": round(stats["avg"], 3), **self.rewards(st["id"]),
             "skills": {s: {"rating": round(r["rating"]), "n": r["n"], "level": rating.level_of(r["rating"]),
                            "progress": round(rating.progress_in_level(r["rating"]), 3)}
                        for s, r in rs.items()},
@@ -321,7 +339,7 @@ class Store:
         self.db.execute("DELETE FROM pending WHERE student_id = ?", (sid,))
         self.db.execute("UPDATE students SET last_active = ? WHERE id = ?", (now, sid))
         self.db.commit()
-        return {"score": round(score, 3), "correct": score >= 0.999, "why": item["why"],
+        return {**self.rewards(sid), "score": round(score, 3), "correct": score >= 0.999, "why": item["why"],
                 "feedback": feedback, "skill": item["skill"],
                 "rating_before": round(before), "rating_after": round(after),
                 "level_before": rating.level_of(before), "level_after": rating.level_of(after)}

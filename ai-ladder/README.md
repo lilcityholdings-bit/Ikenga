@@ -17,7 +17,7 @@ level") and which skill the class needs next.
 ```bash
 cd ai-ladder
 python3 server.py          # open http://localhost:8080
-python3 test_ladder.py     # 26 tests: content, grading, ratings, calibration, full HTTP classroom flow
+python3 test_ladder.py     # 28 tests: content, grading, ratings, calibration, full HTTP classroom flow
 python3 calibrate.py       # after a pilot: measure real question difficulty + list flagged questions
 ```
 
@@ -49,7 +49,7 @@ guidance builds on. The sixth covers hands-on use of AI tools:
 👁️ Perception · 🧩 Representation & Reasoning · 📈 Learning · 💬 Natural Interaction ·
 ⚖️ Societal Impact · 🛠️ Using AI Tools (prompting, checking AI's work)
 
-## 💰 Money & Business course (97 challenges)
+## 💰 Money & Business course (122 challenges, 13 lessons)
 
 Personal-finance classes (required in about 30 states) cover budgeting and saving. This course
 goes further, into what business owners actually use: credit as leverage, forming an LLC, EINs,
@@ -57,15 +57,19 @@ business credit, taxes for the self-employed, and reading a business's numbers.
 
 | Level | Name | Grades | Examples |
 |---|---|---|---|
-| 1 | Saver | K-2 | Budgets, what interest is, owning a "share", lemonade-stand money in vs out, "you won $1,000,000" scams. |
-| 2 | Earner | 3-5 | Gross vs net pay, emergency funds, 50/30/20, what a credit score is, debit vs credit, profit, why a business keeps its own bank account. |
-| 3 | Planner | 6-8 | W-2 vs 1099, FDIC, credit-score factors, the CARD Act, index funds, Rule of 72, **steps to form an LLC**, **what an EIN is**, **paying a site $199 for an EIN (it's free at IRS.gov)**, credit freezes. |
-| 4 | Builder | 9-12 | FICO factors, utilization, authorized users and secured cards, self-employment tax (15.3%), quarterly estimates, **building business credit**, **leverage: how a loan multiplies gains *and* losses**, 401(k) match, compound growth. |
-| 5 | Founder | College yr 1-2 | Personal guarantees, PAYDEX, piercing the corporate veil, S-corp election, cash flow and runway, gross margin, operating agreements. |
-| 6 | Owner | College yr 3-4 | DSCR and bank lending, equity and post-money valuation, cap tables, indemnification, commingling funds, rules that change (e.g. BOI reporting). |
+| 1 | Saver | K-2 | What money is (why trading needed it), needs vs wants, saving up, borrowing is a promise (debt), lemonade-stand steps, "win a prize" scams. |
+| 2 | Earner | 3-5 | Why a paper dollar has value, inflation, interest and why lenders charge it, budgets, owning a "share", money in vs out. |
+| 3 | Planner | 6-8 | Gross vs net pay, emergency funds, 50/30/20, how banks earn the spread, credit scores, debit vs credit, paying a card in full = $0 interest, **what happens step by step when you stop paying a debt**. |
+| 4 | Builder | 9-12 | W-2 vs 1099, FDIC, the Fed and interest rates, credit-score factors, payday-loan APR (~390%), mortgage amortization, debt-to-income, Rule of 72, **steps to form an LLC**, **what an EIN is**, **paying a site $199 for an EIN (it's free at IRS.gov)**. |
+| 5 | Founder | College yr 1-2 | **Leverage: how a loan multiplies gains *and* losses**, how bank lending creates money, real vs nominal returns, avalanche vs snowball, student loans in bankruptcy, self-employment tax (15.3%), quarterly estimates, building business credit, personal guarantees, piercing the corporate veil, 401(k) match, compound growth. |
+| 6 | Owner | College yr 3-4 | How the government borrows (Treasuries), bond prices vs rates, Chapter 7 vs 13 bankruptcy, inflation and fixed-rate debt, bank leverage and 2008, DSCR, S-corp election, runway, equity and valuation, cap tables, operating agreements, commingling, indemnification. |
 
-Six skills: 💵 Earning · 🏦 Saving & Banking · 💳 Credit & Leverage · 📈 Investing ·
+Six skills: 💵 Earning · 🏦 How Money Works · 💳 Credit, Debt & Leverage · 📈 Investing ·
 🏢 Starting a Business · 🛡️ Taxes, Law & Protection.
+
+**Quick lessons** teach before they test: short picture-book slides with read-aloud ("What is money?",
+"Credit cards: tool or trap?", "Where money really comes from", "When debt goes wrong"). A student who
+misses a question gets a "Learn it" button for the matching lesson.
 
 Money challenges include **number** questions (type the answer: "You borrow $40,000 and the
 investment drops 50%. How much of your own money is gone?"). Every worked answer is recomputed in
@@ -87,6 +91,16 @@ a pilot.
 | Number | Type a numeric answer (money math), graded with a tolerance. |
 
 **Strategy and pilot plan:** see [PLAN.md](PLAN.md).
+
+## Built to be fun for kids
+
+- **A buddy** (🤖 Bolt in AI, 🐷 Penny in Money) cheers, encourages after misses, and calls out streaks.
+- **Rounds of 5** with progress dots and a finish-line celebration, so sessions are short.
+- **Stars** (⭐ to ⭐⭐⭐ per challenge), **🔥 streaks**, and a **sticker book** that reveals the next
+  three stickers to chase.
+- **Confetti and sounds** made in the browser (no downloads). A 🔊/🔇 button mutes them, and confetti
+  turns off for anyone who has "reduce motion" set.
+- **Gentler for K-5:** no percentages or rating numbers, just stars and "Not quite — let's learn why!"
 
 ## How ranking works
 

@@ -133,11 +133,28 @@ class GradingTest(unittest.TestCase):
                   "mb2a": 500 - 350, "ms3c": 0.2 * 2000, "mc3b": 300 / 1000 * 100, "mi3b": 72 / 8,
                   "me4c": (3200 + 800) / 40, "ms4b": 2500 * 6, "mc4a": 5000 * 0.24 / 12,
                   "mc4c": 200000 * 0.10 / 40000 * 100, "mi4a": 10000 * 1.07 ** 10, "ms5b": 90000 / 20000,
-                  "mc5b": 60000 / 48000, "mi5b": 250000 / 0.20, "mb5c": (200000 - 120000) / 200000 * 100}
+                  "mc5b": 60000 / 48000, "mi5b": 250000 / 0.20, "mb5c": (200000 - 120000) / 200000 * 100,
+                  "mc1w": 50 + 5, "ms2x": 100 * 1.03, "mc2w": 200 * 0.10, "mc3w": 1000 * 0.24 / 12,
+                  "mc3z": 1500 / 5000 * 100, "ms4x": 4 - 3, "mc5y": 3 / 100 * 100}
         for item_id, truth in checks.items():
             with self.subTest(item_id):
                 it = content.ITEMS_BY_ID[item_id]
                 self.assertLessEqual(abs(it["answer"] - truth), it["tolerance"] + 1e-6)
+
+    def test_lessons_are_well_formed(self):
+        """Lessons point at real skills and levels, and every money level has one on how money or debt works."""
+        for cid, c in content.COURSES.items():
+            ids = [l["id"] for l in c["lessons"]]
+            self.assertEqual(len(ids), len(set(ids)))
+            for l in c["lessons"]:
+                with self.subTest(l["id"]):
+                    self.assertIn(l["skill"], c["skill_ids"])
+                    self.assertIn(l["level"], range(len(content.LEVELS)))
+                    self.assertGreaterEqual(len(l["slides"]), 3)
+                    self.assertTrue(all(isinstance(t, str) and 10 < len(t) < 200 for t in l["slides"]))
+        money = content.COURSES["money"]["lessons"]
+        for lv in range(len(content.LEVELS)):
+            self.assertTrue(any(l["level"] == lv and l["skill"] in ("save", "credit") for l in money), lv)
 
     def test_bad_responses_rejected(self):
         it = content.ITEMS_BY_ID["p0a"]
@@ -418,6 +435,32 @@ class ApiTest(unittest.TestCase):
         r = conn.getresponse(); r.read()
         self.assertEqual(r.status, 200)
         conn.close()
+
+    def test_stars_and_streaks(self):
+        st, cls = self.call("POST", "/api/classes", {"name": "Stars", "band": 1})
+        me, sk = self.new_student(cls, "Star")
+        self.assertEqual((me["stars"], me["streak"], me["best_streak"]), (0, 0, 0))
+        for i in range(3):
+            _, res = self.answer_perfectly(me, sk)
+            self.assertEqual(res["streak"], i + 1)
+        self.assertEqual(res["stars"], 9)
+        view = self.call("GET", "/api/next", headers=sk)[1]
+        item = content.ITEMS_BY_ID[view["id"]]
+        resp = self.perfect(me["login_code"], view)
+        if item["type"] == "mc":
+            wrong = (resp + 1) % len(view["choices"])
+        elif item["type"] == "number":
+            wrong = resp + 1000
+        else:
+            wrong = list(reversed(resp))
+        res = self.call("POST", "/api/answer", {"item_id": view["id"], "response": wrong}, sk)[1]
+        if not res["correct"]:
+            self.assertEqual(res["streak"], 0)
+            self.assertEqual(res["best_streak"], 3)
+        me2 = self.call("GET", "/api/me", headers=sk)[1]
+        self.assertGreaterEqual(me2["stars"], 9)
+        self.assertEqual(me2["best_streak"], 3 if not res["correct"] else 4)
+        self.assertEqual(me2["streak"], 0 if not res["correct"] else 4)
 
     def test_money_course_class(self):
         st, cls = self.call("POST", "/api/classes", {"name": "Business 101", "band": 3, "course": "money"})

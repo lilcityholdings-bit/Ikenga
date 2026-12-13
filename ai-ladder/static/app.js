@@ -71,6 +71,147 @@ function ladder(level) {
 function setNav(items) { nav.replaceChildren(...items.map(([label, fn]) => h("button", { class: "link", onclick: fn }, label))); }
 function errBox() { return h("p", { class: "error", role: "alert" }); }
 
+// ─────────────────────────── fun layer ───────────────────────────
+// Buddy, sounds, confetti, rounds, stickers, and lessons. All local: nothing
+// here is sent to the server, and every effect has a quiet fallback.
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const starCount = (score) => (score >= 0.999 ? 3 : score >= 0.66 ? 2 : score > 0 ? 1 : 0);
+const BUDDIES = { ai: ["🤖", "Bolt"], money: ["🐷", "Penny"] };
+const buddyOf = () => BUDDIES[COURSE] || BUDDIES.ai;
+const LINES = {
+  hi: ["Ready to climb? Let's go!", "I saved you a spot on the ladder!", "Let's learn something awesome today!", "Your brain is getting stronger every game!"],
+  good: ["Yes! That's it!", "Big brain move!", "You make it look easy!", "Woo-hoo! Nailed it!"],
+  ok: ["So close! You got most of it.", "Nice thinking — almost there!", "Good try! Read why, then keep going."],
+  bad: ["Oops! Mistakes help your brain grow 🌱", "Tricky one! Now you know the secret.", "Every expert missed this once. Read why!"],
+};
+function buddy(text) {
+  const [face, name] = buddyOf();
+  return h("div", { class: "buddy" }, h("span", { class: "buddy-face", "aria-hidden": "true" }, face),
+    h("p", { class: "bubble" }, h("strong", {}, `${name}: `), text));
+}
+
+let AC = null;
+function sfx(kind) {
+  if (store.get("sound") === "off") return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { tap: [[660, .05]], good: [[659, .09], [988, .16]], ok: [[523, .1], [659, .14]],
+      bad: [[392, .12], [330, .18]], levelup: [[523, .1], [659, .1], [784, .1], [1047, .3]] }[kind];
+    let t = AC.currentTime;
+    for (const [f, d] of notes) {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.15, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .9;
+    }
+  } catch { /* no audio: fine */ }
+}
+const soundLabel = () => (store.get("sound") === "off" ? "🔇" : "🔊");
+const soundNav = [soundLabel(), (e) => { store.set("sound", store.get("sound") === "off" ? null : "off"); e.target.textContent = soundLabel(); sfx("tap"); }];
+function studentNav(...items) {
+  soundNav[0] = soundLabel(); setNav([...items, soundNav]);
+  const b = nav.lastElementChild; b.setAttribute("aria-label", "Sound on or off"); b.title = "Sound on or off"; b.classList.add("soundbtn");
+}
+
+function confetti(n = 30) {
+  if (calm()) return;
+  const layer = h("div", { class: "confetti", "aria-hidden": "true" });
+  const bits = COURSE === "money" ? ["⭐", "💰", "🪙", "✨", "💵", "🎉"] : ["⭐", "🎉", "✨", "💡", "🤖", "🌟"];
+  for (let i = 0; i < n; i++) {
+    const b = h("span", {}, bits[i % bits.length]);
+    b.style.left = `${Math.random() * 100}%`;
+    b.style.animationDelay = `${Math.random() * .4}s`;
+    b.style.animationDuration = `${1.3 + Math.random()}s`;
+    b.style.setProperty("--drift", `${Math.round((Math.random() - .5) * 160)}px`);
+    b.style.setProperty("--spin", `${Math.round((Math.random() - .5) * 720)}deg`);
+    layer.append(b);
+  }
+  document.body.append(layer);
+  setTimeout(() => layer.remove(), 2800);
+}
+
+// Rounds of five keep sessions short and give a finish line to celebrate.
+const ROUND = 5;
+const roundKey = () => `round:${store.get("studentCode") || ""}`;
+function roundGet() { try { return JSON.parse(store.get(roundKey())) || { n: 0, stars: 0 }; } catch { return { n: 0, stars: 0 }; } }
+function roundSet(r) { store.set(roundKey(), r ? JSON.stringify(r) : null); }
+function roundDots(done) {
+  return h("div", { class: "dots", "aria-label": `Challenge ${Math.min(done + 1, ROUND)} of ${ROUND} in this round` },
+    Array.from({ length: ROUND }, (_, i) => h("span", { class: i < done ? "on" : i === done ? "now" : "" })));
+}
+function roundDone() {
+  const r = roundGet(); roundSet(null);
+  const frac = r.stars / (ROUND * 3);
+  sfx("levelup"); confetti(80);
+  studentNav(["← My progress", studentHome]);
+  show(h("div", { class: "card hero" },
+    h("h1", { class: "pop" }, "🏁 Round complete!"),
+    h("p", { class: "big-num pop" }, `⭐ ${r.stars}`), h("p", { class: "muted" }, `out of ${ROUND * 3} stars`),
+    buddy(frac >= .8 ? "WOW. That was a superstar round! 🌟" : frac >= .5 ? "Great round! You're climbing fast." : "You finished! Every round makes you stronger 💪"),
+    h("button", { class: "primary big", onclick: playNext }, "Play another round ▶"), h("p", {}),
+    h("button", { class: "choice", onclick: studentHome }, "See my progress & stickers")));
+}
+
+function stickers(me) {
+  const lessonsRead = seenLessons().size;
+  const all = [
+    ["🌟", "First star", me.stars >= 1], ["✨", "10 stars", me.stars >= 10], ["🏅", "50 stars", me.stars >= 50],
+    ["🏆", "150 stars", me.stars >= 150], ["👑", "500 stars", me.stars >= 500],
+    ["🔥", "3 in a row", me.best_streak >= 3], ["☄️", "5 in a row", me.best_streak >= 5], ["🚀", "10 in a row", me.best_streak >= 10],
+    ["🪜", "Climbed a level", me.level > me.band], ["📖", "Read 3 lessons", lessonsRead >= 3],
+    ...skills().map((sk) => [sk.icon, `${sk.name}: 5 tries`, me.skills[sk.id].n >= 5]),
+  ];
+  const got = all.filter((x) => x[2]), next = all.filter((x) => !x[2]);
+  const card = ([icon, name, ok]) => h("div", { class: `sticker ${ok ? "" : "locked"}`, title: name },
+    h("span", { class: "sicon", "aria-hidden": "true" }, ok ? icon : "❔"), h("span", { class: "small" }, ok ? name : `Next: ${name}`));
+  return h("div", {}, h("p", { class: "small muted" }, `${got.length} of ${all.length} stickers collected`),
+    h("div", { class: "stickers" }, [...got, ...next.slice(0, 3)].map(card)),
+    next.length > 3 ? h("p", { class: "small muted" }, `+ ${next.length - 3} secret stickers to discover 🤫`) : null);
+}
+
+// Lessons: picture-book explainers, one idea per slide.
+const lessonKey = () => `lessons:${store.get("studentCode") || ""}`;
+const seenLessons = () => new Set((store.get(lessonKey()) || "").split(",").filter(Boolean));
+function markSeen(id) { const s = seenLessons(); s.add(id); store.set(lessonKey(), [...s].join(",")); }
+function lessonFor(skill, level) {
+  return (course().lessons || []).filter((l) => l.skill === skill && l.level <= level).sort((a, b) => b.level - a.level)[0] || null;
+}
+function lessonView(lesson, back) {
+  let i = 0;
+  const box = h("div");
+  function draw() {
+    const t = lesson.slides[i];
+    const m = t.match(/^(\S+)\s+([\s\S]*)$/);
+    const art = m && !/[A-Za-z]/.test(m[1]) ? m[1] : null;
+    const last = i === lesson.slides.length - 1;
+    box.replaceChildren(h("div", { class: "card lesson" },
+      h("p", { class: "small muted" }, `${lesson.icon} ${lesson.title} · ${i + 1} of ${lesson.slides.length}`),
+      art ? h("div", { class: "slide-art pop", "aria-hidden": "true" }, art) : null,
+      h("p", { class: "slide" }, art ? m[2] : t, sayBtn(art ? m[2] : t)),
+      h("div", { class: "dots" }, lesson.slides.map((_, j) => h("span", { class: j < i ? "on" : j === i ? "now" : "" }))),
+      h("div", { class: "row lessonnav" },
+        i > 0 ? h("button", { onclick: () => { i--; sfx("tap"); draw(); } }, "◀ Back") : null,
+        last ? h("button", { class: "primary", onclick: () => { markSeen(lesson.id); sfx("good"); confetti(25); back(); } }, "Got it! ✅")
+             : h("button", { class: "primary", onclick: () => { i++; sfx("tap"); draw(); } }, "Next ▶"))),
+      COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null);
+  }
+  draw();
+  studentNav(["← Back", back]);
+  show(box);
+}
+function lessonList(me) {
+  const top = Math.max(me.band, me.level) + 1;
+  const list = (course().lessons || []).filter((l) => l.level <= top);
+  if (!list.length) return null;
+  const seen = seenLessons();
+  return h("div", {}, h("h2", {}, "📖 Quick lessons"),
+    h("div", { class: "grid lessons" }, list.map((l) => h("button", { class: "choice lessoncard", onclick: () => lessonView(l, studentHome) },
+      h("span", { class: "sicon", "aria-hidden": "true" }, l.icon),
+      h("span", { class: "ltext" }, h("strong", {}, l.title, seen.has(l.id) ? " ✅" : ""), h("br"),
+        h("span", { class: `tag lv${l.level}` }, levelName(l.level)))))));
+}
+
 // ────────────────────────────── home ──────────────────────────────
 function home() {
   document.body.classList.remove("young", "money");
@@ -156,10 +297,12 @@ function studentLogin() {
 }
 
 function welcome(me) {
+  useCourse(me.course);
   show(h("div", { class: "card hero" }, h("h1", {}, `Welcome, ${me.nickname}! 🎉`),
     h("p", {}, "This is your login code. Write it down or ask your teacher to print it — you'll need it on a new computer."),
     h("p", { class: "joincode" }, me.login_code),
-    h("button", { class: "primary big", onclick: studentHome }, "Let's go!")));
+    buddy("Hi! I'm your learning buddy. Answer challenges, earn ⭐ stars, and collect stickers!"),
+    h("button", { class: "primary big", onclick: () => { sfx("good"); studentHome(); } }, "Let's go!")));
 }
 
 async function studentHome() {
@@ -168,27 +311,36 @@ async function studentHome() {
   catch (e) { if (e.status === 401) { store.set("studentCode", null); return home(); } throw e; }
   useCourse(me.course);
   document.body.classList.toggle("young", me.band <= 1);
-  setNav([["Log out", () => { store.set("studentCode", null); home(); }]]);
+  const young = me.band <= 1;
+  studentNav(["Log out", () => { store.set("studentCode", null); home(); }]);
   const lvl = me.level;
+  const rd = roundGet();
   const nextName = lvl < 5 ? levelName(lvl + 1) : "mastery";
   const boardSlot = h("div");
   show(
     h("div", { class: "card" },
       h("div", { class: "row" }, h("h1", {}, `Hi, ${me.nickname}!`), h("span", { class: "tag" }, `${course().icon} ${course().name}`)),
+      h("div", { class: "row" }, h("span", { class: "chip" }, `⭐ ${me.stars} stars`),
+        me.streak >= 2 ? h("span", { class: "chip hot" }, `🔥 ${me.streak} in a row`) : null,
+        me.best_streak ? h("span", { class: "chip" }, `Best streak: ${me.best_streak}`) : null),
+      buddy(me.attempts ? pick(LINES.hi) : "Welcome! Tap the big button to play your first round."),
       h("p", {}, "Your estimated level: ", levelTag(lvl)),
       ladder(lvl),
       h("p", { class: "small muted" }, `${Math.round(me.level_progress * 100)}% of the way to ${nextName}`), bar(me.level_progress),
       h("p", {}),
-      h("button", { class: "primary big", onclick: playNext }, me.attempts ? "Next challenge ▶" : "Start my first challenge ▶"),
-      h("p", { class: "small muted" }, `${me.attempts} challenges done · rating ${me.overall}`,
-        me.growth ? ` · ${me.growth > 0 ? "+" : ""}${me.growth} since you started` : "",
+      h("button", { class: "primary big", onclick: playNext }, rd.n ? `Keep playing (${rd.n}/${ROUND}) ▶` : me.attempts ? "Play a round ▶" : "Start my first round ▶"),
+      h("p", { class: "small muted" }, `${me.attempts} challenges done`, young ? "" : ` · rating ${me.overall}`,
+        me.growth && !young ? ` · ${me.growth > 0 ? "+" : ""}${me.growth} since you started` : "",
         me.class ? ` · class: ${me.class.name}` : "")),
     h("h2", {}, "My skills"),
     h("div", { class: "grid" }, skills().map((s) => {
       const k = me.skills[s.id];
       return h("div", { class: "card skill" }, h("strong", {}, `${s.icon} ${s.name}`), h("span", { class: `tag lv${k.level}` }, levelName(k.level)),
-        bar(k.progress), h("span", { class: "small muted" }, k.n ? `${k.n} tried · rating ${k.rating}` : "not tried yet"));
+        bar(k.progress), h("span", { class: "small muted" }, k.n ? (young ? `${k.n} tried` : `${k.n} tried · rating ${k.rating}`) : "not tried yet"));
     })),
+    lessonList(me),
+    h("h2", {}, "🏷️ My sticker book"),
+    stickers(me),
     boardSlot,
     h("p", { class: "small muted" }, "Levels are early estimates. They get more accurate the more you play."),
     COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null,
@@ -234,11 +386,14 @@ async function playNext() {
     after.replaceChildren(result(res, item));
     after.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  setNav([["← My progress", studentHome]]);
+  studentNav(["← My progress", studentHome]);
+  const lesson = item.checkin ? null : lessonFor(item.skill, item.level);
   show(item.checkin ? h("div", { class: "card feedback" }, h("strong", {}, `📋 Check-in ${item.checkin.n} of ${item.checkin.total}`),
       h("p", { class: "small" }, "Just do your best! This doesn't change your level, and you won't see the answer. It helps your teacher see how much the class has learned.")) : "",
     h("div", { class: "card" },
-    h("div", { class: "row" }, levelTag(item.level), h("span", { class: "tag" }, `${skill.icon} ${skill.name}`)),
+    item.checkin ? null : roundDots(roundGet().n),
+    h("div", { class: "row" }, levelTag(item.level), h("span", { class: "tag" }, `${skill.icon} ${skill.name}`),
+      lesson ? h("button", { class: "link small", onclick: () => lessonView(lesson, playNext) }, `📖 Quick lesson: ${lesson.title}`) : null),
     h("p", { class: "prompt" }, item.prompt, sayBtn(item.prompt)),
     r.node, err, r.hideCheck ? null : checkBtn,
     COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null), after);
@@ -264,20 +419,36 @@ function reportBox(item) {
 }
 
 function result(res, item) {
+  const young = document.body.classList.contains("young");
   const pct = Math.round(res.score * 100);
   const good = res.correct, ok = res.score >= 0.5;
   const d = res.rating_after - res.rating_before;
-  const stars = res.score >= 0.999 ? "⭐⭐⭐" : res.score >= 0.66 ? "⭐⭐" : res.score > 0 ? "⭐" : "";
+  const n = starCount(res.score);
+  const rd = roundGet(); rd.n += 1; rd.stars += n; roundSet(rd);
+  const finished = rd.n >= ROUND;
+  const levelUp = res.level_after > res.level_before;
+  if (levelUp) { sfx("levelup"); confetti(90); }
+  else if (good) { sfx("good"); confetti(res.streak >= 3 ? 60 : 30); }
+  else sfx(ok ? "ok" : "bad");
+  const lesson = good ? null : lessonFor(item.skill, item.level);
+  const title = good ? pick(["Correct!", "You got it!", "Awesome!", "Nailed it!"])
+    : ok ? (young ? "So close!" : `So close — ${pct}%`) : (young ? "Not quite — let's learn why!" : `Not quite — ${pct}%`);
   return h("div", {},
-    res.level_after > res.level_before ? h("div", { class: "card celebrate" }, `🎉 Level up! You reached ${levelName(res.level_after)}!`) : null,
-    h("div", { class: `card feedback ${good ? "good" : ok ? "" : "bad"}` },
-      h("h2", {}, good ? `Correct! ${stars}` : ok ? `Nice try — ${pct}% ${stars}` : `Not quite — ${pct}% ${stars}`),
+    levelUp ? h("div", { class: "card celebrate pop" }, `🎉 Level up! You reached ${levelName(res.level_after)}!`) : null,
+    h("div", { class: `card feedback ${good ? "good" : ok ? "" : "bad shake"}` },
+      h("h2", { class: good ? "pop" : "" }, title, " ",
+        h("span", { class: "stars", "aria-label": `${n} of 3 stars` }, [0, 1, 2].map((i) => h("span", { class: i < n ? "won" : "" }, "⭐")))),
+      res.streak >= 2 ? h("p", { class: "chip hot pop" }, `🔥 ${res.streak} in a row!`) : null,
       h("p", {}, res.why, sayBtn(res.why)),
-      h("p", { class: "small" }, `${skillById(res.skill).name}: ${res.rating_before} → ${res.rating_after} `,
+      buddy(res.streak >= 3 ? `${res.streak} in a row! Can you make it ${res.streak + 1}?` : pick(LINES[good ? "good" : ok ? "ok" : "bad"])),
+      lesson ? h("button", { class: "choice", onclick: () => lessonView(lesson, () => after()) }, `📖 Learn it: ${lesson.title}`) : null,
+      young ? null : h("p", { class: "small" }, `${skillById(res.skill).name}: ${res.rating_before} → ${res.rating_after} `,
         h("span", { class: d >= 0 ? "delta-up" : "delta-down" }, `(${d >= 0 ? "+" : ""}${d})`))),
-    h("button", { class: "primary big", onclick: playNext }, "Next challenge ▶"),
+    finished ? h("button", { class: "primary big", onclick: roundDone }, "Finish round 🏁")
+             : h("button", { class: "primary big", onclick: playNext }, `Next challenge ▶ (${rd.n}/${ROUND})`),
     h("p", {}), h("button", { class: "choice", onclick: studentHome }, "See my progress"),
     reportBox(item));
+  function after() { finished ? roundDone() : playNext(); }
 }
 
 // Each renderer returns { node, value(), lock(feedback) }. onReady(bool) enables Check.
