@@ -4,7 +4,8 @@
 
 const app = document.getElementById("app");
 const nav = document.getElementById("nav");
-let CUR = null; // curriculum: levels, skills
+let CUR = null; // curriculum: grade bands, courses (each with its own level names and skills)
+let COURSE = "ai"; // the course of the student or class on screen
 
 // ── tiny helpers ──
 function h(tag, attrs, ...kids) {
@@ -45,24 +46,38 @@ function sayBtn(text) {
   return h("button", { class: "say", type: "button", "aria-label": "Read aloud", title: "Read aloud",
     onclick: () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = .9; speechSynthesis.speak(u); } }, "🔊");
 }
-const levelName = (i) => CUR.levels[i].name;
-const skillById = (id) => CUR.skills.find((s) => s.id === id);
+const course = () => CUR.courses[COURSE];
+const skills = () => course().skills;
+const levelName = (i) => course().level_names[i];
+const skillById = (id) => Object.values(CUR.courses).flatMap((c) => c.skills).find((s) => s.id === id);
+function useCourse(id) {
+  COURSE = CUR.courses[id] ? id : CUR.default_course;
+  document.body.classList.toggle("money", COURSE === "money");
+}
+function bandOptions() {
+  return CUR.levels.map((lv, i) => h("option", { value: i }, lv.grades));
+}
+function courseSelect() {
+  return h("select", { "aria-label": "Course" }, Object.values(CUR.courses).map((c) => h("option", { value: c.id }, `${c.icon} ${c.name}`)));
+}
+// Shown wherever money content appears.
+const MONEY_NOTE = "Education, not legal, tax, or financial advice. Rules change and vary by state — check official sources (IRS.gov, your Secretary of State) before you file anything.";
 function levelTag(i) { return h("span", { class: `tag lv${i}` }, `${levelName(i)} · ${CUR.levels[i].grades}`); }
 function bar(frac) { const s = h("span"); s.style.width = `${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%`; return h("div", { class: "bar" }, s); }
 function ladder(level) {
   return h("div", { class: "ladder", "aria-label": `Level ${level + 1} of 6: ${levelName(level)}` },
-    CUR.levels.map((lv, i) => h("div", { class: `lv${i} ${i <= level ? "on" : ""} ${i === level ? "here" : ""}` }, lv.name)));
+    course().level_names.map((name, i) => h("div", { class: `lv${i} ${i <= level ? "on" : ""} ${i === level ? "here" : ""}` }, name)));
 }
 function setNav(items) { nav.replaceChildren(...items.map(([label, fn]) => h("button", { class: "link", onclick: fn }, label))); }
 function errBox() { return h("p", { class: "error", role: "alert" }); }
 
 // ────────────────────────────── home ──────────────────────────────
 function home() {
-  document.body.classList.remove("young");
+  document.body.classList.remove("young", "money");
   setNav([]);
   show(
     h("div", { class: "hero" },
-      h("h1", {}, "Learn AI by playing 🪜"),
+      h("h1", {}, "Learn the skills school skips 🪜"),
       h("p", { class: "muted" }, "Games and challenges from kindergarten to a bachelor's degree. Climb the ladder one skill at a time.")),
     h("div", { class: "grid" },
       h("div", { class: "card" }, h("h2", {}, "🎒 I'm a student"),
@@ -74,13 +89,13 @@ function home() {
         h("p", {}, "Make a class in 30 seconds. See every student's skills on one screen."),
         h("button", { class: "primary big", onclick: teacherCreate }, "Create a class"),
         h("p", {}), h("button", { class: "choice", onclick: teacherOpen }, "Open my class with my teacher key"))),
-    h("h2", {}, "The ladder"),
-    h("div", { class: "grid" }, CUR.levels.map((lv, i) =>
-      h("div", { class: "card" }, h("span", { class: `tag lv${i}` }, `Level ${i + 1}`), h("h2", {}, lv.name),
-        h("p", { class: "muted" }, `${lv.grades} · ages ${lv.ages}`), h("p", { class: "small" }, `${CUR.counts[i]} challenges`)))),
-    h("h2", {}, "Six skills"),
-    h("div", { class: "grid" }, CUR.skills.map((s) =>
-      h("div", { class: "card" }, h("strong", {}, `${s.icon} ${s.name}`), h("p", { class: "muted small" }, s.blurb)))),
+    h("h2", {}, "Courses"),
+    ...Object.values(CUR.courses).map((c) => h("div", { class: "card" },
+      h("h2", {}, `${c.icon} ${c.name}`), h("p", { class: "muted" }, c.blurb),
+      h("div", { class: "ladder" }, c.level_names.map((name, i) => h("div", { class: `lv${i} on`, title: CUR.levels[i].grades }, name))),
+      h("p", { class: "small muted" }, `${Object.values(CUR.counts[c.id]).reduce((a, b) => a + b, 0)} challenges across 6 levels, from ${CUR.levels[0].grades} to ${CUR.levels[5].grades}`),
+      h("div", { class: "grid" }, c.skills.map((s) =>
+        h("div", {}, h("strong", {}, `${s.icon} ${s.name}`), h("p", { class: "muted small" }, s.blurb)))))),
   );
 }
 
@@ -107,18 +122,20 @@ function studentJoin() {
 
 function soloStart() {
   const nick = h("input", { maxlength: 24, autocomplete: "off", placeholder: "Nickname", "aria-label": "Nickname" });
-  const band = h("select", { "aria-label": "Grade band" }, CUR.levels.map((lv, i) => h("option", { value: i }, `${lv.grades} — ${lv.name}`)));
+  const band = h("select", { "aria-label": "Grade band" }, bandOptions());
+  const pick = courseSelect();
   const err = errBox();
   const go = async () => {
     try {
-      const me = await api("POST", "/api/join", { nickname: nick.value, band: Number(band.value) });
+      const me = await api("POST", "/api/join", { nickname: nick.value, band: Number(band.value), course: pick.value });
       store.set("studentCode", me.login_code);
       welcome(me);
     } catch (e) { err.textContent = e.message; }
   };
   setNav([["← Home", home]]);
   show(h("div", { class: "card" }, h("h1", {}, "Practice on your own"),
-    h("label", {}, "Nickname"), nick, h("label", {}, "Where are you in school?"), band, err,
+    h("label", {}, "Nickname"), nick, h("label", {}, "What do you want to learn?"), pick,
+    h("label", {}, "Where are you in school?"), band, err,
     h("button", { class: "primary big", onclick: go }, "Start")));
 }
 
@@ -149,6 +166,7 @@ async function studentHome() {
   let me;
   try { me = await api("GET", "/api/me", undefined, "student"); }
   catch (e) { if (e.status === 401) { store.set("studentCode", null); return home(); } throw e; }
+  useCourse(me.course);
   document.body.classList.toggle("young", me.band <= 1);
   setNav([["Log out", () => { store.set("studentCode", null); home(); }]]);
   const lvl = me.level;
@@ -156,7 +174,7 @@ async function studentHome() {
   const boardSlot = h("div");
   show(
     h("div", { class: "card" },
-      h("div", { class: "row" }, h("h1", {}, `Hi, ${me.nickname}!`)),
+      h("div", { class: "row" }, h("h1", {}, `Hi, ${me.nickname}!`), h("span", { class: "tag" }, `${course().icon} ${course().name}`)),
       h("p", {}, "Your estimated level: ", levelTag(lvl)),
       ladder(lvl),
       h("p", { class: "small muted" }, `${Math.round(me.level_progress * 100)}% of the way to ${nextName}`), bar(me.level_progress),
@@ -166,13 +184,14 @@ async function studentHome() {
         me.growth ? ` · ${me.growth > 0 ? "+" : ""}${me.growth} since you started` : "",
         me.class ? ` · class: ${me.class.name}` : "")),
     h("h2", {}, "My skills"),
-    h("div", { class: "grid" }, CUR.skills.map((s) => {
+    h("div", { class: "grid" }, skills().map((s) => {
       const k = me.skills[s.id];
       return h("div", { class: "card skill" }, h("strong", {}, `${s.icon} ${s.name}`), h("span", { class: `tag lv${k.level}` }, levelName(k.level)),
         bar(k.progress), h("span", { class: "small muted" }, k.n ? `${k.n} tried · rating ${k.rating}` : "not tried yet"));
     })),
     boardSlot,
     h("p", { class: "small muted" }, "Levels are early estimates. They get more accurate the more you play."),
+    COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null,
     h("p", { class: "small muted" }, `Your login code: ${me.login_code} · `,
       h("button", { class: "link small", onclick: exportRecord }, "⬇ Download my learning record")));
   if (me.class && me.class.leaderboard) {
@@ -221,7 +240,8 @@ async function playNext() {
     h("div", { class: "card" },
     h("div", { class: "row" }, levelTag(item.level), h("span", { class: "tag" }, `${skill.icon} ${skill.name}`)),
     h("p", { class: "prompt" }, item.prompt, sayBtn(item.prompt)),
-    r.node, err, r.hideCheck ? null : checkBtn), after);
+    r.node, err, r.hideCheck ? null : checkBtn,
+    COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null), after);
 }
 
 function checkinSaved(res) {
@@ -347,7 +367,7 @@ const RENDER = {
     });
     upd();
     return {
-      node: h("div", {}, groups, h("strong", {}, "Your prompt:"), preview),
+      node: h("div", {}, groups, h("strong", {}, `${item.preview}:`), preview),
       value: () => picks,
       lock(fb) {
         groups.forEach((g, i) => { g._bs.forEach((b) => (b.disabled = true)); const t = fb.slots[i];
@@ -377,6 +397,24 @@ const RENDER = {
         test.replaceChildren(h("strong", {}, `🤖 Test results: the robot got ${fb.right.filter(Boolean).length} of ${fb.right.length} right`),
           h("ul", {}, item.test.map((t, i) => h("li", {}, `${t} → robot said ${item.classes[fb.predictions[i]]} `, fb.right[i] ? "✅" : `❌ (it's ${item.classes[fb.truth[i]]})`))));
         if (fb.labels_right.some((x) => !x)) test.append(h("p", { class: "small" }, "Some training labels were wrong (marked in red) — the robot learned your mistakes!"));
+      },
+    };
+  },
+
+  number(item, onReady, submit) {
+    const input = h("input", { type: "number", inputmode: "decimal", step: "any", "aria-label": "Your answer", class: "numin",
+      oninput: () => onReady(input.value.trim() !== "" && Number.isFinite(Number(input.value))),
+      onkeydown: (e) => { if (e.key === "Enter" && input.value.trim() !== "") submit(); } });
+    const out = h("p", {});
+    setTimeout(() => input.focus(), 0);
+    return {
+      node: h("div", {}, h("div", { class: "row numrow" }, item.prefix ? h("strong", { class: "numaffix" }, item.prefix) : null, input,
+        item.unit ? h("strong", { class: "numaffix" }, item.unit) : null), out),
+      value: () => Number(input.value),
+      lock(fb) {
+        input.disabled = true;
+        const fmt = (v) => `${item.prefix}${Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 })}${item.unit === "%" ? "%" : item.unit ? " " + item.unit : ""}`;
+        out.replaceChildren(h("strong", {}, `Answer: ${fmt(fb.answer)}`));
       },
     };
   },
@@ -419,14 +457,15 @@ function drawLoss(canvas, path, target) {
 // ─────────────────────────── teachers ────────────────────────────
 function teacherCreate() {
   const name = h("input", { maxlength: 60, placeholder: "e.g. Ms. Rivera — 3rd period", "aria-label": "Class name" });
-  const band = h("select", { "aria-label": "Grade band" }, CUR.levels.map((lv, i) => h("option", { value: i }, `${lv.grades} — ${lv.name}`)));
+  const band = h("select", { "aria-label": "Grade band" }, bandOptions());
+  const pick = courseSelect();
   const lb = h("input", { type: "checkbox" });
   const syncLb = () => { lb.checked = Number(band.value) >= 2; };
   band.addEventListener("change", syncLb); syncLb();
   const err = errBox();
   const go = async () => {
     try {
-      const r = await api("POST", "/api/classes", { name: name.value, band: Number(band.value), leaderboard: lb.checked });
+      const r = await api("POST", "/api/classes", { name: name.value, band: Number(band.value), course: pick.value, leaderboard: lb.checked });
       store.set("teacherKey", r.teacher_key);
       setNav([["← Home", home]]);
       show(h("div", { class: "card" }, h("h1", {}, "Your class is ready ✅"),
@@ -439,7 +478,7 @@ function teacherCreate() {
   };
   setNav([["← Home", home]]);
   show(h("div", { class: "card" }, h("h1", {}, "Create a class"),
-    h("label", {}, "Class name"), name, h("label", {}, "Grade band"), band,
+    h("label", {}, "Class name"), name, h("label", {}, "Course"), pick, h("label", {}, "Grade band"), band,
     h("p", { class: "small muted" }, "Challenges adapt to each student, from one level below this band to two above."),
     h("label", { class: "check" }, lb, "Show students a class leaderboard"),
     h("p", { class: "small muted" }, "Off by default for grades K-5. Growth is shown next to rank so improvement counts, not just raw score."),
@@ -465,6 +504,7 @@ async function teacherDash() {
   try { c = await api("GET", "/api/teacher/class", undefined, "teacher"); }
   catch (e) { if (e.status === 401) { store.set("teacherKey", null); return home(); } throw e; }
   document.body.classList.remove("young");
+  useCourse(c.course);
   setNav([["↻ Refresh", teacherDash], ["Sign out", () => { store.set("teacherKey", null); home(); }]]);
   const lb = h("input", { type: "checkbox", checked: c.leaderboard, onchange: async () => {
     await api("PATCH", "/api/teacher/class", { leaderboard: lb.checked }, "teacher");
@@ -476,17 +516,17 @@ async function teacherDash() {
   };
   const s = c.students;
   const avg = s.length ? Math.round(s.reduce((t, p) => t + p.overall, 0) / s.length) : null;
-  const weakest = s.length ? CUR.skills.map((sk) => [sk, s.reduce((t, p) => t + p.skills[sk.id].rating, 0) / s.length]).sort((a, b) => a[1] - b[1])[0][0] : null;
+  const weakest = s.length ? skills().map((sk) => [sk, s.reduce((t, p) => t + p.skills[sk.id].rating, 0) / s.length]).sort((a, b) => a[1] - b[1])[0][0] : null;
   const weekAgo = Date.now() / 1000 - 7 * 86400;
   const activeWeek = s.filter((p) => p.attempts > 0 && p.last_active >= weekAgo).length;
   const focus = h("select", { "aria-label": "Today's focus", onchange: async () => {
     await api("PATCH", "/api/teacher/class", { focus: focus.value || null }, "teacher");
   } }, h("option", { value: "" }, "Any skill (students get their weakest skills)"),
-    CUR.skills.map((sk) => h("option", { value: sk.id, selected: c.focus === sk.id }, `${sk.icon} ${sk.name}`)));
+    skills().map((sk) => h("option", { value: sk.id, selected: c.focus === sk.id }, `${sk.icon} ${sk.name}`)));
   const cards = h("div", { class: "cards" }, s.map((p) => h("div", { class: "lc" },
     h("strong", {}, "AI Ladder login"), h("p", {}, p.nickname), h("p", { class: "joincode" }, p.login_code), h("p", { class: "small" }, c.name))));
   show(
-    h("div", { class: "card" }, h("h1", {}, c.name), h("p", {}, "Grade band: ", levelTag(c.band)),
+    h("div", { class: "card" }, h("h1", {}, c.name), h("p", {}, h("span", { class: "tag" }, `${course().icon} ${course().name}`), " · Grade band: ", levelTag(c.band)),
       h("p", { class: "muted" }, "Class code for students:"), h("p", { class: "joincode" }, c.join_code),
       h("label", { class: "check" }, lb, "Students can see the class growth board (ranks by improvement, not score)"),
       h("label", {}, "Practice focus"), focus,
@@ -504,12 +544,12 @@ async function teacherDash() {
     s.length === 0 ? h("div", { class: "card" }, h("p", {}, `No students yet. Put the code ${c.join_code} on the board and have students choose “Join my class.”`)) :
     h("div", { class: "card tablewrap" }, h("table", {},
       h("thead", {}, h("tr", {}, ["Nickname", "Login", "Level", "Rating", "Growth", "Done", "Avg"].map((t) => h("th", {}, t)),
-        CUR.skills.map((sk) => h("th", { title: sk.name }, sk.icon)), h("th", {}, ""))),
+        skills().map((sk) => h("th", { title: sk.name }, sk.icon)), h("th", {}, ""))),
       h("tbody", {}, s.map((p) => h("tr", {},
         h("td", {}, h("strong", {}, p.nickname)), h("td", {}, p.login_code),
         h("td", {}, h("span", { class: `tag lv${p.level}` }, levelName(p.level))), h("td", {}, p.overall),
         h("td", {}, `${p.growth > 0 ? "+" : ""}${p.growth}`), h("td", {}, p.attempts), h("td", {}, `${Math.round(p.avg_score * 100)}%`),
-        CUR.skills.map((sk) => { const k = p.skills[sk.id];
+        skills().map((sk) => { const k = p.skills[sk.id];
           return h("td", { class: `cell lv${k.level}`, title: `${sk.name}: ${levelName(k.level)}, rating ${k.rating}, ${k.n} tried` }, k.rating); }),
         h("td", {}, h("button", { class: "link danger", onclick: async () => {
           if (!confirm(`Permanently delete ${p.nickname} and all their data?`)) return;

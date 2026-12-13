@@ -8,6 +8,9 @@ Scores are in [0, 1] so partial credit feeds the rating update smoothly.
 """
 
 
+import math
+
+
 class BadResponse(ValueError):
     pass
 
@@ -39,7 +42,7 @@ def serve(item, rng):
         perms = [_perm(rng, len(s["options"])) for s in item["slots"]]
         slots = [{"label": s["label"], "options": [s["options"][i]["text"] for i in p]}
                  for s, p in zip(item["slots"], perms)]
-        return {**base, "slots": slots}, {"perms": perms}
+        return {**base, "slots": slots, "preview": item.get("preview", "Your prompt")}, {"perms": perms}
     if kind == "teach":
         p = _perm(rng, len(item["train"]))
         return {**base, "classes": item["classes"],
@@ -48,6 +51,8 @@ def serve(item, rng):
     if kind == "tune":
         return {**base, "start": item["start"], "target": item["target"], "steps": item["steps"],
                 "lr_min": 0.01, "lr_max": 1.2}, {}
+    if kind == "number":
+        return {**base, "unit": item["unit"], "prefix": item["prefix"]}, {}
     raise ValueError(f"unknown challenge type {kind}")
 
 
@@ -166,5 +171,11 @@ def grade(item, state, response):
         else:
             score = 0.0
         return score, {"path": path, "final_loss": loss}
+
+    if kind == "number":
+        if not isinstance(response, (int, float)) or isinstance(response, bool) or not math.isfinite(response):
+            raise BadResponse("type a number")
+        ok = abs(response - item["answer"]) <= item["tolerance"] + 1e-9
+        return (1.0 if ok else 0.0), {"answer": item["answer"]}
 
     raise ValueError(f"unknown challenge type {kind}")

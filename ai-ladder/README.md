@@ -1,7 +1,12 @@
 # 🪜 AI Ladder
 
-**Classroom software that teaches students to understand and use AI — from kindergarten through a
-bachelor's degree — and ranks each student's learning on one continuous scale.**
+**Classroom software that teaches the skills school skips — using AI, and real money & business
+skills — from kindergarten through a bachelor's degree, and ranks each student's learning on one
+continuous scale.**
+
+Two courses share one engine: **🤖 AI Literacy** and **💰 Money & Business** (credit and leverage,
+starting an LLC, getting an EIN, taxes, investing, business finance). A teacher picks the course
+when creating a class.
 
 Students play short, age-appropriate games and challenges. Every answer updates a skill rating, so
 teachers see at a glance where each student is working ("3rd grader, but reasoning at a middle-school
@@ -12,7 +17,7 @@ level") and which skill the class needs next.
 ```bash
 cd ai-ladder
 python3 server.py          # open http://localhost:8080
-python3 test_ladder.py     # 22 tests: content, grading, ratings, calibration, full HTTP classroom flow
+python3 test_ladder.py     # 26 tests: content, grading, ratings, calibration, full HTTP classroom flow
 python3 calibrate.py       # after a pilot: measure real question difficulty + list flagged questions
 ```
 
@@ -23,7 +28,9 @@ docker build -t ai-ladder ai-ladder
 docker run -p 8080:8080 -v ladder-data:/data ai-ladder
 ```
 
-## The ladder: six levels
+## AI Literacy course
+
+### Six levels
 
 | Level | Name | Grades | What it feels like |
 |---|---|---|---|
@@ -34,7 +41,7 @@ docker run -p 8080:8080 -v ladder-data:/data ai-ladder
 | 5 | Scholar | College yr 1-2 | Convolution math, A*, precision/recall, tune gradient descent, RAG, fairness metrics. |
 | 6 | Researcher | College yr 3-4 | ViT, CLIP, Bayes, Adam, RLHF, fairness impossibility results, EU AI Act, agent security. |
 
-## Six skills
+### Six skills
 
 Five come from the **AI4K12 "Five Big Ideas in AI"**, the framework most US state AI-education
 guidance builds on. The sixth covers hands-on use of AI tools:
@@ -42,7 +49,31 @@ guidance builds on. The sixth covers hands-on use of AI tools:
 👁️ Perception · 🧩 Representation & Reasoning · 📈 Learning · 💬 Natural Interaction ·
 ⚖️ Societal Impact · 🛠️ Using AI Tools (prompting, checking AI's work)
 
-## Seven kinds of challenges (97 in the bank)
+## 💰 Money & Business course (97 challenges)
+
+Personal-finance classes (required in about 30 states) cover budgeting and saving. This course
+goes further, into what business owners actually use: credit as leverage, forming an LLC, EINs,
+business credit, taxes for the self-employed, and reading a business's numbers.
+
+| Level | Name | Grades | Examples |
+|---|---|---|---|
+| 1 | Saver | K-2 | Budgets, what interest is, owning a "share", lemonade-stand money in vs out, "you won $1,000,000" scams. |
+| 2 | Earner | 3-5 | Gross vs net pay, emergency funds, 50/30/20, what a credit score is, debit vs credit, profit, why a business keeps its own bank account. |
+| 3 | Planner | 6-8 | W-2 vs 1099, FDIC, credit-score factors, the CARD Act, index funds, Rule of 72, **steps to form an LLC**, **what an EIN is**, **paying a site $199 for an EIN (it's free at IRS.gov)**, credit freezes. |
+| 4 | Builder | 9-12 | FICO factors, utilization, authorized users and secured cards, self-employment tax (15.3%), quarterly estimates, **building business credit**, **leverage: how a loan multiplies gains *and* losses**, 401(k) match, compound growth. |
+| 5 | Founder | College yr 1-2 | Personal guarantees, PAYDEX, piercing the corporate veil, S-corp election, cash flow and runway, gross margin, operating agreements. |
+| 6 | Owner | College yr 3-4 | DSCR and bank lending, equity and post-money valuation, cap tables, indemnification, commingling funds, rules that change (e.g. BOI reporting). |
+
+Six skills: 💵 Earning · 🏦 Saving & Banking · 💳 Credit & Leverage · 📈 Investing ·
+🏢 Starting a Business · 🛡️ Taxes, Law & Protection.
+
+Money challenges include **number** questions (type the answer: "You borrow $40,000 and the
+investment drops 50%. How much of your own money is gone?"). Every worked answer is recomputed in
+the tests. The app shows a note on money screens: *education, not legal, tax, or financial advice;
+rules change and vary by state.* Content should get a review from a finance/business educator before
+a pilot.
+
+## Eight kinds of challenges
 
 | Type | What the student does |
 |---|---|
@@ -53,6 +84,7 @@ guidance builds on. The sixth covers hands-on use of AI tools:
 | Prompt builder | Assemble a prompt from parts; scored against a rubric, with a stronger option shown for each part. |
 | **Teach the robot** | Label training examples; a **real nearest-neighbour model** trained on *your* labels is tested on new examples. Mislabel, and the robot learns your mistakes. |
 | **Tune gradient descent** | Pick a learning rate and watch the loss curve converge or blow up. |
+| Number | Type a numeric answer (money math), graded with a tolerance. |
 
 **Strategy and pilot plan:** see [PLAN.md](PLAN.md).
 
@@ -122,7 +154,10 @@ Students (and their families) can **download their full learning record** as a f
 
 | File | Contents |
 |---|---|
-| `content.py` | Levels, skills, and the full challenge bank. Add challenges here. |
+| `content.py` | Course registry: levels, courses, check-in selection. |
+| `challenges.py` | Challenge-building helpers shared by all courses. |
+| `course_ai.py` | AI Literacy challenges. |
+| `course_money.py` | Money & Business challenges. Add a course by adding a `course_*.py` file. |
 | `grading.py` | Serves shuffled challenges and grades them, including the kNN and gradient-descent simulators. |
 | `rating.py` | The Elo rating scale, levels, and adaptive targeting. |
 | `server.py` | HTTP API and SQLite storage, standard library only. |
@@ -135,7 +170,7 @@ Students (and their families) can **download their full learning record** as a f
   these to adopt at scale.
 - **Live AI sandbox.** A moderated chatbot for grades 6+ where students practise prompting against
   a real model, gated by teacher approval and a district-signed data agreement.
-- **Content growth.** 97 challenges is a working core. Target 50+ per level, with educator review,
+- **Content growth.** 97 challenges per course is a working core. Target 50+ per level, with educator review,
   plus Spanish translation.
 - **Standards mapping report.** Map challenges to each state's CS/AI standards and to the
   CSTA K-12 standards, and give teachers a printable per-student progress report for parents.

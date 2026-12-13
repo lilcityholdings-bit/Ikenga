@@ -147,3 +147,7 @@ td.cell { text-align: center; font-weight: 700; color: #fff; border-radius: 6px;
   .ladder > div { font-size: 10px; padding: 6px 0; }
   .joincode { font-size: 1.8em; }
 }
+
+.numrow { flex-wrap: nowrap; }
+.numrow .numin { max-width: 260px; font-size: 1.3em; font-weight: 700; }
+.numaffix { font-size: 1.3em; }

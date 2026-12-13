@@ -73,7 +73,9 @@ CREATE TABLE IF NOT EXISTS calibration (
   item_id TEXT PRIMARY KEY, difficulty REAL NOT NULL, n INTEGER NOT NULL, updated REAL NOT NULL);
 """
 # Columns added after the first release; _migrate() adds them to older databases.
-MIGRATIONS = [("classes", "focus", "TEXT"), ("attempts", "rating_before", "REAL")]
+MIGRATIONS = [("classes", "focus", "TEXT"), ("attempts", "rating_before", "REAL"),
+              ("classes", "course", "TEXT NOT NULL DEFAULT 'ai'"),
+              ("students", "course", "TEXT NOT NULL DEFAULT 'ai'")]
 
 
 def sha256(s):
@@ -121,14 +123,14 @@ class Store:
                 content.ITEMS_BY_ID[r["item_id"]]["calibrated_difficulty"] = r["difficulty"]
 
     # ── accounts ──
-    def create_class(self, name, band, leaderboard):
+    def create_class(self, name, band, leaderboard, course=content.DEFAULT_COURSE):
         key = "T-" + secrets.token_urlsafe(24)
         for _ in range(10):
             join = code(6)
             try:
                 cur = self.db.execute(
-                    "INSERT INTO classes(name, band, join_code, teacher_key_hash, leaderboard, created)"
-                    " VALUES (?,?,?,?,?,?)", (name, band, join, sha256(key), int(leaderboard), time.time()))
+                    "INSERT INTO classes(name, band, join_code, teacher_key_hash, leaderboard, created, course)"
+                    " VALUES (?,?,?,?,?,?,?)", (name, band, join, sha256(key), int(leaderboard), time.time(), course))
                 self.db.commit()
                 return {"class_id": cur.lastrowid, "join_code": join, "teacher_key": key}
             except sqlite3.IntegrityError:
@@ -141,14 +143,14 @@ class Store:
             raise ApiError(401, "unknown teacher key")
         return row
 
-    def create_student(self, class_id, nickname, band):
+    def create_student(self, class_id, nickname, band, course=content.DEFAULT_COURSE):
         now = time.time()
         for _ in range(10):
             login = code(4) + "-" + code(4)
             try:
                 cur = self.db.execute(
-                    "INSERT INTO students(class_id, nickname, band, login_code, created, last_active)"
-                    " VALUES (?,?,?,?,?,?)", (class_id, nickname, band, login, now, now))
+                    "INSERT INTO students(class_id, nickname, band, login_code, created, last_active, course)"
+                    " VALUES (?,?,?,?,?,?,?)", (class_id, nickname, band, login, now, now, course))
                 break
             except sqlite3.IntegrityError as e:
                 if "nickname" in str(e) or "students_nick" in str(e) or "students.class_id" in str(e):
@@ -158,7 +160,7 @@ class Store:
         sid = cur.lastrowid
         start = rating.LEVEL_BASE[band]
         self.db.executemany("INSERT INTO ratings(student_id, skill, rating, n) VALUES (?,?,?,0)",
-                            [(sid, s, start) for s in content.SKILL_IDS])
+                            [(sid, s, start) for s in content.skill_ids(course)])
         self.db.commit()
         return self.db.execute("SELECT * FROM students WHERE id = ?", (sid,)).fetchone()
 
@@ -170,12 +172,14 @@ class Store:
         return row
 
     # ── profiles ──
-    def ratings(self, sid):
+    def ratings(self, st):
+        wanted = content.skill_ids(st["course"])
         return {r["skill"]: {"rating": r["rating"], "n": r["n"]}
-                for r in self.db.execute("SELECT * FROM ratings WHERE student_id = ?", (sid,))}
+                for r in self.db.execute("SELECT * FROM ratings WHERE student_id = ?", (st["id"],))
+                if r["skill"] in wanted}
 
     def profile(self, st):
-        rs = self.ratings(st["id"])
+        rs = self.ratings(st)
         overall = sum(r["rating"] for r in rs.values()) / len(rs)
         start = rating.LEVEL_BASE[st["band"]]
         stats = self.db.execute(
@@ -188,6 +192,7 @@ class Store:
             cls = {"name": c["name"], "leaderboard": bool(c["leaderboard"])}
         return {
             "id": st["id"], "nickname": st["nickname"], "login_code": st["login_code"], "band": st["band"],
+            "course": st["course"],
             "class": cls, "overall": round(overall), "growth": round(overall - start),
             "level": lvl, "level_progress": round(rating.progress_in_level(overall), 3),
             "attempts": stats["n"], "avg_score": round(stats["avg"], 3),
@@ -212,30 +217,31 @@ class Store:
         if ck:
             done = {r["item_id"] for r in self.db.execute(
                 "SELECT item_id FROM checkin_answers WHERE checkin_id = ? AND student_id = ?", (ck["id"], sid))}
-            todo = [i for i in content.CHECKIN_IDS[band] if i not in done]
+            todo = [i for i in content.CHECKIN_IDS[(st["course"], band)] if i not in done]
             if todo:
                 item = content.ITEMS_BY_ID[todo[0]]
                 view, state = grading.serve(item, rng)
                 state["checkin"] = ck["id"]
                 return self._issue(sid, item, view, state)
 
-        rs = self.ratings(sid)
+        rs = self.ratings(st)
+        skill_ids = content.skill_ids(st["course"])
         lo, hi = max(0, band - 1), min(len(content.LEVELS) - 1, band + 2)
         recent = {r["item_id"] for r in self.db.execute(
             "SELECT item_id FROM attempts WHERE student_id = ? ORDER BY id DESC LIMIT ?", (sid, RECENT_WINDOW))}
-        held_out = set(content.CHECKIN_IDS[band])
-        pool = [it for it in content.ITEMS if lo <= it["level"] <= hi and it["id"] not in held_out]
+        held_out = set(content.CHECKIN_IDS[(st["course"], band)])
+        pool = [it for it in content.items(st["course"]) if lo <= it["level"] <= hi and it["id"] not in held_out]
         fresh = [it for it in pool if it["id"] not in recent] or pool
         focus = None
         if st["class_id"] is not None:
             focus = self.db.execute("SELECT focus FROM classes WHERE id = ?", (st["class_id"],)).fetchone()["focus"]
-        if focus in content.SKILL_IDS and any(it["skill"] == focus for it in fresh):
+        if focus in skill_ids and any(it["skill"] == focus for it in fresh):
             # The teacher just taught this topic: practice it today.
             skill = focus
         else:
             # Cover every skill: practice the one with the fewest attempts.
-            fewest = min(rs[s]["n"] for s in content.SKILL_IDS if any(it["skill"] == s for it in fresh))
-            skills = [s for s in content.SKILL_IDS if rs[s]["n"] == fewest and any(it["skill"] == s for it in fresh)]
+            fewest = min(rs[s]["n"] for s in skill_ids if any(it["skill"] == s for it in fresh))
+            skills = [s for s in skill_ids if rs[s]["n"] == fewest and any(it["skill"] == s for it in fresh)]
             skill = rng.choice(skills)
         cands = [it for it in fresh if it["skill"] == skill]
         target = rating.target_difficulty(rs[skill]["rating"])
@@ -255,7 +261,8 @@ class Store:
         if "checkin" in state:
             done = self.db.execute("SELECT COUNT(*) FROM checkin_answers WHERE checkin_id = ? AND student_id = ?",
                                    (state["checkin"], sid)).fetchone()[0]
-            view["checkin"] = {"n": done + 1, "total": len(content.CHECKIN_IDS[view["level"]])}
+            item = content.ITEMS_BY_ID[view["id"]]
+            view["checkin"] = {"n": done + 1, "total": len(content.CHECKIN_IDS[(item["course"], item["level"])])}
         return view
 
     @staticmethod
@@ -298,7 +305,7 @@ class Store:
             self.db.execute("DELETE FROM pending WHERE student_id = ?", (sid,))
             self.db.execute("UPDATE students SET last_active = ? WHERE id = ?", (now, sid))
             self.db.commit()
-            left = len(content.CHECKIN_IDS[item["level"]]) - self.db.execute(
+            left = len(content.CHECKIN_IDS[(item["course"], item["level"])]) - self.db.execute(
                 "SELECT COUNT(*) FROM checkin_answers WHERE checkin_id = ? AND student_id = ?",
                 (state["checkin"], sid)).fetchone()[0]
             return {"checkin": True, "remaining": left}
@@ -352,8 +359,8 @@ class Store:
         self.db.execute("DELETE FROM pending WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)"
                         " AND state LIKE '%\"checkin\"%'", (class_id,))
 
-    def checkin_results(self, class_id, band):
-        total = len(content.CHECKIN_IDS[band])
+    def checkin_results(self, class_id, band, course):
+        total = len(content.CHECKIN_IDS[(course, band)])
         out = []
         for ck in self.db.execute("SELECT * FROM checkins WHERE class_id = ? ORDER BY id", (class_id,)).fetchall():
             per = {r["student_id"]: {"score": round(r["avg"], 3), "answered": r["n"]}
@@ -517,11 +524,12 @@ def make_handler(store, limiter):
             if method == "GET" and path == "/api/health":
                 return 200, {"ok": True}
             if method == "GET" and path == "/api/curriculum":
-                return 200, {"levels": content.LEVELS, "skills": content.SKILLS,
+                return 200, {"levels": content.LEVELS, "courses": content.COURSES,
+                             "default_course": content.DEFAULT_COURSE,
                              "report_reasons": content.REPORT_REASONS,
                              "level_floor": rating.LEVEL_FLOOR,
-                             "counts": {lv["id"]: sum(1 for it in content.ITEMS if it["level"] == lv["id"])
-                                        for lv in content.LEVELS}}
+                             "counts": {c: {lv["id"]: sum(1 for it in content.items(c) if it["level"] == lv["id"])
+                                            for lv in content.LEVELS} for c in content.COURSES}}
 
             # Teachers
             if method == "POST" and path == "/api/classes":
@@ -533,9 +541,12 @@ def make_handler(store, limiter):
                     raise ApiError(400, "class name is required")
                 if not isinstance(band, int) or not 0 <= band < len(content.LEVELS):
                     raise ApiError(400, "pick a grade band")
+                course = b.get("course", content.DEFAULT_COURSE)
+                if course not in content.COURSES:
+                    raise ApiError(400, "pick a course")
                 # Public rankings default off for young kids; teachers can turn them on.
                 lb = b.get("leaderboard", band >= 2)
-                return 201, store.create_class(name, band, bool(lb))
+                return 201, store.create_class(name, band, bool(lb), course)
             if path == "/api/teacher/class":
                 c = self._teacher()
                 if method == "PATCH":
@@ -547,7 +558,7 @@ def make_handler(store, limiter):
                         store.db.execute("UPDATE classes SET name = ? WHERE id = ?",
                                          (str(b["name"]).strip()[:60], c["id"]))
                     if "focus" in b:
-                        if b["focus"] is not None and b["focus"] not in content.SKILL_IDS:
+                        if b["focus"] is not None and b["focus"] not in content.skill_ids(c["course"]):
                             raise ApiError(400, "unknown skill")
                         store.db.execute("UPDATE classes SET focus = ? WHERE id = ?", (b["focus"], c["id"]))
                     store.db.commit()
@@ -555,9 +566,10 @@ def make_handler(store, limiter):
                 elif method != "GET":
                     raise ApiError(405, "method not allowed")
                 return 200, {"id": c["id"], "name": c["name"], "band": c["band"], "join_code": c["join_code"],
+                             "course": c["course"],
                              "leaderboard": bool(c["leaderboard"]), "focus": c["focus"],
                              "students": store.roster(c["id"]),
-                             "checkins": store.checkin_results(c["id"], c["band"]),
+                             "checkins": store.checkin_results(c["id"], c["band"], c["course"]),
                              "reports": store.reports(c["id"])}
             if method == "POST" and path == "/api/teacher/checkins":
                 c = self._teacher()
@@ -577,11 +589,12 @@ def make_handler(store, limiter):
                 buf = io.StringIO()
                 w = csv.writer(buf)
                 w.writerow(["nickname", "login_code", "level", "overall_rating", "growth", "challenges",
-                            "avg_score"] + [s["name"] for s in content.SKILLS])
+                            "avg_score"] + [s["name"] for s in content.COURSES[c["course"]]["skills"]])
+                names = content.COURSES[c["course"]]["level_names"]
                 for p in store.roster(c["id"]):
-                    w.writerow([_csv_safe(p["nickname"]), p["login_code"], content.LEVELS[p["level"]]["name"],
+                    w.writerow([_csv_safe(p["nickname"]), p["login_code"], names[p["level"]],
                                 p["overall"], p["growth"], p["attempts"], p["avg_score"]]
-                               + [p["skills"][s]["rating"] for s in content.SKILL_IDS])
+                               + [p["skills"][s]["rating"] for s in content.skill_ids(c["course"])])
                 return 200, buf.getvalue(), "text/csv; charset=utf-8", {
                     "Content-Disposition": 'attachment; filename="ai-ladder-class.csv"'}
             m = re.fullmatch(r"/api/teacher/students/(\d+)", path)
@@ -606,12 +619,15 @@ def make_handler(store, limiter):
                     c = store.db.execute("SELECT * FROM classes WHERE join_code = ?", (jc,)).fetchone()
                     if not c:
                         raise ApiError(404, "no class with that code — check with your teacher")
-                    st = store.create_student(c["id"], nick, c["band"])
+                    st = store.create_student(c["id"], nick, c["band"], c["course"])
                 else:
                     band = b.get("band")
                     if not isinstance(band, int) or not 0 <= band < len(content.LEVELS):
                         raise ApiError(400, "pick your grade band")
-                    st = store.create_student(None, nick, band)
+                    course = b.get("course", content.DEFAULT_COURSE)
+                    if course not in content.COURSES:
+                        raise ApiError(400, "pick a course")
+                    st = store.create_student(None, nick, band, course)
                 return 201, store.profile(st)
             if method == "POST" and path == "/api/login":
                 limiter.check(self._ip())

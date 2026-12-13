@@ -41,6 +41,8 @@ def perfect_response(item, view, state):
         return [item["train"][i]["y"] for i in state["perm"]]
     if k == "tune":
         return 0.5
+    if k == "number":
+        return item["answer"]
     raise AssertionError(k)
 
 
@@ -50,15 +52,16 @@ class ContentTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_every_level_covers_every_skill(self):
-        for lv in content.LEVELS:
-            for sk in content.SKILL_IDS:
-                n = sum(1 for it in content.ITEMS if it["level"] == lv["id"] and it["skill"] == sk)
-                self.assertGreaterEqual(n, 2, f"level {lv['id']} skill {sk} has only {n} challenges")
+        for course in content.COURSES:
+            for lv in content.LEVELS:
+                for sk in content.skill_ids(course):
+                    n = sum(1 for it in content.items(course) if it["level"] == lv["id"] and it["skill"] == sk)
+                    self.assertGreaterEqual(n, 2, f"{course} level {lv['id']} skill {sk} has only {n} challenges")
 
     def test_items_well_formed(self):
         for it in content.ITEMS:
             with self.subTest(it["id"]):
-                self.assertIn(it["skill"], content.SKILL_IDS)
+                self.assertIn(it["skill"], content.skill_ids(it["course"]))
                 self.assertIn(it["tier"], (1, 2, 3))
                 self.assertTrue(it["prompt"] and it["why"])
                 if it["type"] == "mc":
@@ -72,6 +75,8 @@ class ContentTest(unittest.TestCase):
                 if it["type"] == "prompt":
                     for s in it["slots"]:
                         self.assertEqual(max(o["pts"] for o in s["options"]), 2)
+                if it["type"] == "order":
+                    self.assertEqual(len(set(it["steps"])), len(it["steps"]))
 
     def test_perfect_answers_score_full_marks(self):
         rng = random.Random(1)
@@ -86,7 +91,7 @@ class ContentTest(unittest.TestCase):
         for it in content.ITEMS:
             view, _ = grading.serve(it, rng)
             blob = json.dumps(view)
-            for leak in ('"answer"', '"bin"', '"true"', '"pts"', '"x"', '"y"'):
+            for leak in ('"answer"', '"bin"', '"true"', '"pts"', '"x"', '"y"', '"tolerance"'):
                 self.assertNotIn(leak, blob, f"{it['id']} leaks {leak}")
 
 
@@ -112,6 +117,27 @@ class GradingTest(unittest.TestCase):
         # Swap two adjacent steps: 14 of 15 pairs still in order.
         score, _ = grading.grade(it, state, [0, 1, 3, 2, 4, 5])
         self.assertAlmostEqual(score, 14 / 15)
+
+    def test_number_tolerance_and_validation(self):
+        it = content.ITEMS_BY_ID["mi4a"]  # $10,000 at 7% for 10 years ≈ $19,672, ±$50
+        self.assertEqual(grading.grade(it, {}, 19671.51)[0], 1.0)
+        self.assertEqual(grading.grade(it, {}, 19700)[0], 1.0)
+        self.assertEqual(grading.grade(it, {}, 17000)[0], 0.0)  # simple interest, a classic mistake
+        for bad in (None, "19672", True, float("nan"), float("inf"), [1]):
+            with self.assertRaises(grading.BadResponse):
+                grading.grade(it, {}, bad)
+
+    def test_money_math_answers_are_right(self):
+        """Recompute every worked number in the money course from first principles."""
+        checks = {"me1a": 5 * 3 * 4, "ms1b": 45 / (10 / 2), "me2a": 12 * 15, "mi2a": 100 * 1.1 ** 2,
+                  "mb2a": 500 - 350, "ms3c": 0.2 * 2000, "mc3b": 300 / 1000 * 100, "mi3b": 72 / 8,
+                  "me4c": (3200 + 800) / 40, "ms4b": 2500 * 6, "mc4a": 5000 * 0.24 / 12,
+                  "mc4c": 200000 * 0.10 / 40000 * 100, "mi4a": 10000 * 1.07 ** 10, "ms5b": 90000 / 20000,
+                  "mc5b": 60000 / 48000, "mi5b": 250000 / 0.20, "mb5c": (200000 - 120000) / 200000 * 100}
+        for item_id, truth in checks.items():
+            with self.subTest(item_id):
+                it = content.ITEMS_BY_ID[item_id]
+                self.assertLessEqual(abs(it["answer"] - truth), it["tolerance"] + 1e-6)
 
     def test_bad_responses_rejected(self):
         it = content.ITEMS_BY_ID["p0a"]
@@ -149,10 +175,17 @@ class CalibrationTest(unittest.TestCase):
         scores = [1.0 if rng.random() < rating.expected(r, true_d) else 0.0 for r in ratings]
         self.assertLess(abs(rating.fit_difficulty(ratings, scores) - true_d), 40)
 
+    def test_flagship_money_lessons_stay_in_practice(self):
+        """Check-in questions are held out of practice, so the course's core lessons
+        (forming an LLC, free EINs, leverage, compounding, business credit) must not be check-ins."""
+        held_out = {i for ids in content.CHECKIN_IDS.values() for i in ids}
+        for item_id in ("mb3a", "mp3a", "mb4b", "mc4c", "mc4d", "mi4a"):
+            self.assertNotIn(item_id, held_out)
+
     def test_checkin_items_one_per_skill_at_level(self):
-        for lv, ids in content.CHECKIN_IDS.items():
+        for (course, lv), ids in content.CHECKIN_IDS.items():
             items = [content.ITEMS_BY_ID[i] for i in ids]
-            self.assertEqual([it["skill"] for it in items], content.SKILL_IDS)
+            self.assertEqual([it["skill"] for it in items], content.skill_ids(course))
             self.assertTrue(all(it["level"] == lv for it in items))
 
 
@@ -212,7 +245,7 @@ class ApiTest(unittest.TestCase):
             self.assertTrue(res["correct"])
             skills.add(res["skill"])
             view = self.call("GET", "/api/next", headers=sk)[1]
-        self.assertEqual(skills, set(content.SKILL_IDS))
+        self.assertEqual(skills, set(content.skill_ids("ai")))
         prof = self.call("GET", "/api/me", headers=sk)[1]
         self.assertGreater(prof["growth"], 50)  # ~85-120 in practice; depends on which items were drawn
 
@@ -254,7 +287,7 @@ class ApiTest(unittest.TestCase):
     def test_checkin_before_after(self):
         cls, tk = self.new_class(band=2)
         me, sk = self.new_student(cls, "Nova")
-        ids = content.CHECKIN_IDS[2]
+        ids = content.CHECKIN_IDS[("ai", 2)]
         self.assertEqual(self.call("POST", "/api/teacher/checkins", {"label": "Before"}, tk)[0], 201)
 
         # Every check-in question comes first, in order; no answers revealed, ratings untouched.
@@ -358,6 +391,8 @@ class ApiTest(unittest.TestCase):
         self.assertIn("focus", {r["name"] for r in st.db.execute("PRAGMA table_info(classes)")})
         self.assertIn("rating_before", {r["name"] for r in st.db.execute("PRAGMA table_info(attempts)")})
         self.assertEqual(st.db.execute("SELECT name FROM classes").fetchone()[0], "Old class")
+        # Classes from before courses existed are AI Literacy classes.
+        self.assertEqual(st.db.execute("SELECT course FROM classes").fetchone()[0], "ai")
 
     def test_keepalive_unread_body_does_not_corrupt_next_request(self):
         """Browsers reuse connections. A body the route never reads (or that an auth
@@ -383,6 +418,43 @@ class ApiTest(unittest.TestCase):
         r = conn.getresponse(); r.read()
         self.assertEqual(r.status, 200)
         conn.close()
+
+    def test_money_course_class(self):
+        st, cls = self.call("POST", "/api/classes", {"name": "Business 101", "band": 3, "course": "money"})
+        self.assertEqual(st, 201)
+        tk = {"X-Teacher-Key": cls["teacher_key"]}
+        me, sk = self.new_student(cls, "Founder")
+        self.assertEqual(me["course"], "money")
+        self.assertEqual(set(me["skills"]), set(content.skill_ids("money")))
+
+        skills = set()
+        for _ in range(12):
+            view, res = self.answer_perfectly(me, sk)
+            self.assertEqual(content.ITEMS_BY_ID[view["id"]]["course"], "money")
+            self.assertTrue(res["correct"])
+            skills.add(res["skill"])
+        self.assertEqual(skills, set(content.skill_ids("money")))
+
+        # Focus must be one of this course's skills.
+        self.assertEqual(self.call("PATCH", "/api/teacher/class", {"focus": "learning"}, tk)[0], 400)
+        self.assertEqual(self.call("PATCH", "/api/teacher/class", {"focus": "business"}, tk)[0], 200)
+        view = self.call("GET", "/api/next", headers=sk)[1]
+        self.assertEqual(view["skill"], "business")
+
+        # Check-ins use this course's questions.
+        self.call("POST", "/api/answer", {"item_id": view["id"], "response": self.perfect(me["login_code"], view)}, sk)
+        self.call("POST", "/api/teacher/checkins", {"label": "Before"}, tk)
+        self.assertEqual(self.call("GET", "/api/next", headers=sk)[1]["id"], content.CHECKIN_IDS[("money", 3)][0])
+
+        dash = self.call("GET", "/api/teacher/class", headers=tk)[1]
+        self.assertEqual(dash["course"], "money")
+        csv_txt = self.call("GET", "/api/teacher/export.csv", headers=tk, raw=True)[1]
+        self.assertIn("Starting a Business", csv_txt.splitlines()[0])
+        self.assertIn("Builder", csv_txt)  # money-course level name for grades 9-12
+
+        self.assertEqual(self.call("POST", "/api/classes", {"name": "x", "band": 1, "course": "cooking"})[0], 400)
+        st, solo = self.call("POST", "/api/join", {"nickname": "Solo", "band": 4, "course": "money"})
+        self.assertEqual((st, solo["course"]), (201, "money"))
 
     def test_solo_and_validation(self):
         self.assertEqual(self.call("POST", "/api/join", {"nickname": "Ada", "band": 5})[0], 201)
