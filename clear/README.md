@@ -1,5 +1,8 @@
 # Keptvow Clear
 
+> **Archived (December 2026).** The founder stopped this project. The code is kept here for
+> reference; it was never deployed and never handled real money.
+
 Get paid when AI agents use your MCP server or API, including agents you've never dealt with.
 
 Before you serve an agent, Clear checks its **Keptvow** record and its owner's spending limits.
