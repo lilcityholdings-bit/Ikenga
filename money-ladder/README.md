@@ -1,59 +1,37 @@
-# 🪜 AI Ladder
+# 💰 Money Ladder
 
-**Classroom software that teaches the skills school skips — using AI, and real money & business
-skills — from kindergarten through a bachelor's degree, and ranks each student's learning on one
-continuous scale.**
+**Financial literacy for classrooms, from kindergarten through a bachelor's degree: how money
+works, how the debt system works, credit and leverage, investing, taxes, and starting a real
+business. Students play short games and read quick lessons, and every answer updates a skill
+rating on one continuous scale.**
 
-Two courses share one engine: **🤖 AI Literacy** and **💰 Money & Business** (credit and leverage,
-starting an LLC, getting an EIN, taxes, investing, business finance). A teacher picks the course
-when creating a class.
+Most personal-finance classes stop at budgets and credit cards. Money Ladder goes on to what people
+usually learn the hard way: what happens when you stop paying a debt, how banks create money when
+they lend, what leverage does to gains *and* losses, how to form an LLC, and why you never pay a
+website for an EIN (it's free at IRS.gov).
 
-Students play short, age-appropriate games and challenges. Every answer updates a skill rating, so
-teachers see at a glance where each student is working ("3rd grader, but reasoning at a middle-school
-level") and which skill the class needs next.
+*Education, not legal, tax, or financial advice. The app says so on every screen. Rules change and
+vary by state, and questions that depend on current rules point students to official sources.*
+
+**Strategy and pilot plan:** see [PLAN.md](PLAN.md).
 
 ## Run it
 
 ```bash
-cd ai-ladder
+cd money-ladder
 python3 server.py          # open http://localhost:8080
-python3 test_ladder.py     # 28 tests: content, grading, ratings, calibration, full HTTP classroom flow
+python3 test_ladder.py     # tests: content, money math, grading, ratings, calibration, full classroom flow
 python3 calibrate.py       # after a pilot: measure real question difficulty + list flagged questions
 ```
 
 Only Python 3.9+ is required: no packages, no build step, no internet. With Docker:
 
 ```bash
-docker build -t ai-ladder ai-ladder
-docker run -p 8080:8080 -v ladder-data:/data ai-ladder
+docker build -t money-ladder money-ladder
+docker run -p 8080:8080 -v ladder-data:/data money-ladder
 ```
 
-## AI Literacy course
-
-### Six levels
-
-| Level | Name | Grades | What it feels like |
-|---|---|---|---|
-| 1 | Spark | K-2 | Big text, emoji, read-aloud 🔊, tap-to-answer. "Teach the robot which animals fly." |
-| 2 | Explorer | 3-5 | Pixels, training data, safe sharing, first prompts. |
-| 3 | Builder | 6-8 | Build a spam filter, spot AI hallucinations, bias in hiring AI, deepfakes. |
-| 4 | Engineer | 9-12 | CNNs, embeddings, imbalanced data, PII, few-shot prompting. |
-| 5 | Scholar | College yr 1-2 | Convolution math, A*, precision/recall, tune gradient descent, RAG, fairness metrics. |
-| 6 | Researcher | College yr 3-4 | ViT, CLIP, Bayes, Adam, RLHF, fairness impossibility results, EU AI Act, agent security. |
-
-### Six skills
-
-Five come from the **AI4K12 "Five Big Ideas in AI"**, the framework most US state AI-education
-guidance builds on. The sixth covers hands-on use of AI tools:
-
-👁️ Perception · 🧩 Representation & Reasoning · 📈 Learning · 💬 Natural Interaction ·
-⚖️ Societal Impact · 🛠️ Using AI Tools (prompting, checking AI's work)
-
-## 💰 Money & Business course (122 challenges, 13 lessons)
-
-Personal-finance classes (required in about 30 states) cover budgeting and saving. This course
-goes further, into what business owners actually use: credit as leverage, forming an LLC, EINs,
-business credit, taxes for the self-employed, and reading a business's numbers.
+## Six levels (122 challenges, 13 lessons)
 
 | Level | Name | Grades | Examples |
 |---|---|---|---|
@@ -64,43 +42,38 @@ business credit, taxes for the self-employed, and reading a business's numbers.
 | 5 | Founder | College yr 1-2 | **Leverage: how a loan multiplies gains *and* losses**, how bank lending creates money, real vs nominal returns, avalanche vs snowball, student loans in bankruptcy, self-employment tax (15.3%), quarterly estimates, building business credit, personal guarantees, piercing the corporate veil, 401(k) match, compound growth. |
 | 6 | Owner | College yr 3-4 | How the government borrows (Treasuries), bond prices vs rates, Chapter 7 vs 13 bankruptcy, inflation and fixed-rate debt, bank leverage and 2008, DSCR, S-corp election, runway, equity and valuation, cap tables, operating agreements, commingling, indemnification. |
 
-Six skills: 💵 Earning · 🏦 How Money Works · 💳 Credit, Debt & Leverage · 📈 Investing ·
-🏢 Starting a Business · 🛡️ Taxes, Law & Protection.
+Six skills: 💵 Earning & Income · 🏦 How Money Works · 💳 Credit, Debt & Leverage ·
+📈 Investing & Growth · 🏢 Starting a Business · 🛡️ Taxes, Law & Protection.
 
-**Quick lessons** teach before they test: short picture-book slides with read-aloud ("What is money?",
-"Credit cards: tool or trap?", "Where money really comes from", "When debt goes wrong"). A student who
-misses a question gets a "Learn it" button for the matching lesson.
+## Quick lessons
 
-Money challenges include **number** questions (type the answer: "You borrow $40,000 and the
-investment drops 50%. How much of your own money is gone?"). Every worked answer is recomputed in
-the tests. The app shows a note on money screens: *education, not legal, tax, or financial advice;
-rules change and vary by state.* Content should get a review from a finance/business educator before
-a pilot.
+Lessons teach before the questions test. Each is 4-5 picture-book slides with read-aloud: "What is
+money?", "Borrowing is a promise", "Why prices go up", "How banks work", "Credit cards: tool or
+trap?", "The Fed and interest rates", "How the credit system works", "Leverage: a magnifying glass",
+"Start an LLC, step by step", "Where money really comes from", "Getting out of debt", and "When debt
+goes wrong". A challenge shows a link to its lesson, and a student who misses one gets a "Learn it"
+button.
 
-## Eight kinds of challenges
+## Kinds of challenges
 
 | Type | What the student does |
 |---|---|
 | Multiple choice | Tap an answer (auto-submits, which suits little kids). |
-| Sort | Put each card in the right bin ("Safe to share" / "Keep private"). |
-| Order | Tap steps into the right order (partial credit for near-misses). |
-| Spot the hallucination | Tap every false sentence in an AI-written answer. |
-| Prompt builder | Assemble a prompt from parts; scored against a rubric, with a stronger option shown for each part. |
-| **Teach the robot** | Label training examples; a **real nearest-neighbour model** trained on *your* labels is tested on new examples. Mislabel, and the robot learns your mistakes. |
-| **Tune gradient descent** | Pick a learning rate and watch the loss curve converge or blow up. |
-| Number | Type a numeric answer (money math), graded with a tolerance. |
-
-**Strategy and pilot plan:** see [PLAN.md](PLAN.md).
+| Sort | Put each card in the right bin ("Need" / "Want", "W-2" / "1099", "Chapter 7" / "Chapter 13"). |
+| Order | Tap steps into the right order: the LLC steps, what happens after missed payments (partial credit for near-misses). |
+| Number | Type the answer to real money math: interest, APR, leverage losses, debt-to-income. Every worked answer is recomputed by the tests. |
+| Plan builder | Build a one-page business plan from parts; scored against a rubric, with a stronger option shown for each part. |
 
 ## Built to be fun for kids
 
-- **A buddy** (🤖 Bolt in AI, 🐷 Penny in Money) cheers, encourages after misses, and calls out streaks.
+- **Penny the pig 🐷** cheers, encourages after misses, and calls out streaks.
 - **Rounds of 5** with progress dots and a finish-line celebration, so sessions are short.
 - **Stars** (⭐ to ⭐⭐⭐ per challenge), **🔥 streaks**, and a **sticker book** that reveals the next
   three stickers to chase.
 - **Confetti and sounds** made in the browser (no downloads). A 🔊/🔇 button mutes them, and confetti
   turns off for anyone who has "reduce motion" set.
-- **Gentler for K-5:** no percentages or rating numbers, just stars and "Not quite — let's learn why!"
+- **Gentler for K-5:** bigger text, read-aloud, and no percentages or rating numbers, just stars and
+  "Not quite — let's learn why!"
 
 ## How ranking works
 
@@ -136,10 +109,10 @@ Create a class in 30 seconds and share a 6-letter class code. The dashboard show
 - printable login cards
 - one-click permanent deletion of a student's data
 
-Three features make AI Ladder fit around real lessons:
+Three features make Money Ladder fit around real lessons:
 
-- **Practice focus.** Just taught a lesson on bias? Set the focus to Societal Impact, and practice
-  sticks to that skill until you clear it.
+- **Practice focus.** Just taught the credit unit? Set the focus to Credit, Debt & Leverage, and
+  practice sticks to that skill until you clear it.
 - **Before / after check-ins.** Every student gets the same 6 questions (one per skill, at the class's
   level). Answers aren't revealed and ratings don't change, so the "after" check-in is a fair
   comparison. Check-in questions are also held out of normal practice so students can't memorize
@@ -156,7 +129,7 @@ Students (and their families) can **download their full learning record** as a f
   real name, or third-party login. This keeps the design inside the spirit of **COPPA** (under-13)
   and **FERPA** (education records). A district should still run its own review and sign a data
   privacy agreement before deployment.
-- **No outside AI calls, trackers, ads, or CDNs.** Everything is served from your own server, under
+- **No trackers, ads, or CDNs.** Everything is served from your own server, under
   a strict Content-Security-Policy. The app works on filtered school networks, locked-down
   Chromebooks, iPads, and phones.
 - **Accessible.** Keyboard navigable, large touch targets, read-aloud via the browser's built-in
@@ -168,25 +141,22 @@ Students (and their families) can **download their full learning record** as a f
 
 | File | Contents |
 |---|---|
-| `content.py` | Course registry: levels, courses, check-in selection. |
-| `challenges.py` | Challenge-building helpers shared by all courses. |
-| `course_ai.py` | AI Literacy challenges. |
-| `course_money.py` | Money & Business challenges. Add a course by adding a `course_*.py` file. |
-| `grading.py` | Serves shuffled challenges and grades them, including the kNN and gradient-descent simulators. |
+| `course_money.py` | Every challenge and lesson. Add or fix content here. |
+| `challenges.py` | Helpers for writing challenges. |
+| `content.py` | Indexes the course: levels, skills, check-in selection. |
+| `grading.py` | Serves shuffled challenges and grades them on the server. |
 | `rating.py` | The Elo rating scale, levels, and adaptive targeting. |
 | `server.py` | HTTP API and SQLite storage, standard library only. |
+| `calibrate.py` | Measures real question difficulty after students play. |
 | `static/` | The single-page web app (plain JavaScript). |
 | `test_ladder.py` | Tests. |
 
 ## What's next (not built yet)
 
-- **Clever / ClassLink / Google Classroom rostering and SSO.** Most US districts require one of
-  these to adopt at scale.
-- **Live AI sandbox.** A moderated chatbot for grades 6+ where students practise prompting against
-  a real model, gated by teacher approval and a district-signed data agreement.
-- **Content growth.** 97 challenges per course is a working core. Target 50+ per level, with educator review,
-  plus Spanish translation.
-- **Standards mapping report.** Map challenges to each state's CS/AI standards and to the
-  CSTA K-12 standards, and give teachers a printable per-student progress report for parents.
-- **Multi-teacher schools.** School and district admin accounts, aggregate reporting, and teacher
-  key rotation.
+- **Content review** by a personal-finance teacher and a CPA or small-business attorney (see PLAN.md).
+- **Simulations:** run a business for a "month", or watch a credit card balance over "years" of
+  minimum payments.
+- **Standards report:** map challenges to the national personal-finance standards and each state's
+  course requirements, plus a printable progress report for parents.
+- **Clever / ClassLink / Google Classroom sign-in.** Most districts need one to adopt at scale.
+- **Spanish**, and **school and district admin accounts**.

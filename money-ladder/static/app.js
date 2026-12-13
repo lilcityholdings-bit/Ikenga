@@ -1,11 +1,11 @@
 "use strict";
-// AI Ladder front end. Plain JavaScript, no build step, no third-party code,
+// Money Ladder front end. Plain JavaScript, no build step, no third-party code,
 // so it runs on locked-down school Chromebooks and old iPads alike.
 
 const app = document.getElementById("app");
 const nav = document.getElementById("nav");
 let CUR = null; // curriculum: grade bands, courses (each with its own level names and skills)
-let COURSE = "ai"; // the course of the student or class on screen
+let COURSE = "money"; // the engine supports several courses; the product ships one
 
 // ── tiny helpers ──
 function h(tag, attrs, ...kids) {
@@ -50,15 +50,9 @@ const course = () => CUR.courses[COURSE];
 const skills = () => course().skills;
 const levelName = (i) => course().level_names[i];
 const skillById = (id) => Object.values(CUR.courses).flatMap((c) => c.skills).find((s) => s.id === id);
-function useCourse(id) {
-  COURSE = CUR.courses[id] ? id : CUR.default_course;
-  document.body.classList.toggle("money", COURSE === "money");
-}
+function useCourse(id) { COURSE = CUR.courses[id] ? id : CUR.default_course; }
 function bandOptions() {
   return CUR.levels.map((lv, i) => h("option", { value: i }, lv.grades));
-}
-function courseSelect() {
-  return h("select", { "aria-label": "Course" }, Object.values(CUR.courses).map((c) => h("option", { value: c.id }, `${c.icon} ${c.name}`)));
 }
 // Shown wherever money content appears.
 const MONEY_NOTE = "Education, not legal, tax, or financial advice. Rules change and vary by state — check official sources (IRS.gov, your Secretary of State) before you file anything.";
@@ -77,8 +71,7 @@ function errBox() { return h("p", { class: "error", role: "alert" }); }
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const starCount = (score) => (score >= 0.999 ? 3 : score >= 0.66 ? 2 : score > 0 ? 1 : 0);
-const BUDDIES = { ai: ["🤖", "Bolt"], money: ["🐷", "Penny"] };
-const buddyOf = () => BUDDIES[COURSE] || BUDDIES.ai;
+const BUDDY = ["🐷", "Penny"];
 const LINES = {
   hi: ["Ready to climb? Let's go!", "I saved you a spot on the ladder!", "Let's learn something awesome today!", "Your brain is getting stronger every game!"],
   good: ["Yes! That's it!", "Big brain move!", "You make it look easy!", "Woo-hoo! Nailed it!"],
@@ -86,7 +79,7 @@ const LINES = {
   bad: ["Oops! Mistakes help your brain grow 🌱", "Tricky one! Now you know the secret.", "Every expert missed this once. Read why!"],
 };
 function buddy(text) {
-  const [face, name] = buddyOf();
+  const [face, name] = BUDDY;
   return h("div", { class: "buddy" }, h("span", { class: "buddy-face", "aria-hidden": "true" }, face),
     h("p", { class: "bubble" }, h("strong", {}, `${name}: `), text));
 }
@@ -117,7 +110,7 @@ function studentNav(...items) {
 function confetti(n = 30) {
   if (calm()) return;
   const layer = h("div", { class: "confetti", "aria-hidden": "true" });
-  const bits = COURSE === "money" ? ["⭐", "💰", "🪙", "✨", "💵", "🎉"] : ["⭐", "🎉", "✨", "💡", "🤖", "🌟"];
+  const bits = ["⭐", "💰", "🪙", "✨", "💵", "🎉"];
   for (let i = 0; i < n; i++) {
     const b = h("span", {}, bits[i % bits.length]);
     b.style.left = `${Math.random() * 100}%`;
@@ -194,7 +187,7 @@ function lessonView(lesson, back) {
         i > 0 ? h("button", { onclick: () => { i--; sfx("tap"); draw(); } }, "◀ Back") : null,
         last ? h("button", { class: "primary", onclick: () => { markSeen(lesson.id); sfx("good"); confetti(25); back(); } }, "Got it! ✅")
              : h("button", { class: "primary", onclick: () => { i++; sfx("tap"); draw(); } }, "Next ▶"))),
-      COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null);
+      h("p", { class: "small muted" }, MONEY_NOTE));
   }
   draw();
   studentNav(["← Back", back]);
@@ -214,12 +207,15 @@ function lessonList(me) {
 
 // ────────────────────────────── home ──────────────────────────────
 function home() {
-  document.body.classList.remove("young", "money");
+  document.body.classList.remove("young");
   setNav([]);
+  const c = course();
+  const total = Object.values(CUR.counts[c.id]).reduce((a, b) => a + b, 0);
   show(
     h("div", { class: "hero" },
-      h("h1", {}, "Learn the skills school skips 🪜"),
-      h("p", { class: "muted" }, "Games and challenges from kindergarten to a bachelor's degree. Climb the ladder one skill at a time.")),
+      h("h1", {}, "Learn how money really works 💰"),
+      h("p", { class: "muted" }, "Earning, saving, credit and debt, investing, and starting a real business — the money skills school skips. Games and quick lessons from kindergarten to a bachelor's degree."),
+      buddy("Hi, I'm Penny! Climb the ladder with me, one money skill at a time.")),
     h("div", { class: "grid" },
       h("div", { class: "card" }, h("h2", {}, "🎒 I'm a student"),
         h("p", {}, "Join your class with the code your teacher gives you."),
@@ -227,16 +223,16 @@ function home() {
         h("p", {}), h("button", { class: "choice", onclick: studentLogin }, "I already have a login code"),
         h("button", { class: "choice", onclick: soloStart }, "Practice on my own")),
       h("div", { class: "card" }, h("h2", {}, "🍎 I'm a teacher"),
-        h("p", {}, "Make a class in 30 seconds. See every student's skills on one screen."),
+        h("p", {}, "Make a class in 30 seconds. See every student's money skills on one screen."),
         h("button", { class: "primary big", onclick: teacherCreate }, "Create a class"),
         h("p", {}), h("button", { class: "choice", onclick: teacherOpen }, "Open my class with my teacher key"))),
-    h("h2", {}, "Courses"),
-    ...Object.values(CUR.courses).map((c) => h("div", { class: "card" },
-      h("h2", {}, `${c.icon} ${c.name}`), h("p", { class: "muted" }, c.blurb),
+    h("div", { class: "card" },
+      h("h2", {}, "🪜 Six levels"),
       h("div", { class: "ladder" }, c.level_names.map((name, i) => h("div", { class: `lv${i} on`, title: CUR.levels[i].grades }, name))),
-      h("p", { class: "small muted" }, `${Object.values(CUR.counts[c.id]).reduce((a, b) => a + b, 0)} challenges across 6 levels, from ${CUR.levels[0].grades} to ${CUR.levels[5].grades}`),
-      h("div", { class: "grid" }, c.skills.map((s) =>
-        h("div", {}, h("strong", {}, `${s.icon} ${s.name}`), h("p", { class: "muted small" }, s.blurb)))))),
+      h("p", { class: "small muted" }, `${total} challenges and ${c.lessons.length} quick lessons, from ${CUR.levels[0].grades} to ${CUR.levels[5].grades}`),
+      h("div", { class: "grid" }, c.skills.map((sk) =>
+        h("div", {}, h("strong", {}, `${sk.icon} ${sk.name}`), h("p", { class: "muted small" }, sk.blurb))))),
+    h("p", { class: "small muted" }, MONEY_NOTE),
   );
 }
 
@@ -264,18 +260,17 @@ function studentJoin() {
 function soloStart() {
   const nick = h("input", { maxlength: 24, autocomplete: "off", placeholder: "Nickname", "aria-label": "Nickname" });
   const band = h("select", { "aria-label": "Grade band" }, bandOptions());
-  const pick = courseSelect();
   const err = errBox();
   const go = async () => {
     try {
-      const me = await api("POST", "/api/join", { nickname: nick.value, band: Number(band.value), course: pick.value });
+      const me = await api("POST", "/api/join", { nickname: nick.value, band: Number(band.value) });
       store.set("studentCode", me.login_code);
       welcome(me);
     } catch (e) { err.textContent = e.message; }
   };
   setNav([["← Home", home]]);
   show(h("div", { class: "card" }, h("h1", {}, "Practice on your own"),
-    h("label", {}, "Nickname"), nick, h("label", {}, "What do you want to learn?"), pick,
+    h("label", {}, "Nickname"), nick,
     h("label", {}, "Where are you in school?"), band, err,
     h("button", { class: "primary big", onclick: go }, "Start")));
 }
@@ -319,7 +314,7 @@ async function studentHome() {
   const boardSlot = h("div");
   show(
     h("div", { class: "card" },
-      h("div", { class: "row" }, h("h1", {}, `Hi, ${me.nickname}!`), h("span", { class: "tag" }, `${course().icon} ${course().name}`)),
+      h("h1", {}, `Hi, ${me.nickname}!`),
       h("div", { class: "row" }, h("span", { class: "chip" }, `⭐ ${me.stars} stars`),
         me.streak >= 2 ? h("span", { class: "chip hot" }, `🔥 ${me.streak} in a row`) : null,
         me.best_streak ? h("span", { class: "chip" }, `Best streak: ${me.best_streak}`) : null),
@@ -343,7 +338,7 @@ async function studentHome() {
     stickers(me),
     boardSlot,
     h("p", { class: "small muted" }, "Levels are early estimates. They get more accurate the more you play."),
-    COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null,
+    h("p", { class: "small muted" }, MONEY_NOTE),
     h("p", { class: "small muted" }, `Your login code: ${me.login_code} · `,
       h("button", { class: "link small", onclick: exportRecord }, "⬇ Download my learning record")));
   if (me.class && me.class.leaderboard) {
@@ -362,7 +357,7 @@ async function exportRecord() {
   const res = await fetch("/api/me/export", { headers: { "X-Student-Code": store.get("studentCode") || "" } });
   if (!res.ok) return;
   const url = URL.createObjectURL(await res.blob());
-  const a = h("a", { href: url, download: "my-ai-ladder-record.json" }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  const a = h("a", { href: url, download: "my-money-ladder-record.json" }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
 
 // ─────────────────────────── challenges ──────────────────────────
@@ -396,7 +391,7 @@ async function playNext() {
       lesson ? h("button", { class: "link small", onclick: () => lessonView(lesson, playNext) }, `📖 Quick lesson: ${lesson.title}`) : null),
     h("p", { class: "prompt" }, item.prompt, sayBtn(item.prompt)),
     r.node, err, r.hideCheck ? null : checkBtn,
-    COURSE === "money" ? h("p", { class: "small muted" }, MONEY_NOTE) : null), after);
+    h("p", { class: "small muted" }, MONEY_NOTE)), after);
 }
 
 function checkinSaved(res) {
@@ -506,24 +501,7 @@ const RENDER = {
     };
   },
 
-  spot(item, onReady) {
-    const marked = new Set();
-    const btns = item.sentences.map((s, i) => h("button", { class: "choice", "aria-pressed": "false", onclick: (e) => {
-      marked.has(i) ? marked.delete(i) : marked.add(i);
-      e.currentTarget.classList.toggle("selected", marked.has(i));
-      e.currentTarget.setAttribute("aria-pressed", String(marked.has(i)));
-      e.currentTarget.firstChild.textContent = marked.has(i) ? "❌ " : "";
-    } }, h("span", {}), s));
-    onReady(true);
-    return {
-      node: h("div", {}, h("p", { class: "small muted" }, "Tap a sentence to mark it false ❌. Tap again to unmark."), btns),
-      value: () => [...marked],
-      lock(fb) { btns.forEach((b, i) => { b.disabled = true; b.classList.remove("selected"); b.classList.add(fb.right[i] ? "right" : "wrong");
-        b.append(h("span", { class: "small" }, fb.false_sentences.includes(i) ? "  — FALSE" : "  — true")); }); },
-    };
-  },
-
-  prompt(item, onReady) {
+  plan(item, onReady) {
     const picks = item.slots.map(() => null);
     const preview = h("div", { class: "promptpreview", "aria-live": "polite" });
     const upd = () => {
@@ -548,30 +526,6 @@ const RENDER = {
     };
   },
 
-  teach(item, onReady) {
-    const labels = item.train.map(() => null);
-    const rows = item.train.map((text, ti) => {
-      const bs = item.classes.map((c, ci) => h("button", { onclick: () => {
-        labels[ti] = ci; bs.forEach((b, j) => b.classList.toggle("selected", j === ci)); onReady(labels.every((l) => l !== null));
-      } }, c));
-      const r = h("div", { class: "sortcard" }, h("strong", {}, text), h("div", { class: "row" }, bs));
-      r._bs = bs;
-      return r;
-    });
-    const test = h("div", { class: "card" }, h("strong", {}, "🤖 After training, the robot will be tested on:"),
-      h("ul", {}, item.test.map((t) => h("li", {}, t))));
-    return {
-      node: h("div", {}, h("p", { class: "small muted" }, "Step 1: Label every training example."), rows, test),
-      value: () => labels,
-      lock(fb) {
-        rows.forEach((r, i) => { r._bs.forEach((b) => (b.disabled = true)); if (!fb.labels_right[i]) r.classList.add("wrong"); });
-        test.replaceChildren(h("strong", {}, `🤖 Test results: the robot got ${fb.right.filter(Boolean).length} of ${fb.right.length} right`),
-          h("ul", {}, item.test.map((t, i) => h("li", {}, `${t} → robot said ${item.classes[fb.predictions[i]]} `, fb.right[i] ? "✅" : `❌ (it's ${item.classes[fb.truth[i]]})`))));
-        if (fb.labels_right.some((x) => !x)) test.append(h("p", { class: "small" }, "Some training labels were wrong (marked in red) — the robot learned your mistakes!"));
-      },
-    };
-  },
-
   number(item, onReady, submit) {
     const input = h("input", { type: "number", inputmode: "decimal", step: "any", "aria-label": "Your answer", class: "numin",
       oninput: () => onReady(input.value.trim() !== "" && Number.isFinite(Number(input.value))),
@@ -589,54 +543,19 @@ const RENDER = {
       },
     };
   },
-
-  tune(item, onReady) {
-    const out = h("strong", {}, "0.10");
-    const slider = h("input", { type: "range", min: item.lr_min, max: item.lr_max, step: "0.01", value: "0.10", "aria-label": "Learning rate",
-      oninput: () => { out.textContent = Number(slider.value).toFixed(2); } });
-    const canvas = h("canvas", { width: 640, height: 260, "aria-label": "Loss curve" });
-    onReady(true);
-    return {
-      node: h("div", {}, h("p", {}, `Start: w = ${item.start} · Goal: w = ${item.target} · Steps: ${item.steps}`),
-        h("label", {}, "Learning rate: ", out), slider,
-        h("p", { class: "small muted" }, "Tip: each step moves w by −(learning rate) × 2 × (w − 3).")),
-      value: () => Number(slider.value),
-      lock(fb) { slider.disabled = true; slider.after(canvas, h("p", {}, `Final w = ${fb.path[fb.path.length - 1].toPrecision(4)}, loss = ${fb.final_loss.toPrecision(3)}`)); drawLoss(canvas, fb.path, item.target); },
-    };
-  },
 };
-
-function drawLoss(canvas, path, target) {
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height, pad = 36;
-  const css = getComputedStyle(document.documentElement);
-  const ink = css.getPropertyValue("--ink").trim(), acc = css.getPropertyValue("--accent").trim(), line = css.getPropertyValue("--line").trim();
-  const loss = path.map((w) => Math.log10(1 + (w - target) ** 2));
-  const maxL = Math.max(...loss, 1);
-  ctx.clearRect(0, 0, W, H);
-  ctx.strokeStyle = line; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(pad, pad / 2); ctx.lineTo(pad, H - pad); ctx.lineTo(W - pad / 2, H - pad); ctx.stroke();
-  ctx.fillStyle = ink; ctx.font = "13px system-ui, sans-serif";
-  ctx.fillText("loss (log scale)", pad + 4, pad / 2 + 10); ctx.fillText("step", W - pad - 10, H - 10);
-  const x = (i) => pad + (i / Math.max(1, path.length - 1)) * (W - pad * 1.5);
-  const y = (l) => H - pad - (l / maxL) * (H - pad * 1.5);
-  ctx.strokeStyle = acc; ctx.lineWidth = 3; ctx.beginPath();
-  loss.forEach((l, i) => (i ? ctx.lineTo(x(i), y(l)) : ctx.moveTo(x(i), y(l)))); ctx.stroke();
-  ctx.fillStyle = acc; loss.forEach((l, i) => { ctx.beginPath(); ctx.arc(x(i), y(l), 4, 0, 7); ctx.fill(); });
-}
 
 // ─────────────────────────── teachers ────────────────────────────
 function teacherCreate() {
   const name = h("input", { maxlength: 60, placeholder: "e.g. Ms. Rivera — 3rd period", "aria-label": "Class name" });
   const band = h("select", { "aria-label": "Grade band" }, bandOptions());
-  const pick = courseSelect();
   const lb = h("input", { type: "checkbox" });
   const syncLb = () => { lb.checked = Number(band.value) >= 2; };
   band.addEventListener("change", syncLb); syncLb();
   const err = errBox();
   const go = async () => {
     try {
-      const r = await api("POST", "/api/classes", { name: name.value, band: Number(band.value), course: pick.value, leaderboard: lb.checked });
+      const r = await api("POST", "/api/classes", { name: name.value, band: Number(band.value), leaderboard: lb.checked });
       store.set("teacherKey", r.teacher_key);
       setNav([["← Home", home]]);
       show(h("div", { class: "card" }, h("h1", {}, "Your class is ready ✅"),
@@ -649,7 +568,7 @@ function teacherCreate() {
   };
   setNav([["← Home", home]]);
   show(h("div", { class: "card" }, h("h1", {}, "Create a class"),
-    h("label", {}, "Class name"), name, h("label", {}, "Course"), pick, h("label", {}, "Grade band"), band,
+    h("label", {}, "Class name"), name, h("label", {}, "Grade band"), band,
     h("p", { class: "small muted" }, "Challenges adapt to each student, from one level below this band to two above."),
     h("label", { class: "check" }, lb, "Show students a class leaderboard"),
     h("p", { class: "small muted" }, "Off by default for grades K-5. Growth is shown next to rank so improvement counts, not just raw score."),
@@ -683,7 +602,7 @@ async function teacherDash() {
   const exportCsv = async () => {
     const res = await fetch("/api/teacher/export.csv", { headers: { "X-Teacher-Key": store.get("teacherKey") } });
     const url = URL.createObjectURL(await res.blob());
-    const a = h("a", { href: url, download: "ai-ladder-class.csv" }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    const a = h("a", { href: url, download: "money-ladder-class.csv" }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   };
   const s = c.students;
   const avg = s.length ? Math.round(s.reduce((t, p) => t + p.overall, 0) / s.length) : null;
@@ -695,9 +614,9 @@ async function teacherDash() {
   } }, h("option", { value: "" }, "Any skill (students get their weakest skills)"),
     skills().map((sk) => h("option", { value: sk.id, selected: c.focus === sk.id }, `${sk.icon} ${sk.name}`)));
   const cards = h("div", { class: "cards" }, s.map((p) => h("div", { class: "lc" },
-    h("strong", {}, "AI Ladder login"), h("p", {}, p.nickname), h("p", { class: "joincode" }, p.login_code), h("p", { class: "small" }, c.name))));
+    h("strong", {}, "Money Ladder login"), h("p", {}, p.nickname), h("p", { class: "joincode" }, p.login_code), h("p", { class: "small" }, c.name))));
   show(
-    h("div", { class: "card" }, h("h1", {}, c.name), h("p", {}, h("span", { class: "tag" }, `${course().icon} ${course().name}`), " · Grade band: ", levelTag(c.band)),
+    h("div", { class: "card" }, h("h1", {}, c.name), h("p", {}, "Grade band: ", levelTag(c.band)),
       h("p", { class: "muted" }, "Class code for students:"), h("p", { class: "joincode" }, c.join_code),
       h("label", { class: "check" }, lb, "Students can see the class growth board (ranks by improvement, not score)"),
       h("label", {}, "Practice focus"), focus,
@@ -770,7 +689,7 @@ function reportSection(reports) {
 // ── boot ──
 (async function boot() {
   try { CUR = await api("GET", "/api/curriculum"); }
-  catch { app.textContent = "Can't reach the AI Ladder server. Check your connection and reload."; return; }
+  catch { app.textContent = "Can't reach the Money Ladder server. Check your connection and reload."; return; }
   document.getElementById("brand").addEventListener("click", (e) => { e.preventDefault(); home(); });
   if (store.get("studentCode")) studentHome();
   else if (store.get("teacherKey")) teacherDash();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Ladder server — classroom AI literacy, kindergarten through a bachelor's degree.
+"""Money Ladder server — classroom financial literacy, kindergarten through a bachelor's degree.
 
 Standard library only (http.server + sqlite3): runs anywhere Python 3.9+ does,
 with nothing to install, so a district IT team can host it on one small box.
@@ -74,8 +74,8 @@ CREATE TABLE IF NOT EXISTS calibration (
 """
 # Columns added after the first release; _migrate() adds them to older databases.
 MIGRATIONS = [("classes", "focus", "TEXT"), ("attempts", "rating_before", "REAL"),
-              ("classes", "course", "TEXT NOT NULL DEFAULT 'ai'"),
-              ("students", "course", "TEXT NOT NULL DEFAULT 'ai'")]
+              ("classes", "course", "TEXT NOT NULL DEFAULT 'money'"),
+              ("students", "course", "TEXT NOT NULL DEFAULT 'money'")]
 
 
 def sha256(s):
@@ -112,6 +112,17 @@ class Store:
             cols = {r["name"] for r in self.db.execute(f"PRAGMA table_info({table})")}
             if col not in cols:
                 self.db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+        # Classes and students from a course that no longer exists move to the
+        # current course, with a starting rating for each of its skills.
+        known = tuple(content.COURSES)
+        marks = ",".join("?" * len(known))
+        for table in ("classes", "students"):
+            self.db.execute(f"UPDATE {table} SET course = ? WHERE course NOT IN ({marks})",
+                            (content.DEFAULT_COURSE, *known))
+        for st in self.db.execute("SELECT id, band, course FROM students").fetchall():
+            self.db.executemany("INSERT OR IGNORE INTO ratings(student_id, skill, rating, n) VALUES (?,?,?,0)",
+                                [(st["id"], sk, rating.LEVEL_BASE[st["band"]])
+                                 for sk in content.skill_ids(st["course"])])
         self.db.commit()
 
     def load_calibration(self):
@@ -614,7 +625,7 @@ def make_handler(store, limiter):
                                 p["overall"], p["growth"], p["attempts"], p["avg_score"]]
                                + [p["skills"][s]["rating"] for s in content.skill_ids(c["course"])])
                 return 200, buf.getvalue(), "text/csv; charset=utf-8", {
-                    "Content-Disposition": 'attachment; filename="ai-ladder-class.csv"'}
+                    "Content-Disposition": 'attachment; filename="money-ladder-class.csv"'}
             m = re.fullmatch(r"/api/teacher/students/(\d+)", path)
             if m and method == "DELETE":
                 c = self._teacher()
@@ -669,7 +680,7 @@ def make_handler(store, limiter):
                     " WHERE a.student_id = ? ORDER BY c.id", (st["id"],))]
                 p["exported"] = time.time()
                 return 200, json.dumps(p, indent=2), "application/json", {
-                    "Content-Disposition": 'attachment; filename="my-ai-ladder-record.json"'}
+                    "Content-Disposition": 'attachment; filename="my-money-ladder-record.json"'}
             if method == "POST" and path == "/api/report":
                 st = self._student()
                 b = self._body()
@@ -719,7 +730,7 @@ def main():
     if db_path != ":memory:":
         os.makedirs(os.path.dirname(db_path), exist_ok=True)
     srv, _ = make_server(host, port, db_path)
-    print(f"AI Ladder running on http://{'localhost' if host == '0.0.0.0' else host}:{port}  (db: {db_path})")
+    print(f"Money Ladder running on http://{'localhost' if host == '0.0.0.0' else host}:{port}  (db: {db_path})")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

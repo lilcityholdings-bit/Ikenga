@@ -1,14 +1,10 @@
-"""Every course, and the grade bands they share.
+"""The course, its grade bands, and the challenge bank.
 
-Each course lives in its own module (course_ai.py, course_money.py) and adds
-its challenges to the shared bank in challenges.py. This module ties them
-together; the rest of the app reads courses, skills, and challenges from here.
-
-All courses use the same six grade bands and the same rating scale (see
-rating.py), so "Level 3" means grades 9-12 in every course.
+The content lives in course_money.py. This module indexes it; the rest of
+the app reads courses, skills, and challenges from here. The engine supports
+more than one course, but the product has a single focus: financial literacy.
 """
 import challenges
-import course_ai
 import course_money
 
 LEVELS = [
@@ -21,13 +17,13 @@ LEVELS = [
 ]
 
 COURSES = {}
-for _mod in (course_ai, course_money):
+for _mod in (course_money,):
     assert len(_mod.LEVEL_NAMES) == len(LEVELS)
     COURSES[_mod.ID] = {"id": _mod.ID, "name": _mod.NAME, "icon": _mod.ICON, "blurb": _mod.BLURB,
                         "level_names": _mod.LEVEL_NAMES, "skills": _mod.SKILLS,
                         "skill_ids": [s["id"] for s in _mod.SKILLS],
                         "lessons": getattr(_mod, "LESSONS", [])}
-DEFAULT_COURSE = course_ai.ID
+DEFAULT_COURSE = course_money.ID
 
 ITEMS = challenges.ITEMS
 ITEMS_BY_ID = {it["id"]: it for it in ITEMS}

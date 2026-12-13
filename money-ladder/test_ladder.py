@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for AI Ladder: content integrity, grading, ratings, and the HTTP API.
+"""Tests for Money Ladder: content integrity, grading, ratings, and the HTTP API.
 
   python3 test_ladder.py
 """
@@ -29,18 +29,12 @@ def perfect_response(item, view, state):
         return [item["cards"][i]["bin"] for i in state["perm"]]
     if k == "order":
         return [state["perm"].index(i) for i in range(len(item["steps"]))]
-    if k == "spot":
-        return [i for i, s in enumerate(item["sentences"]) if not s["true"]]
-    if k == "prompt":
+    if k == "plan":
         out = []
         for slot, p in zip(item["slots"], state["perms"]):
             best = max(range(len(slot["options"])), key=lambda j: slot["options"][j]["pts"])
             out.append(p.index(best))
         return out
-    if k == "teach":
-        return [item["train"][i]["y"] for i in state["perm"]]
-    if k == "tune":
-        return 0.5
     if k == "number":
         return item["answer"]
     raise AssertionError(k)
@@ -70,9 +64,7 @@ class ContentTest(unittest.TestCase):
                 if it["type"] == "sort":
                     for c in it["cards"]:
                         self.assertLess(c["bin"], len(it["bins"]))
-                if it["type"] == "spot":
-                    self.assertTrue(any(not s["true"] for s in it["sentences"]))
-                if it["type"] == "prompt":
+                if it["type"] == "plan":
                     for s in it["slots"]:
                         self.assertEqual(max(o["pts"] for o in s["options"]), 2)
                 if it["type"] == "order":
@@ -96,27 +88,12 @@ class ContentTest(unittest.TestCase):
 
 
 class GradingTest(unittest.TestCase):
-    def test_teach_learns_from_wrong_labels(self):
-        it = content.ITEMS_BY_ID["l0a"]
-        _, state = grading.serve(it, random.Random(3))
-        # Flip every label: the robot learns the opposite and fails the test.
-        wrong = [1 - it["train"][i]["y"] for i in state["perm"]]
-        score, fb = grading.grade(it, state, wrong)
-        self.assertEqual(score, 0.0)
-        self.assertFalse(any(fb["labels_right"]))
-
-    def test_tune_diverges_above_one(self):
-        it = content.ITEMS_BY_ID["l4a"]
-        self.assertEqual(grading.grade(it, {}, 1.2)[0], 0.0)
-        self.assertEqual(grading.grade(it, {}, 0.5)[0], 1.0)
-        self.assertLess(grading.grade(it, {}, 0.02)[0], 0.5)
-
     def test_order_partial_credit(self):
-        it = content.ITEMS_BY_ID["r3c"]
-        state = {"perm": list(range(6))}
-        # Swap two adjacent steps: 14 of 15 pairs still in order.
-        score, _ = grading.grade(it, state, [0, 1, 3, 2, 4, 5])
-        self.assertAlmostEqual(score, 14 / 15)
+        it = content.ITEMS_BY_ID["mb3a"]  # the four LLC steps
+        state = {"perm": list(range(4))}
+        # Swap two adjacent steps: 5 of 6 pairs still in order.
+        score, _ = grading.grade(it, state, [0, 1, 3, 2])
+        self.assertAlmostEqual(score, 5 / 6)
 
     def test_number_tolerance_and_validation(self):
         it = content.ITEMS_BY_ID["mi4a"]  # $10,000 at 7% for 10 years ≈ $19,672, ±$50
@@ -157,13 +134,13 @@ class GradingTest(unittest.TestCase):
             self.assertTrue(any(l["level"] == lv and l["skill"] in ("save", "credit") for l in money), lv)
 
     def test_bad_responses_rejected(self):
-        it = content.ITEMS_BY_ID["p0a"]
+        it = content.ITEMS_BY_ID["ms0a"]
         _, state = grading.serve(it, random.Random(4))
         for bad in (None, -1, 99, True, "0", [0]):
             with self.assertRaises(grading.BadResponse):
                 grading.grade(it, state, bad)
         with self.assertRaises(grading.BadResponse):
-            grading.grade(content.ITEMS_BY_ID["r0b"], {"perm": [3, 2, 1, 0]}, [0, 0, 1, 2])
+            grading.grade(content.ITEMS_BY_ID["mb0b"], {"perm": [3, 2, 1, 0]}, [0, 0, 1, 2])
 
 
 class RatingTest(unittest.TestCase):
@@ -262,12 +239,12 @@ class ApiTest(unittest.TestCase):
             self.assertTrue(res["correct"])
             skills.add(res["skill"])
             view = self.call("GET", "/api/next", headers=sk)[1]
-        self.assertEqual(skills, set(content.skill_ids("ai")))
+        self.assertEqual(skills, set(content.skill_ids("money")))
         prof = self.call("GET", "/api/me", headers=sk)[1]
         self.assertGreater(prof["growth"], 50)  # ~85-120 in practice; depends on which items were drawn
 
         # Answering a challenge that isn't active is refused (no rating farming).
-        self.assertEqual(self.call("POST", "/api/answer", {"item_id": "p0a", "response": 0}, sk)[0], 409)
+        self.assertEqual(self.call("POST", "/api/answer", {"item_id": "ms0a", "response": 0}, sk)[0], 409)
 
         # Leaderboard is off for this band until the teacher turns it on.
         self.assertEqual(self.call("GET", "/api/leaderboard", headers=sk)[0], 403)
@@ -304,7 +281,7 @@ class ApiTest(unittest.TestCase):
     def test_checkin_before_after(self):
         cls, tk = self.new_class(band=2)
         me, sk = self.new_student(cls, "Nova")
-        ids = content.CHECKIN_IDS[("ai", 2)]
+        ids = content.CHECKIN_IDS[("money", 2)]
         self.assertEqual(self.call("POST", "/api/teacher/checkins", {"label": "Before"}, tk)[0], 201)
 
         # Every check-in question comes first, in order; no answers revealed, ratings untouched.
@@ -350,15 +327,15 @@ class ApiTest(unittest.TestCase):
         cls, tk = self.new_class(band=3)
         me, sk = self.new_student(cls, "Orbit")
         self.assertEqual(self.call("PATCH", "/api/teacher/class", {"focus": "nonsense"}, tk)[0], 400)
-        self.call("PATCH", "/api/teacher/class", {"focus": "impact"}, tk)
+        self.call("PATCH", "/api/teacher/class", {"focus": "credit"}, tk)
         seen = []
         for _ in range(4):
             view, res = self.answer_perfectly(me, sk)
             seen.append(view)
-            self.assertEqual(view["skill"], "impact")
+            self.assertEqual(view["skill"], "credit")
 
         # Reports: only for challenges the student actually answered; one per student per question.
-        self.assertEqual(self.call("POST", "/api/report", {"item_id": "p5a", "reason": "wrong"}, sk)[0], 404)
+        self.assertEqual(self.call("POST", "/api/report", {"item_id": "ms5a", "reason": "wrong"}, sk)[0], 404)
         self.assertEqual(self.call("POST", "/api/report", {"item_id": seen[0]["id"], "reason": "rude"}, sk)[0], 400)
         for reason in ("wrong", "confusing"):
             self.assertEqual(self.call("POST", "/api/report", {"item_id": seen[0]["id"], "reason": reason}, sk)[0], 200)
@@ -408,8 +385,23 @@ class ApiTest(unittest.TestCase):
         self.assertIn("focus", {r["name"] for r in st.db.execute("PRAGMA table_info(classes)")})
         self.assertIn("rating_before", {r["name"] for r in st.db.execute("PRAGMA table_info(attempts)")})
         self.assertEqual(st.db.execute("SELECT name FROM classes").fetchone()[0], "Old class")
-        # Classes from before courses existed are AI Literacy classes.
-        self.assertEqual(st.db.execute("SELECT course FROM classes").fetchone()[0], "ai")
+        self.assertEqual(st.db.execute("SELECT course FROM classes").fetchone()[0], "money")
+
+        # A class and student from the retired AI course move to money, with starting ratings.
+        st.db.execute("UPDATE classes SET course = 'ai'")
+        st.db.execute("INSERT INTO students(class_id, nickname, band, login_code, created, last_active, course)"
+                      " VALUES (1, 'Old kid', 2, 'AAAA-BBBB', 0, 0, 'ai')")
+        st.db.execute("INSERT INTO ratings(student_id, skill, rating, n) VALUES (1, 'perception', 1200, 3)")
+        st.db.commit()
+        st.db.close()
+        st = server.Store(path)
+        self.assertEqual(st.db.execute("SELECT course FROM classes").fetchone()[0], "money")
+        kid = st.db.execute("SELECT * FROM students").fetchone()
+        self.assertEqual(kid["course"], "money")
+        prof = st.profile(kid)
+        self.assertEqual(set(prof["skills"]), set(content.skill_ids("money")))
+        self.assertEqual(prof["skills"]["credit"]["rating"], rating.LEVEL_BASE[2])
+        st.db.close()
 
     def test_keepalive_unread_body_does_not_corrupt_next_request(self):
         """Browsers reuse connections. A body the route never reads (or that an auth
@@ -509,7 +501,7 @@ class ApiTest(unittest.TestCase):
 
     def test_static_and_traversal(self):
         with urllib.request.urlopen(self.base + "/") as r:
-            self.assertIn(b"AI Ladder", r.read())
+            self.assertIn(b"Money Ladder", r.read())
             self.assertIn("default-src 'self'", r.headers["Content-Security-Policy"])
         self.assertEqual(self.call("GET", "/../server.py")[0], 404)
         self.assertEqual(self.call("GET", "/%2e%2e/server.py")[0], 404)

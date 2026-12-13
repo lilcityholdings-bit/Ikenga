@@ -124,8 +124,6 @@ input.code { text-transform: uppercase; letter-spacing: .15em; font-weight: 700;
   background: var(--accent-soft); border-radius: 10px; padding: 12px; white-space: pre-wrap; min-height: 3em;
 }
 .chips { display: flex; flex-direction: column; gap: 6px; }
-canvas { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-input[type=range] { padding: 0; min-height: 40px; }
 
 table { border-collapse: collapse; width: 100%; font-size: .9em; }
 th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }

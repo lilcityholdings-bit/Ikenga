@@ -9,7 +9,7 @@ Education, not legal, tax, or financial advice. Laws and limits change and
 vary by state; challenges that depend on current rules say so and point to the
 official source.
 """
-from challenges import begin, mc, number, order, prompt_builder, sort
+from challenges import begin, mc, number, order, plan_builder, sort
 
 ID = "money"
 NAME = "Money & Business"
@@ -392,7 +392,7 @@ mc("mi5c", 5, "invest", 2, "Dollar-cost averaging means…",
 mc("mb5a", 5, "business", 1, "A cap table shows…",
    ["Who owns what percentage of the company", "Monthly expenses", "Credit limits"], 0,
    "Every investment, option grant, and co-founder deal changes the cap table. Keep it accurate from day one.")
-prompt_builder("mb5b", 5, "business", 3,
+plan_builder("mb5b", 5, "business", 3,
                "Build a one-page plan for a lawn-care LLC. Pick the strongest choice for each section.", [
     ("Customer", [("Homeowners in 3 nearby zip codes who want weekly mowing (about 400 homes)", 2),
                   ("Everyone with a yard", 1), ("(skip this)", 0)]),

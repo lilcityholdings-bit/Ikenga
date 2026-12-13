@@ -1,20 +1,16 @@
-"""Shared building blocks for every course's challenge bank.
+"""Building blocks for the challenge bank.
 
 Challenge types (graded server-side in grading.py; answers never reach the
 browser before the student submits):
   mc      multiple choice
   sort    put each card into the right bin
   order   put steps in the right order
-  spot    tap every false sentence in a passage
-  prompt  build something from parts (a prompt, a plan); scored against a rubric
-  teach   label training examples, then a real nearest-neighbour model trained
-          on YOUR labels is tested on examples it has never seen
-  tune    pick a learning rate; watch gradient descent converge or blow up
+  plan    build a plan from parts; scored against a rubric
   number  type a number (e.g. interest math); right within a tolerance
 """
 
 ITEMS = []
-_current = ["ai"]
+_current = ["money"]
 
 
 def begin(course_id):
@@ -42,29 +38,11 @@ def order(id, lv, skill, tier, prompt, steps, why):
     _add("order", id, lv, skill, tier, prompt, why, steps=steps)
 
 
-def spot(id, lv, skill, tier, prompt, sentences, why):
-    """sentences: list of (text, is_true)."""
-    _add("spot", id, lv, skill, tier, prompt, why,
-         sentences=[{"text": t, "true": ok} for t, ok in sentences])
-
-
-def prompt_builder(id, lv, skill, tier, prompt, slots, why, preview="Your prompt"):
+def plan_builder(id, lv, skill, tier, prompt, slots, why, preview="Your plan"):
     """slots: list of (label, [(option_text, points 0-2), ...])."""
-    _add("prompt", id, lv, skill, tier, prompt, why, preview=preview,
+    _add("plan", id, lv, skill, tier, prompt, why, preview=preview,
          slots=[{"label": label, "options": [{"text": t, "pts": p} for t, p in opts]}
                 for label, opts in slots])
-
-
-def teach(id, lv, skill, tier, prompt, classes, train, test, why):
-    """train/test: list of (display_text, feature_vector, true_class_index)."""
-    _add("teach", id, lv, skill, tier, prompt, why, classes=classes,
-         train=[{"text": t, "x": x, "y": y} for t, x, y in train],
-         test=[{"text": t, "x": x, "y": y} for t, x, y in test])
-
-
-def tune(id, lv, skill, tier, prompt, start, target, steps, why):
-    _add("tune", id, lv, skill, tier, prompt, why, start=start, target=target, steps=steps)
-
 
 
 def number(id, lv, skill, tier, prompt, answer, why, tolerance=0, unit="", prefix=""):
