@@ -578,7 +578,7 @@ LESSONS = [
         "🏦 Savers put money in the bank. The bank pays them a little interest.",
         "🏠 The bank lends money to borrowers and charges them MORE interest.",
         "💰 The difference (the “spread”) is how the bank earns money.",
-        "🛡️ In the U.S., the FDIC insures bank deposits up to $250,000 per depositor, per bank, per account type.",
+        "🛡️ In the U.S., the FDIC insures bank deposits up to $250,000 per depositor, per bank, per ownership category.",
         "⚠️ Some apps that look like banks aren't banks. Check that your money is FDIC-insured.",
     ]},
     {"id": "credit-cards", "level": 2, "skill": "credit", "icon": "💳", "title": "Credit cards: tool or trap?", "slides": [
