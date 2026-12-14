@@ -59,6 +59,17 @@ RULE_BASED = {
     "mc5x": "inflation erodes fixed-rate debt",
     "ms1w": "fiat money / government backing",
     "ms2w": "bank spread",
+    "mfiat2a": "fiat money definition (backed by government/trust, not gold)",
+    "mfiat3a": "USD not gold-backed since 1971; 'fiat' meaning",
+    "midef3a": "inflationary asset definition (supply can grow)",
+    "midef3b": "inflationary vs deflationary classification (fiat vs capped coin)",
+    "mbc3a": "blockchain = shared, tamper-resistant distributed ledger",
+    "mbc3b": "decentralized = no single controller",
+    "mbtc4a": "Bitcoin supply capped near 21 million by code",
+    "mbtc4b": "crypto is volatile and not FDIC-insured (risk framing)",
+    "mswift4a": "SWIFT = messaging network, 11,000+ banks, 200+ countries; not funds",
+    "mswift4b": "cross-border transfers can be slow/costly",
+    "mdefl5a": "fixed-supply asset vs inflation (no price guarantee)",
 }
 LESSON_NOTES = {
     "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
@@ -68,6 +79,11 @@ LESSON_NOTES = {
     "getting-out-of-debt": "avalanche/snowball; student loans in bankruptcy",
     "start-an-llc": "LLC steps; EIN free at IRS.gov",
     "where-money-comes-from": "bank lending creates money",
+    "fiat-money": "fiat = government/trust-backed, not gold",
+    "inflationary-deflationary": "supply growth vs fixed/shrinking supply",
+    "blockchain": "distributed, tamper-resistant ledger; decentralized",
+    "bitcoin": "capped ~21M; volatile; not insured; risk-forward",
+    "sending-money-worldwide": "SWIFT messaging; newer rails faster/cheaper",
 }
 
 VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
@@ -78,6 +94,11 @@ VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
     "me4a": "IRS: SE tax 15.3% = 12.4% SS (to wage base) + 2.9% Medicare; half deductible (irs.gov).",
     "credit-system": "FTC: free weekly reports at AnnualCreditReport.com (consumer.ftc.gov).",
     "how-banks-work": "FDIC coverage wording corrected to 'ownership category'.",
+    "mbtc4a": "Bitcoin supply capped ~21M by code (Blockstream, Kraken, Dec 2026).",
+    "mswift4a": "SWIFT: 11,000+ institutions, 200+ countries, carries messages not funds (swift.com).",
+    "mfiat3a": "USD gold convertibility ended 1971 (Nixon shock).",
+    "bitcoin": "Bitcoin ~21M cap, decentralized, volatile, uninsured (Blockstream/Kraken).",
+    "sending-money-worldwide": "SWIFT scale and messaging role confirmed (swift.com).",
 }
 
 

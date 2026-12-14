@@ -544,6 +544,68 @@ number("mc5y", 5, "credit", 3,
        3, "Its cushion is $3 out of $100 = 3%. High leverage (about 33×) is why small losses in 2008 sank big banks. "
        "Capital rules now force banks to keep bigger cushions.", unit="%")
 
+# ═══════════ Modern money: fiat, crypto, blockchain, global payments ═══════════
+# Neutral and risk-forward. Crypto is explained, not recommended; every mention
+# of it names the volatility and the lack of insurance.
+
+mc("mfiat2a", 2, "save", 1, "What makes a $20 bill actually worth $20 today?",
+   ["The government says it's legal money and people trust it — that's fiat money",
+    "You can trade it at any bank for $20 worth of gold",
+    "The paper and ink in it are worth $20"], 0,
+   "Fiat money isn't backed by gold or silver. It has value because the government backs it, accepts it for taxes, and people trust it.")
+mc("mfiat3a", 3, "save", 3, "The U.S. dollar is “fiat” money. That means…",
+   ["It's money by government declaration and trust, not backed by a physical metal like gold",
+    "It can be traded for a fixed amount of gold, dollar for dollar",
+    "It is a type of cryptocurrency"], 0,
+   "Since 1971 the dollar hasn't been redeemable for gold. “Fiat” (Latin for “let it be done”) money runs on law and trust.")
+mc("midef3a", 3, "save", 1, "An INFLATIONARY asset is one whose…",
+   ["Supply can keep growing, which tends to lower the value of each unit over time",
+    "Supply is fixed and can never grow",
+    "Value is guaranteed by the FDIC"], 0,
+   "When more of something can always be made — like fiat money a central bank prints — each unit tends to buy a little less over time.")
+sort("midef3b", 3, "save", 3, "Inflationary (supply can grow) or deflationary (supply is capped or shrinking)?",
+     ["Inflationary 🎈", "Deflationary 🧊"],
+     [("Dollars a central bank can print more of", 0),
+      ("Bitcoin, with a hard cap of 21 million coins", 1),
+      ("A country's fiat currency", 0),
+      ("A coin whose code can never create more than a fixed amount", 1)],
+     "Inflationary assets can grow in supply (fiat money). Deflationary assets have a fixed or shrinking supply, so scarcity can support value — but only if people still want them.")
+mc("mbc3a", 3, "invest", 3, "A blockchain is best described as…",
+   ["A shared digital record, copied across many computers, that's very hard to change",
+    "A single company's private spreadsheet",
+    "A government savings bond"], 0,
+   "Transactions are grouped into “blocks” and linked in a chain. Because thousands of computers hold the same copy, rewriting history is extremely hard.")
+mc("mbc3b", 3, "invest", 3, "Why is a blockchain called “decentralized”?",
+   ["No single bank, company, or government is in charge of it",
+    "It is run from one central office",
+    "Only licensed banks are allowed to see it"], 0,
+   "Decentralized means control is spread across many independent computers (nodes) instead of one owner. That idea is the heart of cryptocurrencies.")
+mc("mbtc4a", 4, "invest", 1, "Bitcoin's supply is…",
+   ["Capped near 21 million coins, written into its code",
+    "Unlimited — more can always be created",
+    "Set each year by the U.S. Treasury"], 0,
+   "New bitcoins are released on a shrinking schedule that stops near 21 million. That fixed cap is why it's often called deflationary, unlike fiat money.")
+mc("mbtc4b", 4, "invest", 3, "You're thinking of putting your savings into Bitcoin. What's the honest risk?",
+   ["Its price is very volatile and it isn't insured — you could lose a lot, fast",
+    "None — a fixed supply means the price can only go up",
+    "The government will refund you if it drops"], 0,
+   "Crypto can swing 50% or more. It isn't FDIC-insured; lost keys or scams mean lost money; and many cryptocurrencies have gone to zero. Never invest money you can't afford to lose.")
+mc("mswift4a", 4, "save", 3, "SWIFT is…",
+   ["A secure messaging network banks use to send payment instructions across borders",
+    "A cryptocurrency that competes with Bitcoin",
+    "A U.S. federal tax form"], 0,
+   "SWIFT links more than 11,000 banks in over 200 countries. It sends the instructions; the money itself moves through accounts banks hold with each other. Transfers can take time and carry fees.")
+mc("mswift4b", 4, "save", 3, "Why do newer systems and blockchains attract interest for sending money abroad?",
+   ["Traditional cross-border transfers can be slow and costly; newer rails aim to be faster and cheaper",
+    "Because the old systems are already free and instant",
+    "Because using SWIFT is illegal"], 0,
+   "Moving money between countries has long meant delays and fees. Faster payment systems — and blockchain networks — are competing to improve that.")
+mc("mdefl5a", 5, "invest", 3, "Why might an investor who fears inflation want some of a fixed-supply asset?",
+   ["Its supply can't be inflated away, so it may hold value if the currency's supply keeps growing",
+    "Because the government guarantees its price",
+    "Because fixed-supply assets can never fall in price"], 0,
+   "A hard-capped asset can't be diluted by “printing more.” But a fixed supply doesn't guarantee a rising price — demand still drives value, and such assets can be very volatile.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -710,6 +772,43 @@ LESSONS = [
         "📅 You pay as you go with QUARTERLY ESTIMATED TAXES (IRS Form 1040-ES), four times a year.",
         "🧾 Track business expenses — many are DEDUCTIONS that lower what you owe.",
         "💡 Rule of thumb: set aside about 25-30% of income, and keep every receipt.",
+    ]},
+
+    # ── Modern money ──
+    {"id": "fiat-money", "level": 2, "skill": "save", "icon": "💵", "title": "What is fiat money?", "slides": [
+        "💵 FIAT MONEY is money a government declares is official and legal to use.",
+        "📜 'Fiat' is Latin for 'let it be done.' The dollar isn't backed by gold anymore.",
+        "🏛️ It has value because the government accepts it for taxes and people trust it.",
+        "🖨️ A central bank can create more of it. Printing too much can cause INFLATION.",
+        "🌍 Almost all money today — dollars, euros, yen — is fiat money.",
+    ]},
+    {"id": "inflationary-deflationary", "level": 3, "skill": "save", "icon": "⚖️", "title": "Inflationary vs deflationary", "slides": [
+        "🎈 An INFLATIONARY asset can grow in supply. Make more of it, and each unit tends to lose value.",
+        "💵 Fiat money is inflationary: central banks can print more, so cash slowly loses buying power.",
+        "🧊 A DEFLATIONARY asset has a fixed or shrinking supply, so scarcity can help it hold value.",
+        "🏠 Hard-to-make things — gold, real estate, a capped digital coin — can't be printed at will.",
+        "🧠 This is one reason people invest: to own assets that can outpace inflation.",
+    ]},
+    {"id": "blockchain", "level": 3, "skill": "invest", "icon": "⛓️", "title": "What is a blockchain?", "slides": [
+        "⛓️ A BLOCKCHAIN is a digital record, or ledger, copied across thousands of computers.",
+        "📝 Transactions are grouped into 'blocks' and linked in order, forming a chain.",
+        "🔒 Once added, a block is very hard to change, because everyone holds a copy.",
+        "🙅 No single bank or company is in charge. That's called DECENTRALIZED.",
+        "💡 Blockchain is the technology. Bitcoin was the first big thing built on it.",
+    ]},
+    {"id": "bitcoin", "level": 4, "skill": "invest", "icon": "🪙", "title": "Bitcoin and cryptocurrency", "slides": [
+        "🪙 BITCOIN is digital money that runs on a blockchain, with no bank or government in charge.",
+        "🔢 Its supply is capped near 21 million coins, so it's often called a deflationary asset.",
+        "🎢 Its price is very VOLATILE — it can rise or fall by half in a short time.",
+        "🛡️ It is NOT insured like a bank deposit. Lose your keys or get scammed, and it's gone.",
+        "🧠 Thousands of other cryptocurrencies exist, and many have failed. Treat crypto as high-risk.",
+    ]},
+    {"id": "sending-money-worldwide", "level": 4, "skill": "save", "icon": "🌍", "title": "Sending money across borders", "slides": [
+        "🌍 To move money between countries, banks need a secure way to talk to each other.",
+        "✉️ SWIFT is a global MESSAGING network linking more than 11,000 banks in over 200 countries.",
+        "🔁 SWIFT sends the instructions. The money moves through accounts banks hold with each other.",
+        "🐢 It's reliable, but a transfer can take time and carry fees.",
+        "⚡ Newer payment systems and blockchains aim to make this faster and cheaper.",
     ]},
 ]
 LESSONS.sort(key=lambda l: l["level"])
