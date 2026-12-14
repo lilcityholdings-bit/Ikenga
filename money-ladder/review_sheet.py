@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Generate REVIEW.md: a sheet a finance/CPA reviewer can check item by item.
+
+Run:  python3 review_sheet.py > REVIEW.md
+
+Every challenge and lesson is listed with its correct answer and explanation.
+Items whose correctness depends on a law, rate, or limit are flagged, because
+those are the ones that must be checked by a professional and re-checked every
+year. Pure-math items are marked as recomputed by the test suite.
+"""
+import content
+
+# Items whose answer depends on a current law, rate, limit, or institution.
+# A reviewer should confirm each, and they should be re-checked yearly.
+RULE_BASED = {
+    "mp1b": "sales tax varies by state",
+    "me2b": "payroll deductions (income tax, Social Security, Medicare)",
+    "ms2a": "3-6 months emergency fund is a common guideline",
+    "ms2b": "50/30/20 is a guideline, not a law",
+    "mc2b": "payment history is the top FICO factor",
+    "me3a": "W-2 vs 1099 withholding rules",
+    "me3b": "freelancers owe income + self-employment tax",
+    "ms3a": "FDIC $250k per depositor, per bank, per ownership category; NCUA for credit unions",
+    "mc3a": "FICO factor weights (~35/30/15/10/10)",
+    "mc3b": "credit utilization guidance (<30%, <10% better)",
+    "mc3c": "authorized user / secured card at 18",
+    "mc3d": "CARD Act: under-21 needs income or cosigner",
+    "mi3c": "custodial Roth IRA needs earned income; annual limit changes",
+    "mb3a": "LLC formation order and the EIN-before-bank-account sequence",
+    "mb3b": "LLC limited liability",
+    "mb3c": "EIN definition",
+    "mp3a": "EIN is free at IRS.gov",
+    "mp3c": "credit freeze is free by federal law (since 2018), all three bureaus",
+    "me4a": "self-employment tax 15.3% (12.4% SS to wage cap + 2.9% Medicare), half deductible",
+    "me4b": "quarterly estimated tax if you expect to owe $1,000+; Form 1040-ES",
+    "mi4b": "401(k) employer match",
+    "mb4a": "single-member LLC taxed as disregarded entity (Schedule C) by default",
+    "mb4b": "building business credit; free D-U-N-S number",
+    "mb4c": "personal guarantee",
+    "mb4d": "PAYDEX score (1-100)",
+    "mp4a": "piercing the corporate veil",
+    "mp4b": "general liability insurance scope",
+    "mp4c": "BOI/FinCEN example: U.S. companies exempt (Aug 2026 final rule). RE-CHECK YEARLY.",
+    "me5a": "S-corp election (Form 2553), reasonable salary, distributions",
+    "me5b": "when an S-corp election does not make sense",
+    "mc5a": "DSCR lenders want ~1.2-1.25",
+    "mc5w": "Chapter 7 vs 13; items on credit report up to 10 years",
+    "mc4x": "federal student loans rarely dischargeable (undue hardship)",
+    "mc2y": "late payments/collections stay ~7 years",
+    "mc2x": "credit card grace period (pay in full = $0 interest)",
+    "mc3x": "payday loan APR math (~390%)",
+    "mc3y": "mortgage amortization",
+    "mc3z": "debt-to-income; mortgage lenders often want <36-43%",
+    "ms3w": "Fed raises rates to cool inflation",
+    "ms4w": "banks create deposits when they lend",
+    "mc4w": "avalanche vs snowball",
+    "ms5w": "federal government borrows via Treasury securities",
+    "ms5x": "bond prices fall when rates rise",
+    "mc5x": "inflation erodes fixed-rate debt",
+    "ms1w": "fiat money / government backing",
+    "ms2w": "bank spread",
+}
+LESSON_NOTES = {
+    "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
+    "credit-system": "bureaus, FICO 300-850, AnnualCreditReport.com (free weekly)",
+    "the-fed": "Federal Reserve sets short-term rates",
+    "when-debt-goes-wrong": "Chapter 7 vs 13; 2008 leverage",
+    "getting-out-of-debt": "avalanche/snowball; student loans in bankruptcy",
+    "start-an-llc": "LLC steps; EIN free at IRS.gov",
+    "where-money-comes-from": "bank lending creates money",
+}
+
+VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
+    "mp4c": "FinCEN final rule, effective Aug 14 2026 (Federal Register 2026-16576; fincen.gov/boi).",
+    "mp3a": "IRS: applying for an EIN online is free (irs.gov).",
+    "mp3c": "FTC: free credit freezes nationwide since Sept 21 2018 (consumer.ftc.gov).",
+    "ms3a": "FDIC: $250k per depositor, per insured bank, per ownership category (fdic.gov).",
+    "me4a": "IRS: SE tax 15.3% = 12.4% SS (to wage base) + 2.9% Medicare; half deductible (irs.gov).",
+    "credit-system": "FTC: free weekly reports at AnnualCreditReport.com (consumer.ftc.gov).",
+    "how-banks-work": "FDIC coverage wording corrected to 'ownership category'.",
+}
+
+
+def answer_text(it):
+    t = it["type"]
+    if t == "mc":
+        return it["choices"][it["answer"]]
+    if t == "number":
+        u = (" " + it["unit"]) if it.get("unit") else ""
+        tol = f" (±{it['tolerance']})" if it.get("tolerance") else ""
+        return f"{it.get('prefix','')}{it['answer']}{u}{tol}"
+    if t == "order":
+        return " → ".join(it["steps"])
+    if t == "sort":
+        return "; ".join(f"{c['text']} = {it['bins'][c['bin']]}" for c in it["cards"])
+    if t == "plan":
+        return "; ".join(f"{s['label']}: " + max(s["options"], key=lambda o: o["pts"])["text"]
+                         for s in it["slots"])
+    return "?"
+
+
+def main():
+    items = content.items("money")
+    rule = [i for i in items if i["id"] in RULE_BASED]
+    math = [i for i in items if i["type"] == "number"]
+    out = []
+    out.append("# Money Ladder — content review sheet\n")
+    out.append("_Auto-generated by `review_sheet.py`. Regenerate after editing content._\n")
+    out.append(f"\n**{len(items)} challenges · {len(content.COURSES['money']['lessons'])} lessons · "
+               f"{len(rule)} rule/rate/law-dependent · {len(math)} math (recomputed by tests).**\n")
+    out.append("\nHow to use this sheet:\n")
+    out.append("- A **personal-finance teacher** checks every item for accuracy and grade fit.\n")
+    out.append("- A **CPA or small-business attorney** checks the ⚖️ tax / legal / entity items.\n")
+    out.append("- Items marked ✅ were confirmed against an official source in Dec 2026 "
+               "(see the note); still have a professional re-confirm.\n")
+    out.append("- 🔁 items depend on current rules and must be re-checked every year.\n")
+    out.append("- Mark each row ☐ OK or ✎ needs change, and send changes back.\n")
+
+    out.append("\n## 1. Rule / rate / law-dependent items (priority review)\n")
+    out.append("\n| ✓ | ID | Lvl | Skill | Question | Correct answer | What it claims | Status |\n")
+    out.append("|---|----|-----|-------|----------|----------------|----------------|--------|\n")
+    for it in sorted(rule, key=lambda i: (i["level"], i["skill"])):
+        yearly = "🔁 " if it["id"] in ("mp4c", "mi3c", "me4a") else ""
+        verified = "✅ " + VERIFIED[it["id"]] if it["id"] in VERIFIED else ""
+        q = it["prompt"].replace("\n", " ").replace("|", "\\|")
+        a = answer_text(it).replace("|", "\\|")
+        claim = RULE_BASED[it["id"]].replace("|", "\\|")
+        out.append(f"| ☐ | `{it['id']}` | {it['level']} | {it['skill']} | {q} | {a} | "
+                   f"{yearly}{claim} | {verified} |\n")
+
+    out.append("\n## 2. Lessons (slides)\n")
+    for l in content.COURSES["money"]["lessons"]:
+        note = LESSON_NOTES.get(l["id"], "")
+        v = "  — ✅ " + VERIFIED[l["id"]] if l["id"] in VERIFIED else ""
+        out.append(f"\n**{l['icon']} {l['title']}** (level {l['level']}, {l['skill']})"
+                   f"{' — ' + note if note else ''}{v}\n")
+        for s in l["slides"]:
+            out.append(f"- {s}\n")
+
+    out.append("\n## 3. All challenges by level\n")
+    for lv in content.LEVELS:
+        band = content.COURSES["money"]["level_names"][lv["id"]]
+        here = [i for i in items if i["level"] == lv["id"]]
+        out.append(f"\n### Level {lv['id']} · {band} · {lv['grades']} ({len(here)} items)\n")
+        out.append("\n| ✓ | ID | Skill | Type | Question | Correct answer | Why |\n")
+        out.append("|---|----|-------|------|----------|----------------|-----|\n")
+        for it in sorted(here, key=lambda i: i["skill"]):
+            q = it["prompt"].replace("\n", " ").replace("|", "\\|")
+            a = answer_text(it).replace("|", "\\|")
+            why = it["why"].replace("\n", " ").replace("|", "\\|")
+            flag = " ⚖️" if it["id"] in RULE_BASED else ""
+            out.append(f"| ☐ | `{it['id']}`{flag} | {it['skill']} | {it['type']} | {q} | {a} | {why} |\n")
+
+    print("".join(out))
+
+
+if __name__ == "__main__":
+    main()
