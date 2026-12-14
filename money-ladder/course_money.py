@@ -635,4 +635,81 @@ LESSONS = [
         "📉 Both hurt credit for years, and some debts usually survive (most taxes, child support, most student loans).",
         "🏦 In 2008, banks with ~30× leverage were wiped out by small losses. Leverage cuts both ways.",
     ]},
+
+    # ── Earning ──
+    {"id": "how-you-earn", "level": 0, "skill": "earn", "icon": "💼", "title": "How people earn money", "slides": [
+        "💼 Most grown-ups get money by doing a JOB.",
+        "🧑‍🍳 A job is work that helps other people. A cook makes food. A nurse helps sick people.",
+        "⏰ The more hours you work, the more money you can earn.",
+        "🧒 Kids can earn too: walk a dog, rake leaves, or help a neighbor.",
+        "💡 You earn money by doing work that others will pay for.",
+    ]},
+    {"id": "your-paycheck", "level": 2, "skill": "earn", "icon": "💵", "title": "What's in a paycheck", "slides": [
+        "💵 GROSS PAY is the money you earn before anything is taken out.",
+        "✂️ Your employer takes out taxes before you see the money. This is called WITHHOLDING.",
+        "🏛️ Some goes to income tax. Some goes to Social Security and Medicare (called FICA).",
+        "🏠 NET PAY is what's left — the money that lands in your bank account.",
+        "📊 Always build your budget from net pay, not gross pay.",
+    ]},
+    {"id": "work-for-yourself", "level": 3, "skill": "earn", "icon": "💻", "title": "Working for yourself", "slides": [
+        "🧑‍💼 A W-2 EMPLOYEE works for a company that withholds taxes from each paycheck.",
+        "🧑‍💻 A 1099 CONTRACTOR is self-employed and gets paid in full — no taxes taken out.",
+        "💰 Sounds great? Contractors must pay their OWN taxes later, including self-employment tax.",
+        "🧮 Smart habit: set aside about 25-30% of every payment for taxes.",
+        "🚀 A SIDE HUSTLE (tutoring, reselling, a service) is a 1099 job you build on your own time.",
+    ]},
+
+    # ── Investing ──
+    {"id": "money-can-grow", "level": 0, "skill": "invest", "icon": "🌱", "title": "Money can grow", "slides": [
+        "🌱 Plant a seed, water it, and wait. It grows into a plant with MORE seeds.",
+        "💰 Money can grow too. Put it somewhere safe and wait.",
+        "🏦 A bank pays you a little extra for keeping money there. That extra is INTEREST.",
+        "⏳ The longer you leave it, the more it grows.",
+        "🐷 So saving early gives your money more time to grow.",
+    ]},
+    {"id": "compounding", "level": 2, "skill": "invest", "icon": "⛄", "title": "Compounding: the snowball", "slides": [
+        "⛄ Roll a snowball downhill. It picks up more snow and gets bigger faster.",
+        "💰 Money can do this too. You earn interest — then interest on that interest.",
+        "🧮 $100 at 10% becomes $110, then $121, then $133… growing faster each year.",
+        "⏳ The secret ingredient is TIME. Starting young matters more than starting big.",
+        "🚀 This is called COMPOUNDING, and it turns small savings into large ones.",
+    ]},
+    {"id": "stocks-and-funds", "level": 3, "skill": "invest", "icon": "📊", "title": "Stocks, funds, and spreading risk", "slides": [
+        "📈 A STOCK is a tiny piece of ownership in a company.",
+        "🎢 One company's stock can soar or crash — risky if it's all you own.",
+        "🧺 DIVERSIFICATION means spreading money across many investments, so one loss won't sink you.",
+        "📊 An INDEX FUND buys a little of hundreds of companies at once — instant diversification, low fees.",
+        "💡 For most people, low-cost index funds beat trying to pick the next winner.",
+    ]},
+    {"id": "investing-long-run", "level": 4, "skill": "invest", "icon": "⏳", "title": "Investing for the long run", "slides": [
+        "🏢 Many employers offer a 401(k) and MATCH part of what you put in.",
+        "🎁 A match is free money — a 50% match is an instant 50% return. Grab the full match.",
+        "🧾 A ROTH IRA lets your money grow TAX-FREE for retirement (you pay tax now, not later).",
+        "💸 Watch FEES: a 1% yearly fee quietly eats a big slice of your growth over decades.",
+        "📅 DOLLAR-COST AVERAGING — investing the same amount on a schedule — beats timing the market.",
+    ]},
+
+    # ── Taxes ──
+    {"id": "what-is-a-tax", "level": 1, "skill": "protect", "icon": "🧾", "title": "What is a tax?", "slides": [
+        "🧾 A TAX is money people pay to the government.",
+        "🏫 Taxes pay for things we all share: roads, schools, firefighters, and parks.",
+        "🛒 When you buy a $10 toy, you might pay a little extra. That's SALES TAX.",
+        "🗺️ Sales tax is different in different states — some have none at all.",
+        "🤝 Taxes are how a town pays for things together.",
+    ]},
+    {"id": "taxes-on-earnings", "level": 3, "skill": "protect", "icon": "🧮", "title": "Taxes on what you earn", "slides": [
+        "💵 When you work, you pay INCOME TAX on what you earn.",
+        "🏛️ You also pay into Social Security and Medicare (FICA), which support older people.",
+        "📄 A W-4 form tells your employer how much tax to withhold from each paycheck.",
+        "🧾 Each spring you file a TAX RETURN to settle up. Too much withheld? You get a REFUND.",
+        "⚖️ A refund isn't a gift — it's your own money the government held all year.",
+    ]},
+    {"id": "self-employed-taxes", "level": 4, "skill": "protect", "icon": "📄", "title": "Taxes when you work for yourself", "slides": [
+        "🧑‍💻 No employer withholds your taxes when you're self-employed. That job is now yours.",
+        "🧮 You owe SELF-EMPLOYMENT TAX: 15.3% for Social Security and Medicare, plus income tax.",
+        "📅 You pay as you go with QUARTERLY ESTIMATED TAXES (IRS Form 1040-ES), four times a year.",
+        "🧾 Track business expenses — many are DEDUCTIONS that lower what you owe.",
+        "💡 Rule of thumb: set aside about 25-30% of income, and keep every receipt.",
+    ]},
 ]
+LESSONS.sort(key=lambda l: l["level"])
