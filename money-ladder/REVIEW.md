@@ -17,7 +17,7 @@ How to use this sheet:
 | ☐ | `mp1b` | 1 | protect | You buy a $10 toy and pay $10.70. What is the extra 70¢? | Sales tax — money that goes to the government for things like roads and schools | sales tax varies by state |  |
 | ☐ | `ms1w` | 1 | save | A $1 bill is just paper. Why can it still buy things? | Everyone agrees it's worth $1 and trusts they can spend it | fiat money / government backing |  |
 | ☐ | `mc2b` | 2 | credit | Which habit hurts a credit score the MOST? | Paying bills late | payment history is the top FICO factor |  |
-| ☐ | `mc2x` | 2 | credit | If you pay your credit card bill IN FULL by the due date every month, how much interest do you usually pay on purchases? | $0 — interest only hits the balance you carry over | credit card grace period (pay in full = $0 interest) |  |
+| ☐ | `mc2x` | 2 | credit | You pay your credit card bill IN FULL and on time every month. How much interest do you usually pay on purchases? | $0 — interest only hits the balance you carry over | credit card grace period (pay in full = $0 interest) |  |
 | ☐ | `mc2y` | 2 | credit | Someone stops paying a credit card. Put what usually happens in order. | A late fee is charged → After 30+ days, the late payment is reported to the credit bureaus → The card company closes the account and writes it off → The debt is sent or sold to a collection agency | late payments/collections stay ~7 years |  |
 | ☐ | `me2b` | 2 | earn | Your first paycheck is smaller than hours × pay rate. Why? | Taxes and other deductions are taken out first | payroll deductions (income tax, Social Security, Medicare) |  |
 | ☐ | `ms2a` | 2 | save | What is an emergency fund? | Money saved for surprises, like a broken phone or losing a job | 3-6 months emergency fund is a common guideline |  |
@@ -65,29 +65,29 @@ How to use this sheet:
 
 **🪙 What is money?** (level 0, save)
 - 🍞👞 Long ago, people traded things. A baker gave bread to get shoes.
-- 😕 But what if the shoemaker didn't want bread? No trade!
-- 🪙 So people started using money: something EVERYONE agrees to take.
-- 💵 Now the baker sells bread for money, and uses the money to buy shoes.
-- 🐷 With money you can do three things: spend it, save it, or share it.
+- 😕 But what if the shoe maker did not want bread? No trade!
+- 🪙 So people made money. Everyone takes money for things.
+- 💵 Now the baker sells bread for money. Then he buys shoes.
+- 🐷 With money you can do three things: spend, save, or share.
 
 **🤝 Borrowing is a promise** (level 0, credit)
 - ✏️ When you borrow a pencil, you promise to give it back.
 - 💵 Grown-ups borrow money too. Money you owe is called DEBT.
-- 👍 If you always pay back on time, people trust you and will lend again.
-- 📒 For grown-ups, that trust is written down in a CREDIT SCORE.
+- 👍 Pay it back on time, and people will trust you. They will lend again.
+- 📒 For grown-ups, that trust has a name: a CREDIT SCORE.
 
 **💳 Debt and interest** (level 1, credit)
 - 💵 The money you borrow is called the PRINCIPAL.
 - ➕ Lenders charge extra for letting you use their money. That extra is INTEREST.
 - 🧮 Borrow $100 at 10% interest for a year → pay back $110.
 - ⏳ The longer you take to pay, the more interest you usually pay.
-- 🧠 Smart rule: borrow only for things that are worth more than the interest.
+- 🧠 Smart rule: borrow only when the thing is really worth the extra cost.
 
 **🎈 Why prices go up** (level 1, save)
-- 🍫 A candy bar costs more today than when your grandparents were kids.
-- 🎈 Prices slowly rising over time is called INFLATION.
+- 🍫 Candy costs more today than when your grandparents were young.
+- 🎈 When prices slowly go up over time, that is INFLATION.
 - 📉 With inflation, the same dollar buys a little less each year.
-- 🌱 That's why people invest: so their money grows faster than prices.
+- 🌱 So people invest, to help their money grow faster than prices.
 
 **🏦 How banks work** (level 2, save) — FDIC $250k per depositor/bank/ownership category  — ✅ FDIC coverage wording corrected to 'ownership category'.
 - 🏦 Savers put money in the bank. The bank pays them a little interest.
@@ -164,7 +164,7 @@ How to use this sheet:
 | ☐ | `me0a` | earn | mc | How do most grown-ups get money? | By working at a job 💼 | People earn money by doing work that helps others. That's called a job. |
 | ☐ | `me0b` | earn | sort | Is this a way a kid could earn money? | Selling lemonade 🍋 = Earning 💵; Watching cartoons 📺 = Not earning 🙅; Walking a neighbor's dog 🐕 = Earning 💵; Sleeping 😴 = Not earning 🙅; Raking leaves for a neighbor 🍂 = Earning 💵 | You earn money when you do something useful that someone is willing to pay for. |
 | ☐ | `mi0a` | invest | mc | You plant one seed 🌱 and take care of it. What happens over time? | It grows into a plant with lots more seeds 🌻 | Investing is like planting: you put money in now, take care of it, and over time it can grow. |
-| ☐ | `mi0b` | invest | mc | A bank pays you a little extra money for keeping your money there 🏦. What is that extra money called? | Interest 💰 | Interest is extra money paid for using money. Banks pay you interest on savings. |
+| ☐ | `mi0b` | invest | mc | A bank pays you extra for keeping your money there 🏦. What is that extra called? | Interest 💰 | Interest is extra money paid for using money. Banks pay you interest on savings. |
 | ☐ | `mp0a` | protect | mc | Someone online says: “Tell me your parent's credit card number and win a prize!” 🎁 What do you do? | Don't tell — get a grown-up right away | Prizes that ask for card numbers or passwords are tricks called scams. Always tell a grown-up. |
 | ☐ | `mp0b` | protect | mc | Why do people keep money in a bank instead of under their bed? | The bank keeps it safe 🏦 | Money at home can be lost or stolen. Banks keep it safe, and the government insures most bank accounts. |
 | ☐ | `ms0a` | save | mc | You want a $10 toy 🧸 but you only have $4. What can you do? | Save a little each week until you have $10 🐷 | Saving means keeping some money instead of spending it, so you can buy bigger things later. |
@@ -183,7 +183,7 @@ How to use this sheet:
 | ☐ | `mc1w` | credit | number | You borrow $50. The lender says you must pay back $5 extra as interest. How much do you pay back in total? | $55 | You pay back the amount you borrowed ($50, called the principal) plus the interest ($5) = $55. |
 | ☐ | `mc1x` | credit | mc | Why do lenders charge interest? | They can't use that money while you have it, and you might not pay it back | Interest pays the lender for waiting and for the risk that a borrower won't pay. Riskier borrowers usually pay more interest. |
 | ☐ | `me1a` | earn | number | You walk dogs for $5 per dog. You walk 3 dogs a day for 4 days. How much do you earn? | $60 | $5 × 3 dogs = $15 a day. $15 × 4 days = $60. |
-| ☐ | `me1b` | earn | mc | Why do doctors usually earn more money than babysitters? | Their job takes many years of training, and fewer people can do it | Pay often depends on how much skill and training a job needs and how many people can do it. |
+| ☐ | `me1b` | earn | mc | Why do doctors earn more money than babysitters? | Their job takes many years of training, and fewer people can do it | Pay often depends on how much skill and training a job needs and how many people can do it. |
 | ☐ | `mi1a` | invest | mc | You put $100 in a savings account that pays interest. A year later you have… | A little more than $100 | Interest makes savings grow. Money in a piggy bank stays the same. |
 | ☐ | `mi1b` | invest | mc | What does it mean to own a “share” of a company? | You own a tiny piece of that company | A share (also called stock) is a small piece of ownership. If the company grows, your piece can be worth more. |
 | ☐ | `mp1a` | protect | mc | An email says: “You won $1,000,000! Just pay $50 to claim it.” This is… | A scam — real prizes don't make you pay | If you have to pay to get a prize, it's a scam. |
@@ -204,7 +204,7 @@ How to use this sheet:
 | ☐ | `mc2b` ⚖️ | credit | mc | Which habit hurts a credit score the MOST? | Paying bills late | Payment history is the biggest factor in credit scores. Checking your own score does not hurt it. |
 | ☐ | `mc2c` | credit | mc | What's the difference between a debit card and a credit card? | Debit spends your own money now; credit borrows money you must pay back | A credit card is a loan. If you don't pay the full balance each month, you pay interest. |
 | ☐ | `mc2w` | credit | number | You borrow $200 at 10% simple interest for one year. How much interest do you owe? | $20 | 10% of $200 = $20 of interest, so you'd pay back $220 total. |
-| ☐ | `mc2x` ⚖️ | credit | mc | If you pay your credit card bill IN FULL by the due date every month, how much interest do you usually pay on purchases? | $0 — interest only hits the balance you carry over | Most cards give a grace period: pay the full statement balance on time and purchases cost no interest. Carry a balance and interest starts piling up. |
+| ☐ | `mc2x` ⚖️ | credit | mc | You pay your credit card bill IN FULL and on time every month. How much interest do you usually pay on purchases? | $0 — interest only hits the balance you carry over | Most cards give a grace period: pay the full statement balance on time and purchases cost no interest. Carry a balance and interest starts piling up. |
 | ☐ | `mc2y` ⚖️ | credit | order | Someone stops paying a credit card. Put what usually happens in order. | A late fee is charged → After 30+ days, the late payment is reported to the credit bureaus → The card company closes the account and writes it off → The debt is sent or sold to a collection agency | Missing payments snowballs: fees, then a credit-report mark, then default and collections. Late payments and collections can stay on a credit report for up to 7 years, and you still owe the debt. |
 | ☐ | `me2a` | earn | number | You earn $12 an hour and work 15 hours. What is your gross pay? | $180 | $12 × 15 = $180. Gross pay is what you earn before anything is taken out. |
 | ☐ | `me2b` ⚖️ | earn | mc | Your first paycheck is smaller than hours × pay rate. Why? | Taxes and other deductions are taken out first | Gross pay is before deductions; net pay is what you take home after taxes like income tax, Social Security, and Medicare. |

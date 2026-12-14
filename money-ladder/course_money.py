@@ -63,7 +63,7 @@ mc("mi0a", 0, "invest", 1, "You plant one seed 🌱 and take care of it. What ha
    ["It grows into a plant with lots more seeds 🌻", "It disappears", "It turns into a rock 🪨"], 0,
    "Investing is like planting: you put money in now, take care of it, and over time it can grow.")
 mc("mi0b", 0, "invest", 2,
-   "A bank pays you a little extra money for keeping your money there 🏦. What is that extra money called?",
+   "A bank pays you extra for keeping your money there 🏦. What is that extra called?",
    ["Interest 💰", "A fine", "A gift card"], 0,
    "Interest is extra money paid for using money. Banks pay you interest on savings.")
 mc("mb0a", 0, "business", 1, "You want to run a lemonade stand 🍋. What do you need to get first?",
@@ -85,7 +85,7 @@ mc("mp0b", 0, "protect", 2, "Why do people keep money in a bank instead of under
 number("me1a", 1, "earn", 2,
        "You walk dogs for $5 per dog. You walk 3 dogs a day for 4 days. How much do you earn?",
        60, "$5 × 3 dogs = $15 a day. $15 × 4 days = $60.", prefix="$")
-mc("me1b", 1, "earn", 1, "Why do doctors usually earn more money than babysitters?",
+mc("me1b", 1, "earn", 1, "Why do doctors earn more money than babysitters?",
    ["Their job takes many years of training, and fewer people can do it", "They work less",
     "Babysitting isn't a real job"], 0,
    "Pay often depends on how much skill and training a job needs and how many people can do it.")
@@ -465,7 +465,7 @@ number("ms2x", 2, "save", 1,
 number("mc2w", 2, "credit", 1,
        "You borrow $200 at 10% simple interest for one year. How much interest do you owe?",
        20, "10% of $200 = $20 of interest, so you'd pay back $220 total.", prefix="$")
-mc("mc2x", 2, "credit", 2, "If you pay your credit card bill IN FULL by the due date every month, how much interest do you usually pay on purchases?",
+mc("mc2x", 2, "credit", 2, "You pay your credit card bill IN FULL and on time every month. How much interest do you usually pay on purchases?",
    ["$0 — interest only hits the balance you carry over", "About 24% of everything you buy", "$5 every time you swipe"], 0,
    "Most cards give a grace period: pay the full statement balance on time and purchases cost no interest. "
    "Carry a balance and interest starts piling up.")
@@ -550,29 +550,29 @@ number("mc5y", 5, "credit", 3,
 LESSONS = [
     {"id": "what-is-money", "level": 0, "skill": "save", "icon": "🪙", "title": "What is money?", "slides": [
         "🍞👞 Long ago, people traded things. A baker gave bread to get shoes.",
-        "😕 But what if the shoemaker didn't want bread? No trade!",
-        "🪙 So people started using money: something EVERYONE agrees to take.",
-        "💵 Now the baker sells bread for money, and uses the money to buy shoes.",
-        "🐷 With money you can do three things: spend it, save it, or share it.",
+        "😕 But what if the shoe maker did not want bread? No trade!",
+        "🪙 So people made money. Everyone takes money for things.",
+        "💵 Now the baker sells bread for money. Then he buys shoes.",
+        "🐷 With money you can do three things: spend, save, or share.",
     ]},
     {"id": "borrowing-promise", "level": 0, "skill": "credit", "icon": "🤝", "title": "Borrowing is a promise", "slides": [
         "✏️ When you borrow a pencil, you promise to give it back.",
         "💵 Grown-ups borrow money too. Money you owe is called DEBT.",
-        "👍 If you always pay back on time, people trust you and will lend again.",
-        "📒 For grown-ups, that trust is written down in a CREDIT SCORE.",
+        "👍 Pay it back on time, and people will trust you. They will lend again.",
+        "📒 For grown-ups, that trust has a name: a CREDIT SCORE.",
     ]},
     {"id": "debt-and-interest", "level": 1, "skill": "credit", "icon": "💳", "title": "Debt and interest", "slides": [
         "💵 The money you borrow is called the PRINCIPAL.",
         "➕ Lenders charge extra for letting you use their money. That extra is INTEREST.",
         "🧮 Borrow $100 at 10% interest for a year → pay back $110.",
         "⏳ The longer you take to pay, the more interest you usually pay.",
-        "🧠 Smart rule: borrow only for things that are worth more than the interest.",
+        "🧠 Smart rule: borrow only when the thing is really worth the extra cost.",
     ]},
     {"id": "inflation", "level": 1, "skill": "save", "icon": "🎈", "title": "Why prices go up", "slides": [
-        "🍫 A candy bar costs more today than when your grandparents were kids.",
-        "🎈 Prices slowly rising over time is called INFLATION.",
+        "🍫 Candy costs more today than when your grandparents were young.",
+        "🎈 When prices slowly go up over time, that is INFLATION.",
         "📉 With inflation, the same dollar buys a little less each year.",
-        "🌱 That's why people invest: so their money grows faster than prices.",
+        "🌱 So people invest, to help their money grow faster than prices.",
     ]},
     {"id": "how-banks-work", "level": 2, "skill": "save", "icon": "🏦", "title": "How banks work", "slides": [
         "🏦 Savers put money in the bank. The bank pays them a little interest.",
