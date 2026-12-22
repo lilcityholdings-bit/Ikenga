@@ -760,6 +760,29 @@ mc("mnego4", 4, "earn", 3, "When negotiating a job offer, it helps to…",
     "Accept the very first number instantly", "Refuse to discuss benefits at all"], 0,
    "Knowing the market range and counting benefits, bonus, and retirement match (total comp) lets you negotiate from facts. A small early raise compounds over a career.")
 
+# ═══════════ Teen essentials: college, credit, budgeting, banking, brackets ═══════════
+
+mc("mcollege3", 3, "protect", 3, "Paying for college: which is usually FREE money you don't repay?",
+   ["Grants and scholarships", "Federal student loans", "Private student loans"], 0,
+   "Grants (like Pell) and scholarships don't have to be repaid — apply for as many as you can. Loans must be repaid with interest. The FAFSA unlocks federal aid.")
+mc("mbuild3", 3, "credit", 3, "A solid way to build a good credit score is to…",
+   ["Use a little credit and pay the bill on time, every time", "Max out every card you have",
+    "Never pay any bill"], 0,
+   "On-time payments are the biggest factor. Using a small part of your limit and paying in full builds a strong score over time.")
+mc("mbank3", 3, "save", 3, "What's the difference between a debit card and a credit card?",
+   ["A debit card spends your own money; a credit card borrows money you must repay",
+    "They are exactly the same thing", "A debit card always charges interest"], 0,
+   "Debit pulls from your checking balance. Credit is a short-term loan — handy, but it must be repaid, and carrying a balance costs interest.")
+sort("mbudget3", 3, "save", 3, "In a 50/30/20 budget, which bucket does this belong in?",
+     ["Needs (50%)", "Wants (30%)", "Save / pay off debt (20%)"],
+     [("Rent and groceries", 0), ("Streaming and eating out", 1),
+      ("Emergency fund and extra loan payments", 2), ("The electric bill", 0)],
+     "50/30/20 is a popular guide: about half to needs, a third to wants, the rest to saving and paying down debt. It's a starting point, not a rule.")
+mc("mbracket4", 4, "protect", 3, "Does moving into a higher tax bracket lower your total take-home pay?",
+   ["No — only the income inside the higher bracket is taxed at the higher rate",
+    "Yes, suddenly all your income is taxed more", "Yes, a raise always reduces your pay"], 0,
+   "Brackets are tiered like steps. A raise is never a net loss: only the dollars that land in the new bracket are taxed at its higher rate.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -1230,6 +1253,43 @@ LESSONS = [
         "🏪 A BUSINESS: most new ones struggle; you can lose money, and loans may be personally guaranteed.",
         "📈 STOCKS: can fall sharply; stay diversified and invest for the long run.",
         "₿ CRYPTO: extreme swings and scams — risk only what you can lose. And debt multiplies every risk.",
+    ]},
+
+    # ── Teen essentials (high school) ──
+    {"id": "paying-for-college", "level": 3, "skill": "protect", "icon": "🎓", "title": "Paying for college", "slides": [
+        "🎓 College can be paid for with savings, grants, scholarships, work, and loans.",
+        "🎁 GRANTS and SCHOLARSHIPS are often free money you don't repay — apply for as many as you can.",
+        "📝 The FAFSA (Free Application for Federal Student Aid) unlocks federal grants, work-study, and loans.",
+        "💳 Student LOANS must be repaid with interest. Borrow as little as you can, and know what you'll owe.",
+        "🧠 Compare the total cost to the income the degree is likely to bring.",
+    ]},
+    {"id": "building-your-credit", "level": 3, "skill": "credit", "icon": "📈", "title": "Building your credit", "slides": [
+        "📈 A CREDIT SCORE is a number that tells lenders how reliably you repay.",
+        "🚪 It affects more than loans — apartments, phone plans, insurance, even some jobs can check it.",
+        "💳 Build it by using a little credit and paying ON TIME, every single time.",
+        "🧮 Keep your balance low compared to your limit, and don't open many accounts at once.",
+        "🧠 Start early and be patient — a strong score is built over years, not days.",
+    ]},
+    {"id": "making-a-budget", "level": 3, "skill": "save", "icon": "📝", "title": "Making a budget", "slides": [
+        "📝 A BUDGET is a plan for your money: what comes in, and where it goes.",
+        "➕ Start with your income, then list fixed costs (rent, bills) and flexible ones (food, fun).",
+        "🎯 A common guide is 50/30/20: needs / wants / saving and paying off debt.",
+        "📉 If spending tops income, trim wants or raise income — before debt piles up.",
+        "🧠 Review it often. A budget you ignore isn't a plan, just a wish.",
+    ]},
+    {"id": "banking-basics", "level": 3, "skill": "save", "icon": "🏧", "title": "Checking, savings, and debit", "slides": [
+        "🏧 A CHECKING account is for everyday spending; a SAVINGS account is for money you set aside.",
+        "💳 A DEBIT card spends your own money; a CREDIT card borrows money that must be repaid.",
+        "⚠️ OVERDRAFT is spending more than you have — it can trigger steep fees.",
+        "📱 Online banking lets you track every dollar and set up automatic saving.",
+        "🧠 Keep a little buffer in checking, and move the rest where it can grow.",
+    ]},
+    {"id": "how-tax-brackets-work", "level": 4, "skill": "protect", "icon": "🪜", "title": "How tax brackets work", "slides": [
+        "🪜 Income tax is TIERED: higher income reaches higher brackets, like steps on a ladder.",
+        "🔑 Only the income INSIDE each bracket is taxed at that bracket's rate — not all of your income.",
+        "📊 Your MARGINAL rate is the top bracket you reach; your EFFECTIVE rate is the average across it all.",
+        "➖ A STANDARD DEDUCTION shields part of your income from tax before the brackets even apply.",
+        "🧠 A raise never lowers your take-home pay — only the dollars in the new bracket are taxed more.",
     ]},
 ]
 LESSONS.sort(key=lambda l: l["level"])

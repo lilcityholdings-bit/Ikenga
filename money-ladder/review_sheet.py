@@ -90,6 +90,9 @@ RULE_BASED = {
     "malloc5": "asset allocation drives long-term risk/return (conceptual)",
     "mloss5": "loss aversion / behavioral finance (conceptual)",
     "mcashflow4": "profit vs cash flow (conceptual)",
+    "mcollege3": "FAFSA/federal aid; grants & scholarships don't repay (confirm program names)",
+    "mbracket4": "marginal vs effective tax; tiered brackets; standard deduction (tax law)",
+    "mbuild3": "credit-building: on-time payments, low utilization (guideline)",
 }
 LESSON_NOTES = {
     "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
@@ -132,6 +135,11 @@ LESSON_NOTES = {
     "taxes-for-owners": "deductions, pass-through, estimated taxes — tax law, RE-CHECK",
     "estate-basics": "wills, trusts, probate, beneficiaries — state law varies, confirm",
     "behavioral-finance": "loss aversion, herd/FOMO, overconfidence (conceptual)",
+    "paying-for-college": "grants/scholarships vs loans, FAFSA — confirm program names",
+    "building-your-credit": "score factors, on-time payment, utilization (guideline)",
+    "making-a-budget": "50/30/20 budgeting (guideline, conceptual)",
+    "banking-basics": "checking/savings, debit vs credit, overdraft (conceptual)",
+    "how-tax-brackets-work": "marginal vs effective, standard deduction — tax law, confirm",
 }
 
 VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
@@ -153,6 +161,8 @@ VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
     "mroth4": "Roth vs traditional IRA tax-timing is standard IRS treatment; no rates or limits stated.",
     "mccorp5": "C-corp stock issuance and double taxation are standard; LLC default pass-through.",
     "mhome4": "PMI required on conventional loans under 20% down, cancels ~22% equity — confirmed (CFPB).",
+    "mbracket4": "Marginal-bracket mechanics are standard; a raise never lowers take-home pay. No current-year rates stated.",
+    "mcollege3": "FAFSA unlocks federal aid; grants/scholarships are not repaid — standard program framing.",
 }
 
 
