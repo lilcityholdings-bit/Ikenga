@@ -70,6 +70,10 @@ RULE_BASED = {
     "mswift4a": "SWIFT = messaging network, 11,000+ banks, 200+ countries; not funds",
     "mswift4b": "cross-border transfers can be slow/costly",
     "mdefl5a": "fixed-supply asset vs inflation (no price guarantee)",
+    "mfiatrisk4": "dollar lost >90% purchasing power since 1913; hyperinflation examples",
+    "mbtcben4": "Bitcoin fixed-supply benefit (can't be inflated away)",
+    "mbcben3": "blockchain benefits (no middleman, tamper-resistant)",
+    "mpass3": "active vs passive income definition",
 }
 LESSON_NOTES = {
     "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
@@ -84,6 +88,7 @@ LESSON_NOTES = {
     "blockchain": "distributed, tamper-resistant ledger; decentralized",
     "bitcoin": "capped ~21M; volatile; not insured; risk-forward",
     "sending-money-worldwide": "SWIFT messaging; newer rails faster/cheaper",
+    "money-compared": "fiat vs gold vs crypto trade-offs; dollar lost >90% since 1913",
 }
 
 VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
@@ -99,6 +104,8 @@ VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
     "mfiat3a": "USD gold convertibility ended 1971 (Nixon shock).",
     "bitcoin": "Bitcoin ~21M cap, decentralized, volatile, uninsured (Blockstream/Kraken).",
     "sending-money-worldwide": "SWIFT scale and messaging role confirmed (swift.com).",
+    "mfiatrisk4": "USD lost ~96-97% purchasing power since 1913 (CPI); Weimar/Zimbabwe/Venezuela hyperinflation (historical).",
+    "money-compared": "Dollar purchasing-power loss and hyperinflation examples confirmed (CPI; historical record).",
 }
 
 

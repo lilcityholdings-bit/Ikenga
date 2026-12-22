@@ -606,6 +606,34 @@ mc("mdefl5a", 5, "invest", 3, "Why might an investor who fears inflation want so
     "Because fixed-supply assets can never fall in price"], 0,
    "A hard-capped asset can't be diluted by “printing more.” But a fixed supply doesn't guarantee a rising price — demand still drives value, and such assets can be very volatile.")
 
+# ═══════════ Business basics, ways to make money, and balanced views ═══════════
+
+mc("mbuy0", 0, "business", 1, "You pay a toy store $10 for a toy 🧸. What does the store do with your $10?",
+   ["Uses it to buy more toys to sell and to pay its workers", "Throws it away", "Keeps it in a drawer forever"], 0,
+   "Money keeps moving. The store spends what you paid on new things to sell and on its workers, who then spend it too.")
+mc("minv1", 1, "earn", 3, "Three common ways to make money are a job, a business, and investing. Which one is INVESTING?",
+   ["Putting money to work so it can grow over time", "Getting paid by the hour at a job", "Selling cookies at a stand"], 0,
+   "A job pays you for your time. A business earns profit from what you sell. Investing puts money itself to work so it can grow.")
+mc("msize2", 2, "business", 3, "How big can a business be?",
+   ["Anything from one person to millions of workers", "Only a giant company with many workers", "Only ever one person"], 0,
+   "A business can be just you (you make it, sell it, keep the profit) or grow to hire a few people — or thousands, even millions, worldwide.")
+mc("mpass3", 3, "earn", 3, "What is PASSIVE income?",
+   ["Money that keeps coming with little ongoing work, like rent or dividends",
+    "The money from your hourly job", "Money you borrow from a bank"], 0,
+   "Active income stops when you stop working (a paycheck). Passive income — from investments or a business that runs without you — can keep coming. It usually takes money or work to set up first.")
+mc("mbcben3", 3, "invest", 1, "What is a benefit people see in blockchain technology?",
+   ["No single bank or government controls it, and records are very hard to tamper with",
+    "One big bank can change the records anytime", "It makes every payment secret and risk-free"], 0,
+   "Supporters like that it needs no central middleman and is hard to alter or censor. It isn't magic, though — mistakes can be permanent and it isn't automatically private.")
+mc("mbtcben4", 4, "invest", 1, "Supporters say a key benefit of Bitcoin's fixed supply is that…",
+   ["No government can create more of it, so it can't be quietly 'printed' into losing value like fiat",
+    "The government guarantees its price", "It can only ever go up"], 0,
+   "A hard cap means no central bank can inflate it away. That's the appeal. The trade-off is high volatility and no insurance — strengths and risks together.")
+mc("mfiatrisk4", 4, "save", 3, "What is a real risk of fiat money like the dollar?",
+   ["A central bank can create too much, shrinking its value — the dollar has lost over 90% of its buying power since 1913",
+    "Nothing — fiat money never loses value", "It stops working if you travel to another state"], 0,
+   "Fiat is flexible but can be over-created. In extreme cases (Germany in the 1920s, Zimbabwe, Venezuela) too much printing destroyed savings. That's part of why some people hold scarce assets too.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -778,8 +806,8 @@ LESSONS = [
     {"id": "fiat-money", "level": 2, "skill": "save", "icon": "💵", "title": "What is fiat money?", "slides": [
         "💵 FIAT MONEY is money a government declares is official and legal to use.",
         "📜 'Fiat' is Latin for 'let it be done.' The dollar isn't backed by gold anymore.",
-        "🏛️ It has value because the government accepts it for taxes and people trust it.",
-        "🖨️ A central bank can create more of it. Printing too much can cause INFLATION.",
+        "✅ It's easy to use and accepted almost everywhere — that's its big strength.",
+        "🖨️ But a central bank can create more of it. Make too much, and your money buys less.",
         "🌍 Almost all money today — dollars, euros, yen — is fiat money.",
     ]},
     {"id": "inflationary-deflationary", "level": 3, "skill": "save", "icon": "⚖️", "title": "Inflationary vs deflationary", "slides": [
@@ -793,15 +821,16 @@ LESSONS = [
         "⛓️ A BLOCKCHAIN is a digital record, or ledger, copied across thousands of computers.",
         "📝 Transactions are grouped into 'blocks' and linked in order, forming a chain.",
         "🔒 Once added, a block is very hard to change, because everyone holds a copy.",
-        "🙅 No single bank or company is in charge. That's called DECENTRALIZED.",
-        "💡 Blockchain is the technology. Bitcoin was the first big thing built on it.",
+        "🙅 No single bank or company is in charge — it's DECENTRALIZED, and hard to censor.",
+        "⚖️ Upside: no middleman to trust. Downside: a mistake can be permanent, and it can be slow.",
     ]},
     {"id": "bitcoin", "level": 4, "skill": "invest", "icon": "🪙", "title": "Bitcoin and cryptocurrency", "slides": [
-        "🪙 BITCOIN is digital money that runs on a blockchain, with no bank or government in charge.",
-        "🔢 Its supply is capped near 21 million coins, so it's often called a deflationary asset.",
-        "🎢 Its price is very VOLATILE — it can rise or fall by half in a short time.",
-        "🛡️ It is NOT insured like a bank deposit. Lose your keys or get scammed, and it's gone.",
-        "🧠 Thousands of other cryptocurrencies exist, and many have failed. Treat crypto as high-risk.",
+        "🪙 BITCOIN is digital money on a blockchain, with no bank or government in charge.",
+        "🔢 Its supply is capped near 21 million, so no one can 'print' more and water it down.",
+        "🌍 Upside: it's borderless, open to anyone with a phone, and you can hold it yourself.",
+        "🎢 Downside: the price is very VOLATILE — it can rise or fall by half in a short time.",
+        "🛡️ It's NOT insured. Lose your keys or get scammed, and the money is gone for good.",
+        "🧠 Thousands of other cryptocurrencies exist, and many have failed. Learn before you leap.",
     ]},
     {"id": "sending-money-worldwide", "level": 4, "skill": "save", "icon": "🌍", "title": "Sending money across borders", "slides": [
         "🌍 To move money between countries, banks need a secure way to talk to each other.",
@@ -809,6 +838,46 @@ LESSONS = [
         "🔁 SWIFT sends the instructions. The money moves through accounts banks hold with each other.",
         "🐢 It's reliable, but a transfer can take time and carry fees.",
         "⚡ Newer payment systems and blockchains aim to make this faster and cheaper.",
+    ]},
+
+    # ── Business basics & ways to make money ──
+    {"id": "buying-and-selling", "level": 0, "skill": "business", "icon": "🛒", "title": "How buying and selling works", "slides": [
+        "🛒 A store sells things people want: toys, food, and more.",
+        "💵 You give the store money. The store gives you the toy. That's a SALE!",
+        "🔁 The store uses your money to buy more toys to sell.",
+        "🧺 It also pays its workers. They spend that money at other stores.",
+        "💡 Buying and selling means trading money for things you want.",
+    ]},
+    {"id": "ways-to-make-money", "level": 1, "skill": "earn", "icon": "💰", "title": "Ways to make money", "slides": [
+        "💰 There's more than one way to make money. Here are three big ones.",
+        "🧑‍🔧 1) Get a JOB: you do work, and someone pays you for your time.",
+        "🏪 2) Own a BUSINESS: you sell something and keep the profit.",
+        "🌱 3) INVEST: you put money to work so it can grow over time.",
+        "🧠 Many grown-ups use more than one. You can too, someday!",
+    ]},
+    {"id": "solo-to-big-company", "level": 2, "skill": "business", "icon": "🏢", "title": "From one person to a big company", "slides": [
+        "🧑‍🍳 A business can be just ONE person — you make it, you sell it, you keep the profit.",
+        "👥 As it grows, you can HIRE people to help do more than you could alone.",
+        "🏢 Big companies can have thousands — even millions — of workers around the world.",
+        "💵 The OWNER earns profit (what's left after costs). WORKERS earn pay for their time.",
+        "🧠 More workers can mean more sales, but also more costs and more to manage.",
+    ]},
+    {"id": "active-passive-income", "level": 3, "skill": "earn", "icon": "⏳", "title": "Active and passive income", "slides": [
+        "⏰ ACTIVE income is money you earn by working — a paycheck for your time.",
+        "😴 PASSIVE income keeps coming with little ongoing work: rent, dividends, a business that runs without you.",
+        "🧑‍💼 A job is active. If you stop working, the paycheck stops.",
+        "🌱 Investments and a business you own can earn even while you sleep.",
+        "🧠 It usually takes money or effort up front, but passive income means not trading ALL your time for money.",
+    ]},
+
+    # ── Capstone: comparing forms of money ──
+    {"id": "money-compared", "level": 4, "skill": "save", "icon": "🧭", "title": "Fiat, gold, and crypto compared", "slides": [
+        "💵 FIAT money (dollars) is made by governments. Easy to use and accepted everywhere.",
+        "🖨️ But central banks can make more. The dollar has lost over 90% of its buying power since 1913.",
+        "💥 Taken to the extreme, fiat can collapse — Germany, Zimbabwe, and Venezuela all saw it happen.",
+        "🪙 GOLD is scarce and has held value for thousands of years, but it's heavy and hard to spend.",
+        "⛓️ CRYPTO like Bitcoin is scarce by code and borderless, but new and very volatile.",
+        "🧭 No money is perfect. Each trades off safety, scarcity, and ease of use — learn the trade-offs, don't follow hype or fear.",
     ]},
 ]
 LESSONS.sort(key=lambda l: l["level"])
