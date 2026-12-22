@@ -84,6 +84,12 @@ RULE_BASED = {
     "mbonds4": "stocks vs bonds risk/return relationship",
     "mdebt3": "good vs bad debt is a guideline framing, not a law",
     "mins3": "how insurance pools risk (premium, deductible, claim)",
+    "mwill5": "intestacy rules vary by state; will vs trust (legal)",
+    "mcapital5": "debt vs equity financing and dilution (conceptual)",
+    "mlever5": "leverage magnifies gains and losses (conceptual)",
+    "malloc5": "asset allocation drives long-term risk/return (conceptual)",
+    "mloss5": "loss aversion / behavioral finance (conceptual)",
+    "mcashflow4": "profit vs cash flow (conceptual)",
 }
 LESSON_NOTES = {
     "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
@@ -117,6 +123,15 @@ LESSON_NOTES = {
     "diversification-and-steady-investing": "index funds, dollar-cost averaging (conceptual)",
     "insurance-you-need": "health/auto/renters/life/disability; term vs whole — confirm",
     "the-economy-and-cycles": "supply/demand, cycles, recession (conceptual)",
+    "reading-business-numbers": "income statement, cash flow, balance sheet (conceptual)",
+    "negotiating-pay": "salary negotiation, total compensation (conceptual)",
+    "scaling-a-company": "hiring, systems, growth stages (conceptual)",
+    "raising-capital": "debt vs equity, dilution, angels/VC (conceptual)",
+    "asset-allocation": "allocation, time horizon, rebalancing (conceptual)",
+    "real-estate-investing": "rental income, leverage, cash flow, illiquidity risk",
+    "taxes-for-owners": "deductions, pass-through, estimated taxes — tax law, RE-CHECK",
+    "estate-basics": "wills, trusts, probate, beneficiaries — state law varies, confirm",
+    "behavioral-finance": "loss aversion, herd/FOMO, overconfidence (conceptual)",
 }
 
 VERIFIED = {  # confirmed against a current primary/official source in Dec 2026

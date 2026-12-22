@@ -723,6 +723,43 @@ mc("mrec4", 4, "save", 3, "A recession is…",
     "A time when prices are frozen by law", "Something caused only by the stock market"], 0,
    "The economy moves in cycles of growth and decline. In a downturn, spending and hiring slow — which is why an emergency fund matters.")
 
+# ═══════════ Advanced: scaling, capital, allocation, real estate, estate ═══════════
+
+mc("mscale5", 5, "business", 3, "What does it mean to 'scale' a business?",
+   ["Grow output and customers faster than costs, usually with a team and systems",
+    "Keep it exactly the same size forever", "Spend every dollar of profit the day it arrives"], 0,
+   "Scaling means serving far more customers without costs rising just as fast — built on hiring, systems, and processes so the owner isn't the bottleneck.")
+sort("mcapital5", 5, "business", 3, "Debt financing or equity financing?",
+     ["Debt financing", "Equity financing"],
+     [("A bank loan you repay with interest", 0),
+      ("Selling shares of the company to investors", 1),
+      ("You keep full ownership", 0),
+      ("Causes dilution — your ownership share shrinks", 1)],
+     "Debt: borrow and repay with interest, keep ownership. Equity: sell part of the company, no repayment, but you give up a share and control.")
+mc("mcashflow4", 4, "business", 3, "A business can be profitable on paper yet still fail because…",
+   ["It runs out of cash to pay its bills on time", "Profit and cash are always the same thing",
+    "Profit never matters to a business"], 0,
+   "Profit is revenue minus expenses over a period; cash flow is money actually in the bank. Slow-paying customers or big upfront costs can drain cash even when profit looks fine.")
+mc("malloc5", 5, "invest", 3, "Asset allocation mainly refers to…",
+   ["How you split money across stocks, bonds, cash, and other assets",
+    "Picking the single best stock", "The exact day you buy"], 0,
+   "Your mix of asset types drives most of your long-term risk and return — more than individual stock picks or timing.")
+mc("mlever5", 5, "invest", 3, "Using a mortgage to invest in property is 'leverage.' Leverage…",
+   ["Magnifies both gains and losses", "Removes all risk", "Can only ever increase your returns"], 0,
+   "Borrowing lets you control a larger asset with less cash, so a rise multiplies your gain — but a fall multiplies your loss just the same.")
+mc("mwill5", 5, "protect", 3, "If someone dies without a will…",
+   ["The state's default rules decide who inherits", "Everything automatically goes to charity",
+    "Nothing can ever be passed on to anyone"], 0,
+   "With no will, 'intestacy' laws in your state decide who gets what — which may not match your wishes. A will (or trust) keeps the choice yours.")
+mc("mloss5", 5, "invest", 3, "In behavioral finance, 'loss aversion' is the tendency to…",
+   ["Feel losses more strongly than equal gains, which can trigger panic selling",
+    "Love taking huge risks at all times", "Ignore money matters completely"], 0,
+   "Because a loss stings more than the same-size gain feels good, people often sell in a panic at the bottom — exactly the wrong time. A plan made in calm times helps.")
+mc("mnego4", 4, "earn", 3, "When negotiating a job offer, it helps to…",
+   ["Research the typical pay range and weigh total compensation, not just salary",
+    "Accept the very first number instantly", "Refuse to discuss benefits at all"], 0,
+   "Knowing the market range and counting benefits, bonus, and retirement match (total comp) lets you negotiate from facts. A small early raise compounds over a career.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -992,6 +1029,71 @@ LESSONS = [
         "📉 A RECESSION is a stretch when the economy shrinks and jobs get harder to find.",
         "🏛️ Governments and central banks use spending, taxes, and interest rates to steady the cycle.",
         "🧠 Expect ups and downs. An emergency fund and steady habits carry you through the downs.",
+    ]},
+
+    # ── Advanced (college): scaling, capital, allocation, estate ──
+    {"id": "reading-business-numbers", "level": 4, "skill": "business", "icon": "📘", "title": "Reading a business's numbers", "slides": [
+        "📘 A business tracks its money with a few key statements.",
+        "💵 The INCOME STATEMENT (P&L): revenue − expenses = profit (net income).",
+        "🌊 CASH FLOW is different — it's money actually moving in and out. A profitable business can still run out of cash.",
+        "⚖️ The BALANCE SHEET shows what the business owns (assets) and owes (liabilities) at a moment in time.",
+        "🧠 Profit is the scoreboard; cash flow is the oxygen. A healthy business needs both.",
+    ]},
+    {"id": "negotiating-pay", "level": 4, "skill": "earn", "icon": "🤝", "title": "Negotiating pay and offers", "slides": [
+        "🤝 Pay is often NEGOTIABLE — the first offer is rarely the best one.",
+        "🔎 Research the typical pay range for the role before you talk numbers.",
+        "💼 Look at TOTAL compensation: salary plus benefits, bonus, retirement match, and time off.",
+        "🗣️ State a specific, researched number with confidence, then let silence do some of the work.",
+        "🧠 A small raise early compounds across a whole career — well worth the brief discomfort.",
+    ]},
+    {"id": "scaling-a-company", "level": 5, "skill": "business", "icon": "🚀", "title": "Building and scaling a company", "slides": [
+        "🚀 SCALING means growing output and customers faster than costs — without chaos.",
+        "👥 You hire people and build a TEAM, trading some control for far more capacity.",
+        "⚙️ SYSTEMS and processes let the business run without the owner doing everything.",
+        "📦 Stages: the founder does all → first hires → managers lead teams → the company runs on its own.",
+        "🧠 Scaling adds payroll, management, and risk — grow when demand and cash flow can support it.",
+    ]},
+    {"id": "raising-capital", "level": 5, "skill": "business", "icon": "💼", "title": "Raising capital: debt vs equity", "slides": [
+        "💼 To grow faster, a business may raise CAPITAL — money from outside.",
+        "🏦 DEBT financing is a loan: you repay it with interest but keep full ownership.",
+        "🤝 EQUITY financing sells part of the company to investors — no repayment, but you give up a share.",
+        "📉 Selling equity means DILUTION: your slice gets smaller, even if the whole pie grows bigger.",
+        "🧠 Startups often raise equity from angels or venture capital; most small businesses use loans or their own cash.",
+    ]},
+    {"id": "asset-allocation", "level": 5, "skill": "invest", "icon": "📐", "title": "Asset allocation and risk", "slides": [
+        "📐 ASSET ALLOCATION is how you split money across stocks, bonds, cash, and other assets.",
+        "🎯 It drives most of your long-term risk and return — more than picking individual stocks.",
+        "🕰️ A longer time horizon usually allows more stocks; nearing your goal, you shift toward safer assets.",
+        "🔄 REBALANCING means periodically returning to your target mix after the markets drift it.",
+        "🧠 Match your mix to your goals, your timeline, and how much risk you can truly handle.",
+    ]},
+    {"id": "real-estate-investing", "level": 5, "skill": "invest", "icon": "🏘️", "title": "Real estate as an investment", "slides": [
+        "🏘️ Real estate can earn two ways: RENTAL income and a rise in property value.",
+        "🏦 Investors often use LEVERAGE — a mortgage — to control a large asset with less cash down.",
+        "💵 CASH FLOW is the rent left after mortgage, taxes, insurance, and repairs are paid.",
+        "⚠️ Risks: empty units, big repairs, falling prices, and it's slow to sell (illiquid).",
+        "🧠 Leverage magnifies gains AND losses — the same force that helps you can hurt you.",
+    ]},
+    {"id": "taxes-for-owners", "level": 5, "skill": "protect", "icon": "📑", "title": "Taxes for business owners", "slides": [
+        "📑 Business owners are taxed on PROFIT, not on every dollar that comes in.",
+        "🧾 Ordinary, necessary business expenses can be DEDUCTED, lowering taxable profit.",
+        "🔄 Most small businesses are 'pass-through': profit is taxed on the owner's personal return.",
+        "📅 Owners usually pay ESTIMATED taxes four times a year instead of having tax withheld from a paycheck.",
+        "🧠 Tax rules are complex and change often — a good CPA frequently saves more than they cost.",
+    ]},
+    {"id": "estate-basics", "level": 5, "skill": "protect", "icon": "📜", "title": "Protecting your wealth: wills and trusts", "slides": [
+        "📜 Your ESTATE is everything you own. Planning decides who gets it and who decides for you.",
+        "✍️ A WILL states your wishes; without one, your state's default rules decide instead.",
+        "🏛️ A TRUST can pass assets more privately and smoothly, often avoiding probate court.",
+        "📋 BENEFICIARY forms on accounts and insurance often override a will — keep them updated.",
+        "🧠 It's not only for the wealthy — anyone with people or assets to protect benefits.",
+    ]},
+    {"id": "behavioral-finance", "level": 5, "skill": "invest", "icon": "🧠", "title": "Your brain and money", "slides": [
+        "🧠 Your own mind can sabotage good money decisions, even when you know better.",
+        "😱 LOSS AVERSION: losing $100 hurts more than gaining $100 feels good — so fear drives bad timing.",
+        "📣 HERD behavior and FOMO push people to buy high in the hype and sell low in the panic.",
+        "🪞 Overconfidence makes us believe we can beat the market or spot the next big thing.",
+        "🧠 The fix: a plan made in calm times, automatic investing, and tuning out the noise.",
     ]},
 
     # ── Early-elementary foundations (grades 3-5) ──
