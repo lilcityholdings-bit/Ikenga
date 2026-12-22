@@ -685,6 +685,44 @@ mc("mplan1", 1, "save", 3, "Why make a money plan?",
     "So you can spend it all in one day", "Plans are only for grown-ups"], 0,
    "A plan means your money goes where you choose instead of just disappearing. A simple one: spend some, save some, share some.")
 
+# ═══════════ Adult-life depth: insurance, housing, investing, economy ═══════════
+
+mc("mins3", 3, "protect", 3, "How does insurance actually work?",
+   ["Many people pay premiums into a shared pool, and it pays out when a covered loss hits someone",
+    "It makes bad things stop happening", "It's free money handed out by the government"], 0,
+   "Insurance spreads risk across many people. You pay a small, predictable premium so a single large loss doesn't wipe you out.")
+mc("mscam3", 3, "protect", 3, "A text says you won a prize, but you must send a gift-card code first to claim it. You should…",
+   ["Stop — it's a scam. Never send codes or money to claim a 'prize'",
+    "Send the code fast before the prize expires", "Share your bank password to prove it's you"], 0,
+   "Real prizes never require you to pay first. Urgency, gift cards, and requests for codes or passwords are classic scam signs.")
+sort("mdebt3", 3, "credit", 3, "Often 'good' debt or often 'bad' debt?",
+     ["Often good debt", "Often bad debt"],
+     [("A mortgage on a home you can comfortably afford", 0),
+      ("Credit-card debt for things you don't need", 1),
+      ("A student loan for a degree that clearly raises your income", 0),
+      ("A high-interest payday loan", 1)],
+     "'Good' debt tends to buy things that grow in value or income; 'bad' debt is high-interest borrowing for things that lose value. Even 'good' debt is only good if you can afford it.")
+mc("mhome4", 4, "credit", 1, "On a conventional home loan, why do many buyers aim to put 20% down?",
+   ["To avoid paying PMI (private mortgage insurance)", "Because the law requires exactly 20%",
+    "So the house becomes free"], 0,
+   "With a conventional loan and less than 20% down, lenders usually require PMI, an extra monthly cost. Reaching about 20-22% equity typically ends it.")
+mc("mbonds4", 4, "invest", 3, "Compared with stocks, bonds usually…",
+   ["Have lower expected returns but smaller ups and downs", "Always earn more than stocks",
+    "Carry no risk at all"], 0,
+   "A bond is a loan you make; it pays interest and is generally steadier. A stock is ownership; it can grow more but swings more. Higher reward tends to mean higher risk.")
+mc("mdca4", 4, "invest", 1, "What is dollar-cost averaging?",
+   ["Investing a set amount on a regular schedule, no matter the price",
+    "Buying only when prices are at their highest", "Putting all your money in at a single moment"], 0,
+   "Investing the same amount regularly means you buy more shares when prices are low and fewer when high — and you don't have to guess the perfect time.")
+mc("mlife4", 4, "protect", 3, "Term life insurance is…",
+   ["Coverage for a set number of years, usually cheaper than whole life",
+    "A type of savings account", "Only available to business owners"], 0,
+   "Term life covers you for a fixed period (say 20 years) and is typically the cheapest way to protect people who depend on your income.")
+mc("mrec4", 4, "save", 3, "A recession is…",
+   ["A period when the economy shrinks and jobs often get harder to find",
+    "A time when prices are frozen by law", "Something caused only by the stock market"], 0,
+   "The economy moves in cycles of growth and decline. In a downturn, spending and hiring slow — which is why an emergency fund matters.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -889,6 +927,71 @@ LESSONS = [
         "🔁 SWIFT sends the instructions. The money moves through accounts banks hold with each other.",
         "🐢 It's reliable, but a transfer can take time and carry fees.",
         "⚡ Newer payment systems and blockchains aim to make this faster and cheaper.",
+    ]},
+
+    # ── Adult-life depth (high school → college) ──
+    {"id": "insurance-basics", "level": 3, "skill": "protect", "icon": "🛟", "title": "Insurance: sharing risk", "slides": [
+        "🛟 INSURANCE shares risk. Many people pay in, and the pool pays out when one of them has a loss.",
+        "💵 The regular payment you make is called a PREMIUM.",
+        "🧾 When you file a claim, you often pay a DEDUCTIBLE first, then insurance covers the rest up to its limits.",
+        "🚗 Common types: health, auto, renters or home, and life insurance.",
+        "🧠 Insurance won't stop bad things, but it keeps one big event from wiping you out.",
+    ]},
+    {"id": "scams-and-fraud", "level": 3, "skill": "protect", "icon": "🚨", "title": "Scams and protecting your money", "slides": [
+        "🚨 Scammers try to trick you into sending money or sharing private information.",
+        "🎁 Red flags: 'you won a prize,' intense urgency, or a request for gift cards or codes.",
+        "🔐 Never share passwords, one-time codes, or your full card number with someone who contacted YOU.",
+        "🏦 A real bank won't ask for your password or PIN by text, call, or email.",
+        "🧠 If it feels urgent or too good to be true, stop and check with someone you trust.",
+    ]},
+    {"id": "good-vs-bad-debt", "level": 3, "skill": "credit", "icon": "💸", "title": "Good debt vs bad debt", "slides": [
+        "💸 Not all debt is the same. Some can build your future; some just drains it.",
+        "🏠 'Good' debt usually buys something that grows in value or income — a home, or a degree that raises your pay.",
+        "🛍️ 'Bad' debt is high-interest borrowing for things that lose value or you don't really need.",
+        "📉 The higher the interest rate, the harder a debt works against you.",
+        "🧠 Before borrowing, ask: will this money make or save me more than it costs?",
+    ]},
+    {"id": "renting-vs-buying", "level": 4, "skill": "credit", "icon": "🏠", "title": "Renting vs buying a home", "slides": [
+        "🏠 Renting is flexible and lower-commitment. Buying builds EQUITY — ownership you keep.",
+        "💰 Buying needs a down payment, plus closing costs and ongoing upkeep.",
+        "🛡️ With a conventional loan, putting 20% down lets you avoid PMI (private mortgage insurance).",
+        "📈 A home can rise in value — but prices can fall too. It isn't guaranteed.",
+        "🧠 Rent vs. buy depends on how long you'll stay, your savings, and the local market.",
+    ]},
+    {"id": "how-a-mortgage-works", "level": 4, "skill": "credit", "icon": "🏦", "title": "How a mortgage works", "slides": [
+        "🏦 A MORTGAGE is a long-term loan to buy a home, with the home itself as collateral.",
+        "🧮 Each payment splits between INTEREST (the cost of borrowing) and PRINCIPAL (the balance owed).",
+        "📉 Early on, most of the payment is interest; over time more goes to principal. That's AMORTIZATION.",
+        "📅 Terms are often 15 or 30 years. A longer term means smaller payments but more total interest.",
+        "🔒 A fixed rate stays the same for the whole loan; an adjustable rate (ARM) can change over time.",
+    ]},
+    {"id": "stocks-vs-bonds", "level": 4, "skill": "invest", "icon": "⚖️", "title": "Stocks vs bonds: risk and return", "slides": [
+        "📈 A STOCK is a share of a company. A BOND is a loan you make to a company or government.",
+        "💵 Bonds pay interest and return your money at the end; stocks can grow, but can also fall.",
+        "⚖️ Stocks usually have higher expected returns but bigger swings. Bonds are steadier with lower returns.",
+        "🧺 Many investors hold both, shifting toward bonds as they near the time they'll need the money.",
+        "🧠 Higher potential reward almost always comes with higher risk.",
+    ]},
+    {"id": "diversification-and-steady-investing", "level": 4, "skill": "invest", "icon": "🧺", "title": "Diversifying and investing steadily", "slides": [
+        "🧺 DIVERSIFY: don't put everything in one stock. Spread your money, often with an index fund.",
+        "🌍 An index fund holds a whole market at once, so one company's failure barely dents you.",
+        "📅 DOLLAR-COST AVERAGING means investing a set amount on a schedule, whatever the price.",
+        "🚫 Trying to time the market — guessing the highs and lows — usually loses to steady investing.",
+        "🧠 For most long-term investors, boring and consistent beats exciting and risky.",
+    ]},
+    {"id": "insurance-you-need", "level": 4, "skill": "protect", "icon": "🚑", "title": "Insurance you'll actually need", "slides": [
+        "🚑 HEALTH insurance covers medical care. Without it, one illness or injury can cost a fortune.",
+        "🚗 AUTO insurance is legally required to drive in most states.",
+        "🏠 RENTERS or HOME insurance protects your belongings and your place.",
+        "🧬 LIFE insurance supports people who depend on you. TERM life covers a set period and is usually cheaper than whole life.",
+        "🦽 DISABILITY insurance replaces income if you can't work — your ability to earn is your biggest asset.",
+    ]},
+    {"id": "the-economy-and-cycles", "level": 4, "skill": "save", "icon": "🌐", "title": "The economy: supply, demand, and cycles", "slides": [
+        "🌐 Prices come from SUPPLY and DEMAND: scarce and wanted pushes prices up; plentiful pushes them down.",
+        "📈 The whole economy grows and shrinks in cycles, not a straight line.",
+        "📉 A RECESSION is a stretch when the economy shrinks and jobs get harder to find.",
+        "🏛️ Governments and central banks use spending, taxes, and interest rates to steady the cycle.",
+        "🧠 Expect ups and downs. An emergency fund and steady habits carry you through the downs.",
     ]},
 
     # ── Early-elementary foundations (grades 3-5) ──

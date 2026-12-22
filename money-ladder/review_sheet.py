@@ -79,6 +79,11 @@ RULE_BASED = {
     "mccorp5": "C-corp can issue stock to many investors; profits can be taxed twice",
     "mjobrisk5": "single-income-source risk (conceptual)",
     "mrisk2": "every path carries risk (conceptual)",
+    "mhome4": "PMI on conventional loans with <20% down; cancels around 22% equity (CFPB)",
+    "mlife4": "term vs whole life insurance (term usually cheaper)",
+    "mbonds4": "stocks vs bonds risk/return relationship",
+    "mdebt3": "good vs bad debt is a guideline framing, not a law",
+    "mins3": "how insurance pools risk (premium, deductible, claim)",
 }
 LESSON_NOTES = {
     "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
@@ -103,6 +108,15 @@ LESSON_NOTES = {
     "every-choice-has-risk": "all paths carry risk (conceptual)",
     "assets-liabilities-net-worth": "net worth = assets - liabilities (conceptual)",
     "financial-freedom": "spend less than you earn; assets cover expenses (conceptual)",
+    "insurance-basics": "premium/deductible/claim; pooling risk (conceptual)",
+    "scams-and-fraud": "common fraud red flags; never share codes/passwords",
+    "good-vs-bad-debt": "productive vs consumptive debt framing (guideline)",
+    "renting-vs-buying": "equity, down payment, PMI at 20% — confirm (CFPB)",
+    "how-a-mortgage-works": "interest/principal, amortization, 15/30yr, fixed vs ARM",
+    "stocks-vs-bonds": "risk/return of stocks vs bonds (conceptual)",
+    "diversification-and-steady-investing": "index funds, dollar-cost averaging (conceptual)",
+    "insurance-you-need": "health/auto/renters/life/disability; term vs whole — confirm",
+    "the-economy-and-cycles": "supply/demand, cycles, recession (conceptual)",
 }
 
 VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
@@ -123,6 +137,7 @@ VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
     "mentity3": "Sole-prop vs LLC limited-liability distinction is standard; no dollar figures stated.",
     "mroth4": "Roth vs traditional IRA tax-timing is standard IRS treatment; no rates or limits stated.",
     "mccorp5": "C-corp stock issuance and double taxation are standard; LLC default pass-through.",
+    "mhome4": "PMI required on conventional loans under 20% down, cancels ~22% equity — confirmed (CFPB).",
 }
 
 
