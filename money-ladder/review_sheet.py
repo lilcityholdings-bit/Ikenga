@@ -74,6 +74,11 @@ RULE_BASED = {
     "mbtcben4": "Bitcoin fixed-supply benefit (can't be inflated away)",
     "mbcben3": "blockchain benefits (no middleman, tamper-resistant)",
     "mpass3": "active vs passive income definition",
+    "mentity3": "sole proprietor vs LLC (legal separation / limited liability)",
+    "mroth4": "Roth (taxed now, tax-free later) vs traditional IRA (taxed on withdrawal)",
+    "mccorp5": "C-corp can issue stock to many investors; profits can be taxed twice",
+    "mjobrisk5": "single-income-source risk (conceptual)",
+    "mrisk2": "every path carries risk (conceptual)",
 }
 LESSON_NOTES = {
     "how-banks-work": "FDIC $250k per depositor/bank/ownership category",
@@ -89,6 +94,15 @@ LESSON_NOTES = {
     "bitcoin": "capped ~21M; volatile; not insured; risk-forward",
     "sending-money-worldwide": "SWIFT messaging; newer rails faster/cheaper",
     "money-compared": "fiat vs gold vs crypto trade-offs; dollar lost >90% since 1913",
+    "ways-to-set-up-a-business": "sole prop / partnership / LLC; confirm liability framing",
+    "llc-scorp-ccorp": "LLC default, S-corp election, C-corp double taxation and VC — confirm",
+    "saving-for-retirement": "401(k)/IRA basics; employer match; start-early compounding",
+    "retirement-accounts": "401(k) match, Roth vs traditional, HSA, early-withdrawal penalty — confirm",
+    "risk-in-every-path": "risk of job/business/stocks/crypto; debt multiplies risk",
+    "employee-owner-investor": "four earning paths (conceptual)",
+    "every-choice-has-risk": "all paths carry risk (conceptual)",
+    "assets-liabilities-net-worth": "net worth = assets - liabilities (conceptual)",
+    "financial-freedom": "spend less than you earn; assets cover expenses (conceptual)",
 }
 
 VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
@@ -106,6 +120,9 @@ VERIFIED = {  # confirmed against a current primary/official source in Dec 2026
     "sending-money-worldwide": "SWIFT scale and messaging role confirmed (swift.com).",
     "mfiatrisk4": "USD lost ~96-97% purchasing power since 1913 (CPI); Weimar/Zimbabwe/Venezuela hyperinflation (historical).",
     "money-compared": "Dollar purchasing-power loss and hyperinflation examples confirmed (CPI; historical record).",
+    "mentity3": "Sole-prop vs LLC limited-liability distinction is standard; no dollar figures stated.",
+    "mroth4": "Roth vs traditional IRA tax-timing is standard IRS treatment; no rates or limits stated.",
+    "mccorp5": "C-corp stock issuance and double taxation are standard; LLC default pass-through.",
 }
 
 

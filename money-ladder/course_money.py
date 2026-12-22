@@ -634,6 +634,43 @@ mc("mfiatrisk4", 4, "save", 3, "What is a real risk of fiat money like the dolla
     "Nothing — fiat money never loses value", "It stops working if you travel to another state"], 0,
    "Fiat is flexible but can be over-created. In extreme cases (Germany in the 1920s, Zimbabwe, Venezuela) too much printing destroyed savings. That's part of why some people hold scarce assets too.")
 
+# ═══════════ Paths, entities, retirement, net worth, and risk of each ═══════════
+
+mc("mrisk2", 2, "save", 3, "Which statement about making money is TRUE?",
+   ["Every way to earn or grow money carries some risk", "A job is guaranteed to last forever",
+    "Investments can never lose value"], 0,
+   "Jobs can end, businesses can fail, investments can fall. The goal isn't to avoid all risk — it's to understand it and never bet more than you can afford to lose.")
+sort("mentity3", 3, "business", 3, "Sole proprietorship or LLC?",
+     ["Sole proprietor", "LLC"],
+     [("Just you; you and the business are legally the same", 0),
+      ("A separate legal company that can protect your personal assets", 1),
+      ("Easiest and cheapest way to start", 0),
+      ("Limited liability, if you keep business and personal money separate", 1)],
+     "A sole proprietorship is the simple default — but no legal separation. An LLC is a legal company that shields your personal assets if the business is sued or owes money.")
+number("mnet3", 3, "save", 1,
+       "You own $8,000 in savings and stuff, and you owe $3,000 on a loan. What is your net worth?",
+       5000, "Net worth = what you own − what you owe = $8,000 − $3,000 = $5,000.", prefix="$")
+mc("mfree3", 3, "save", 3, "Financial freedom mostly comes from…",
+   ["Spending less than you earn and buying assets that earn money over time",
+    "Winning the lottery", "Earning a big salary and spending all of it"], 0,
+   "Freedom isn't about a huge income — it's the gap between what you earn and spend, invested into assets until they can cover your bills.")
+mc("mroth4", 4, "invest", 3, "The main difference between a Roth and a traditional IRA is…",
+   ["When you pay taxes — Roth is taxed now and grows tax-free; traditional is taxed later",
+    "One is a stock and one is cash", "Only the name is different"], 0,
+   "Roth: pay tax now, withdraw tax-free in retirement. Traditional: deduct now, pay tax on withdrawals. Which wins depends on your tax rate now vs. later.")
+mc("mpaths4", 4, "earn", 1, "Why do many wealthy people invest, not just earn a salary?",
+   ["Investments can earn money without trading more of their time",
+    "Salaries are illegal to keep", "Investing carries no risk at all"], 0,
+   "A salary stops when you stop working. Owning assets (stocks, real estate, a business) lets money work for you — though every investment carries risk.")
+mc("mccorp5", 5, "business", 3, "Startups that raise big investment are often C-corporations because a C-corp…",
+   ["Can sell stock to many investors — though its profits can be taxed twice",
+    "Never pays any tax", "Is the simplest and cheapest way to start"], 0,
+   "C-corps can issue stock to many investors (what venture capital needs), but profits can be taxed at the company level and again as dividends. Most small businesses pick an LLC instead.")
+mc("mjobrisk5", 5, "protect", 3, "What's a real risk of relying on a single job for all your income?",
+   ["If you lose it, your income can stop — savings and other income streams reduce that risk",
+    "Jobs never end", "A job is the only option with no downside"], 0,
+   "One income source is one point of failure. An emergency fund, in-demand skills, and some investment income make you more resilient.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -878,6 +915,79 @@ LESSONS = [
         "🪙 GOLD is scarce and has held value for thousands of years, but it's heavy and hard to spend.",
         "⛓️ CRYPTO like Bitcoin is scarce by code and borderless, but new and very volatile.",
         "🧭 No money is perfect. Each trades off safety, scarcity, and ease of use — learn the trade-offs, don't follow hype or fear.",
+    ]},
+
+    # ── Paths, options, and the risk in each ──
+    {"id": "every-choice-has-risk", "level": 2, "skill": "save", "icon": "⚠️", "title": "Every choice has a risk", "slides": [
+        "⚠️ Every way to make or grow money has some RISK — a chance it doesn't go as planned.",
+        "🧑‍🔧 A job can end if a business closes or times get hard.",
+        "🏪 A new business can lose money, especially at the start.",
+        "📈 Investments can fall in value, sometimes a lot.",
+        "🧠 Smart people don't avoid all risk — they understand it and never bet more than they can lose.",
+    ]},
+    {"id": "employee-owner-investor", "level": 4, "skill": "earn", "icon": "🔀", "title": "Employee, owner, or investor", "slides": [
+        "🧑‍💼 EMPLOYEE: you trade time for a paycheck. Steady, but income stops if you stop.",
+        "🏪 OWNER (self-employed): you run a business. More control and upside, more risk and work.",
+        "🏢 BUSINESS BUILDER: you build a company that runs with a team, so it can grow beyond your own hours.",
+        "📈 INVESTOR: your money works for you through stocks, real estate, or other assets.",
+        "🧠 Most people start as employees. Many wealthy people combine all four — and almost all invest.",
+    ]},
+
+    # ── Business entities ──
+    {"id": "ways-to-set-up-a-business", "level": 3, "skill": "business", "icon": "🏗️", "title": "Ways to set up a business", "slides": [
+        "🧍 SOLE PROPRIETOR: just you. Easy to start, but you and the business are legally the same.",
+        "🤝 PARTNERSHIP: two or more owners share the work, the profit, and the risk.",
+        "🛡️ LLC: a legal company that separates your personal money from the business (limited liability).",
+        "📜 Each has different rules for taxes, paperwork, and legal protection.",
+        "🧠 Many people start as a sole proprietor, then form an LLC as they grow.",
+    ]},
+    {"id": "llc-scorp-ccorp", "level": 5, "skill": "business", "icon": "🏛️", "title": "LLC, S-corp, and C-corp", "slides": [
+        "🛡️ An LLC gives liability protection and is simple. By default, its profit is taxed on your personal return.",
+        "🧾 An S-CORP is a tax choice: take a reasonable salary, then distributions that can avoid some self-employment tax.",
+        "🏢 A C-CORP is a separate taxpayer. It can sell stock to many investors, but its profits can be taxed twice.",
+        "🚀 Startups raising venture capital are usually C-corps; most small businesses are LLCs.",
+        "🧠 The right choice depends on profit, goals, and growth — ask a CPA or attorney.",
+    ]},
+
+    # ── Financial freedom & net worth ──
+    {"id": "assets-liabilities-net-worth", "level": 3, "skill": "save", "icon": "🧱", "title": "Assets, liabilities, and net worth", "slides": [
+        "🏠 An ASSET is something you own that has value: cash, a car, stocks, a business.",
+        "💳 A LIABILITY is something you owe: a loan, a credit card balance, a mortgage.",
+        "🧮 Your NET WORTH = everything you own − everything you owe.",
+        "📈 Growing net worth means buying assets and paying down what you owe over time.",
+        "🧠 Wealth isn't how much you earn — it's how much you keep and grow.",
+    ]},
+    {"id": "financial-freedom", "level": 3, "skill": "save", "icon": "🕊️", "title": "What is financial freedom?", "slides": [
+        "🕊️ FINANCIAL FREEDOM means having enough income or savings to cover your needs.",
+        "⚖️ It starts with one rule: spend less than you earn, and save the difference.",
+        "🌱 Put savings into ASSETS that earn money, so your money starts working for you.",
+        "🏖️ When your assets cover your bills, working becomes a choice, not a must.",
+        "🧠 It's a long game — small, steady steps over years, not luck.",
+    ]},
+
+    # ── Retirement ──
+    {"id": "saving-for-retirement", "level": 3, "skill": "invest", "icon": "👵", "title": "Saving for retirement", "slides": [
+        "👵 RETIREMENT is when you stop working for pay — but you'll still need money to live.",
+        "⏳ The earlier you save, the more COMPOUND growth does the heavy lifting.",
+        "🏢 A 401(k) is a retirement account many employers offer, sometimes with a MATCH.",
+        "🏦 An IRA is a retirement account you open yourself.",
+        "🧠 Starting at 20 instead of 35 can mean far more money by retirement.",
+    ]},
+    {"id": "retirement-accounts", "level": 4, "skill": "invest", "icon": "🧓", "title": "Retirement accounts explained", "slides": [
+        "🏢 401(k): offered by employers. Many MATCH part of what you contribute — that's free money.",
+        "🏦 IRA: you open it yourself. A ROTH grows tax-free; a TRADITIONAL one is taxed when you withdraw.",
+        "🩺 An HSA (with a high-deductible health plan) can be a powerful long-term, tax-advantaged account too.",
+        "🔒 These accounts have tax benefits, but usually a penalty for taking money out early.",
+        "🧠 A common order: get the full employer match, then fund a Roth, then invest more.",
+    ]},
+
+    # ── Comprehensive risk map ──
+    {"id": "risk-in-every-path", "level": 5, "skill": "protect", "icon": "📉", "title": "The risk in every path", "slides": [
+        "📉 Every financial path carries risk. Understanding it is how you manage it.",
+        "🧑‍💼 A JOB: one income source — a layoff can cut it off. Savings and skills help.",
+        "🏪 A BUSINESS: most new ones struggle; you can lose money, and loans may be personally guaranteed.",
+        "📈 STOCKS: can fall sharply; stay diversified and invest for the long run.",
+        "₿ CRYPTO: extreme swings and scams — risk only what you can lose. And debt multiplies every risk.",
     ]},
 ]
 LESSONS.sort(key=lambda l: l["level"])
