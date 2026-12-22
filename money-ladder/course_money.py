@@ -671,6 +671,20 @@ mc("mjobrisk5", 5, "protect", 3, "What's a real risk of relying on a single job 
     "Jobs never end", "A job is the only option with no downside"], 0,
    "One income source is one point of failure. An emergency fund, in-demand skills, and some investment income make you more resilient.")
 
+# ═══════════ Early-elementary (grades 3-5) foundations ═══════════
+
+sort("mneed1", 1, "save", 3, "Need or want?",
+     ["Need", "Want"],
+     [("Food to eat", 0), ("A new video game", 1), ("A warm coat in winter", 0), ("Extra candy", 1)],
+     "A NEED is something you must have to live and be okay. A WANT is something fun to have. Paying for needs first is a smart habit.")
+number("mprof1", 1, "business", 1,
+       "You sell $12 of lemonade. Your lemons and cups cost you $4. What is your profit?",
+       8, "Profit = sales - costs = $12 - $4 = $8. Profit is what's left after you pay for what you used.", prefix="$")
+mc("mplan1", 1, "save", 3, "Why make a money plan?",
+   ["So each dollar has a job: some to spend, some to save, some to share",
+    "So you can spend it all in one day", "Plans are only for grown-ups"], 0,
+   "A plan means your money goes where you choose instead of just disappearing. A simple one: spend some, save some, share some.")
+
 # ═════════════════════════════════ Lessons ═════════════════════════════════
 # Short picture-book style explainers students read before (or after) the
 # challenges on the same skill. Each slide is one idea in plain words.
@@ -875,6 +889,29 @@ LESSONS = [
         "🔁 SWIFT sends the instructions. The money moves through accounts banks hold with each other.",
         "🐢 It's reliable, but a transfer can take time and carry fees.",
         "⚡ Newer payment systems and blockchains aim to make this faster and cheaper.",
+    ]},
+
+    # ── Early-elementary foundations (grades 3-5) ──
+    {"id": "saving-and-spending", "level": 1, "skill": "save", "icon": "🐷", "title": "Saving and spending", "slides": [
+        "🐷 When you get money, you can SPEND it now or SAVE it for later.",
+        "🍭 A WANT is something fun you'd like. A NEED is something you must have.",
+        "💡 Smart savers pay for needs first, then pick wants carefully.",
+        "🎯 Saving a little each time adds up to something big later.",
+        "🧠 Try to save some of every dollar you get.",
+    ]},
+    {"id": "your-first-business", "level": 1, "skill": "business", "icon": "🍋", "title": "Your first little business", "slides": [
+        "🍋 Say you sell lemonade. The cups and lemons COST you money.",
+        "💵 The money people pay you for drinks is your sales.",
+        "🧮 PROFIT is what's left over: your sales minus your costs.",
+        "📈 Sell more, or spend less on supplies, to grow your profit.",
+        "🧠 Every business, big or small, tries to earn a profit.",
+    ]},
+    {"id": "make-a-money-plan", "level": 1, "skill": "save", "icon": "🗒️", "title": "Make a money plan", "slides": [
+        "🗒️ A money plan helps you decide where your money goes.",
+        "🟢 Some to SPEND on things you need and want.",
+        "🔵 Some to SAVE for bigger goals later.",
+        "💜 Some to SHARE or give to help others.",
+        "🧠 A plan gives every dollar a job, so it doesn't just disappear.",
     ]},
 
     # ── Business basics & ways to make money ──
